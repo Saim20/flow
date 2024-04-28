@@ -1,0 +1,6 @@
+{
+  "appTitle": "upturn_linker",
+  "@appTitle": {
+    "description": "The title of the application"
+  }
+}

@@ -1,0 +1,269 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:upturn_linker/src/controllers/auth_controller.dart';
+import 'package:upturn_linker/src/helpers/validators.dart';
+import 'package:upturn_linker/src/pages/setter/login/login_view.dart';
+import 'package:upturn_linker/src/theme.dart';
+import 'package:upturn_linker/src/widgets/check_box_form_field.dart';
+import 'package:upturn_linker/src/widgets/loading_button.dart';
+import 'package:upturn_linker/src/widgets/logo.dart';
+
+class SignUpView extends StatefulWidget {
+  const SignUpView({
+    super.key,
+    required this.authController,
+  });
+
+  static const routeName = '/signup';
+
+  final AuthController authController;
+
+  @override
+  State<SignUpView> createState() => _SignUpViewState();
+}
+
+class _SignUpViewState extends State<SignUpView> {
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController confirmPasswordController = TextEditingController();
+  TextEditingController fullNameController = TextEditingController();
+  TextEditingController phoneNumberController = TextEditingController();
+
+  bool showPassword = false;
+  bool acceptTerms = false;
+
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: Form(
+        key: formKey,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 50),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisSize: MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.all(10.0),
+                child: Logo(),
+              ),
+              Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: TextFormField(
+                      controller: emailController,
+                      autofillHints: const [AutofillHints.email],
+                      decoration: const InputDecoration(
+                        hintText: 'Email',
+                      ),
+                      validator: emailValidator,
+                    ),
+                  ),
+                  LayoutBuilder(builder: (context, constraints) {
+                    return Row(
+                      children: [
+                        SizedBox(
+                          width: (constraints.maxWidth - 16) / 2,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: TextFormField(
+                              controller: fullNameController,
+                              autofillHints: const [AutofillHints.email],
+                              decoration: const InputDecoration(
+                                hintText: 'Full Name',
+                                errorMaxLines: 2,
+                              ),
+                              validator: (value) {
+                                if (value != null) {
+                                  if (value.isEmpty) {
+                                    return 'Full name is required';
+                                  }
+                                  return null;
+                                }
+                                return value;
+                              },
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        SizedBox(
+                          width: (constraints.maxWidth - 16) / 2,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: TextFormField(
+                              controller: phoneNumberController,
+                              autofillHints: const [AutofillHints.email],
+                              decoration: const InputDecoration(
+                                hintText: 'Phone Number',
+                                errorMaxLines: 2,
+                              ),
+                              validator: (value) {
+                                if (value != null) {
+                                  if (value.isEmpty) {
+                                    return 'Contact is required';
+                                  } else if (!RegExp(r'^[0-9]{11}$')
+                                      .hasMatch(value)) {
+                                    return 'Invalid phone number';
+                                  }
+                                  return null;
+                                }
+                                return value;
+                              },
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: TextFormField(
+                      keyboardType: TextInputType.visiblePassword,
+                      obscureText: showPassword,
+                      autofillHints: const [AutofillHints.password],
+                      controller: passwordController,
+                      decoration: InputDecoration(
+                        hintText: 'Password',
+                        suffixIcon: IconButton(
+                          onPressed: () {
+                            setState(() {
+                              showPassword = !showPassword;
+                            });
+                          },
+                          icon: Icon(!showPassword
+                              ? Icons.visibility_off
+                              : Icons.visibility),
+                        ),
+                      ),
+                      validator: passwordValidator,
+                    ),
+                  ),
+                  // Confirm password
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: TextFormField(
+                      keyboardType: TextInputType.visiblePassword,
+                      obscureText: showPassword,
+                      autofillHints: const [AutofillHints.password],
+                      controller: confirmPasswordController,
+                      decoration: InputDecoration(
+                        hintText: 'Confirm Password',
+                        suffixIcon: IconButton(
+                          onPressed: () {
+                            setState(() {
+                              showPassword = !showPassword;
+                            });
+                          },
+                          icon: Icon(!showPassword
+                              ? Icons.visibility_off
+                              : Icons.visibility),
+                        ),
+                      ),
+                      validator: (value) {
+                        if (value != passwordController.text) {
+                          return 'Passwords do not match';
+                        }
+                        return null;
+                      },
+                    ),
+                  ),
+
+                  CheckboxFormField(
+                    initialValue: acceptTerms,
+                    onSaved: (newValue) {
+                      acceptTerms = newValue!;
+                    },
+                    title: RichText(
+                      maxLines: 2,
+                      softWrap: true,
+                      textAlign: TextAlign.justify,
+                      text: TextSpan(
+                        style: TextStyle(
+                            color:
+                                Theme.of(context).textTheme.bodySmall!.color),
+                        children: [
+                          const TextSpan(text: 'I agree to the '),
+                          TextSpan(
+                            text: 'Terms & Conditions ',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              decoration: TextDecoration.underline,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                // TODO implement
+                              },
+                          ),
+                          const TextSpan(text: 'and '),
+                          TextSpan(
+                            text: 'Privacy Policy',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              decoration: TextDecoration.underline,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                // TODO implement
+                              },
+                          ),
+                        ],
+                      ),
+                    ),
+                    validator: (value) {
+                      if (!value!) {
+                        return 'You must accept the terms and conditions';
+                      }
+                      return null;
+                    },
+                  ),
+                ],
+              ),
+              LoadingButton(
+                onPressed: () {
+                  if (formKey.currentState!.validate()) {
+                    widget.authController.signUp(
+                      email: emailController.text,
+                      password: passwordController.text,
+                      fullName: fullNameController.text,
+                      phoneNumber: phoneNumberController.text,
+                    );
+                  }
+                },
+                child: const Text('Create Accountd'),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 70),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text('Already have an account?'),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).popUntil(
+                          (route) {
+                            return route.settings.name == LoginView.routeName;
+                          },
+                        );
+                      },
+                      style: ButtonStyle(
+                        foregroundColor: MaterialStatePropertyAll(
+                          Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                      child: const Text('Login'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
