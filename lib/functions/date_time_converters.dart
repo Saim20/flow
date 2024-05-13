@@ -30,6 +30,14 @@ String monthName(int num) {
   }
 }
 
+int getLastMonthNumber(int currentMonth){
+  if(currentMonth == 1){
+    return 12;
+  } else {
+    return currentMonth - 1;
+  }
+}
+
 // int numberOfDaysInMonth(int monthNumber, int year) {
 //   switch (monthNumber) {
 //     case 4:

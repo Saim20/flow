@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 Color colorSchemeSeed = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
 Color textColor = const Color.fromARGB(255, 0x00, 0x25, 0x68);
 Color iconColor = const Color.fromARGB(255, 143, 143, 143);
+Color textFieldColor = const Color.fromARGB(255, 0xe3, 0xf3, 0xff);
 
 InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
-  fillColor: const Color.fromARGB(255, 0xE3, 0xF3, 0xFF),
+  fillColor: textFieldColor,
   filled: true,
   hintStyle: TextStyle(color: textColor),
   floatingLabelStyle: TextStyle(
@@ -26,7 +27,7 @@ InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
 
 ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
   style: ButtonStyle(
-    minimumSize: MaterialStateProperty.all(Size.fromHeight(60)),
+    minimumSize: MaterialStateProperty.all(const Size.fromHeight(60)),
     backgroundColor: MaterialStateProperty.all(colorSchemeSeed),
     foregroundColor: MaterialStatePropertyAll(textColor),
   ),
@@ -43,6 +44,14 @@ IconThemeData iconTheme = IconThemeData(color: iconColor);
 TextTheme textTheme =
     const TextTheme().apply(bodyColor: textColor, displayColor: textColor);
 
+BottomNavigationBarThemeData bottomNavigationBarTheme =
+    const BottomNavigationBarThemeData(
+  backgroundColor: Color.fromARGB(255, 0xe3, 0xf3, 0xff),
+  selectedItemColor: Color.fromARGB(255, 0x1d, 0x65, 0xe9),
+  unselectedItemColor: Colors.black,
+  selectedLabelStyle: TextStyle(fontWeight: FontWeight.bold),
+  unselectedLabelStyle: TextStyle(fontWeight: FontWeight.bold),
+);
 
 ThemeData lightTheme = ThemeData(
   useMaterial3: true,
@@ -52,6 +61,7 @@ ThemeData lightTheme = ThemeData(
   inputDecorationTheme: inputDecorationTheme,
   elevatedButtonTheme: elevatedButtonTheme,
   textButtonTheme: textButtonTheme,
+  bottomNavigationBarTheme: bottomNavigationBarTheme,
   textTheme: textTheme,
   iconTheme: iconTheme,
 );

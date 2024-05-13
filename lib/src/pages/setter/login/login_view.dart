@@ -1,10 +1,13 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:upturn_linker/functions/image_error_builder.dart';
 import 'package:upturn_linker/src/controllers/auth_controller.dart';
 import 'package:upturn_linker/src/helpers/result_processor.dart';
 import 'package:upturn_linker/src/helpers/validators.dart';
+import 'package:upturn_linker/src/pages/setter/login/forgot_password/forgot_password_view.dart';
 import 'package:upturn_linker/src/pages/setter/login/signup/sign_up_view.dart';
 import 'package:upturn_linker/src/widgets/loading_button.dart';
 import 'package:upturn_linker/src/widgets/logo.dart';
@@ -32,6 +35,13 @@ class _LoginViewState extends State<LoginView> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(),
@@ -48,59 +58,65 @@ class _LoginViewState extends State<LoginView> {
                   padding: EdgeInsets.all(10.0),
                   child: Logo(),
                 ),
-                Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: TextFormField(
-                        controller: emailController,
-                        autofillHints: const [AutofillHints.email],
-                        decoration: const InputDecoration(
-                          hintText: 'Email',
-                        ),
-                        validator: emailValidator,
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: TextFormField(
-                        keyboardType: TextInputType.visiblePassword,
-                        obscureText: !showPassword,
-                        autofillHints: const [AutofillHints.password],
-                        controller: passwordController,
-                        decoration: InputDecoration(
-                          hintText: 'Password',
-                          errorMaxLines: 3,
-                          suffixIcon: IconButton(
-                            onPressed: () {
-                              setState(() {
-                                showPassword = !showPassword;
-                              });
-                            },
-                            icon: Icon(!showPassword
-                                ? Icons.visibility_off
-                                : Icons.visibility),
+                AutofillGroup(
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: TextFormField(
+                          controller: emailController,
+                          autofillHints: const [AutofillHints.email],
+                          decoration: const InputDecoration(
+                            hintText: 'Email',
                           ),
+                          validator: emailValidator,
                         ),
-                      validator: passwordValidator,
                       ),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        TextButton(
-                          onPressed: () {},
-                          child: const Text('Forgot password?'),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: TextFormField(
+                          keyboardType: TextInputType.visiblePassword,
+                          obscureText: !showPassword,
+                          autofillHints: const [AutofillHints.password],
+                          controller: passwordController,
+                          decoration: InputDecoration(
+                            hintText: 'Password',
+                            errorMaxLines: 3,
+                            suffixIcon: IconButton(
+                              onPressed: () {
+                                setState(() {
+                                  showPassword = !showPassword;
+                                });
+                              },
+                              icon: Icon(!showPassword
+                                  ? Icons.visibility_off
+                                  : Icons.visibility),
+                            ),
+                          ),
+                          validator: passwordValidator,
                         ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            onPressed: () {
+                              Navigator.of(context)
+                                  .pushNamed(ForgotPasswordView.routeName);
+                            },
+                            child: const Text('Forgot password?'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
                 Column(
                   children: [
                     LoadingButton(
                       onPressed: () async {
                         if (formKey.currentState!.validate()) {
+                          TextInput.finishAutofillContext();
                           String result = await widget.authController.signIn(
                             email: emailController.text,
                             password: passwordController.text,
@@ -124,7 +140,9 @@ class _LoginViewState extends State<LoginView> {
                     ),
                     // Google sign in
                     ElevatedButton.icon(
-                      onPressed: () {},
+                      onPressed: () {
+                        widget.authController.signInWithGoogle();
+                      },
                       style: const ButtonStyle(
                           backgroundColor:
                               MaterialStatePropertyAll(Colors.white)),

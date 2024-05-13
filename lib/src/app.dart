@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:upturn_linker/src/controllers/auth_controller.dart';
+import 'package:upturn_linker/src/controllers/data_controller.dart';
+import 'package:upturn_linker/src/pages/setter/home/profile/profile_view.dart';
+import 'package:upturn_linker/src/pages/setter/login/forgot_password/forgot_password_view.dart';
 import 'package:upturn_linker/src/pages/setter/setter.dart';
 import 'package:upturn_linker/src/pages/setter/login/signup/sign_up_view.dart';
 import 'package:upturn_linker/src/theme.dart';
@@ -18,10 +21,12 @@ class MyApp extends StatelessWidget {
     super.key,
     required this.settingsController,
     required this.authController,
+    required this.dataController,
   });
 
   final SettingsController settingsController;
   final AuthController authController;
+  final DataController dataController;
   static const Color textColor = Color.fromARGB(255, 0x00, 0x25, 0x68);
 
   @override
@@ -89,10 +94,23 @@ class MyApp extends StatelessWidget {
                   case VisualizationView.routeName:
                     return const VisualizationView();
                   case SignUpView.routeName:
-                    return SignUpView(authController: authController,);
+                    return SignUpView(
+                      authController: authController,
+                    );
+                  case ProfileView.routeName:
+                    return ProfileView(
+                      authController: authController,
+                    );
+                  case ForgotPasswordView.routeName:
+                    return ForgotPasswordView(
+                      authController: authController,
+                    );
                   case Setter.routeName:
                   default:
-                    return Setter(authController: authController);
+                    return Setter(
+                      authController: authController,
+                      dataController: dataController,
+                    );
                 }
               },
             );

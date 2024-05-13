@@ -1,9 +1,13 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:upturn_linker/src/controllers/auth_controller.dart';
+import 'package:upturn_linker/src/helpers/result_processor.dart';
 import 'package:upturn_linker/src/helpers/validators.dart';
 import 'package:upturn_linker/src/pages/setter/login/login_view.dart';
-import 'package:upturn_linker/src/theme.dart';
 import 'package:upturn_linker/src/widgets/check_box_form_field.dart';
 import 'package:upturn_linker/src/widgets/loading_button.dart';
 import 'package:upturn_linker/src/widgets/logo.dart';
@@ -64,83 +68,95 @@ class _SignUpViewState extends State<SignUpView> {
                       validator: emailValidator,
                     ),
                   ),
-                  LayoutBuilder(builder: (context, constraints) {
-                    return Row(
+                  AutofillGroup(
+                    child: Column(
                       children: [
-                        SizedBox(
-                          width: (constraints.maxWidth - 16) / 2,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            child: TextFormField(
-                              controller: fullNameController,
-                              autofillHints: const [AutofillHints.email],
-                              decoration: const InputDecoration(
-                                hintText: 'Full Name',
-                                errorMaxLines: 2,
+                        LayoutBuilder(builder: (context, constraints) {
+                          return Row(
+                            children: [
+                              SizedBox(
+                                width: (constraints.maxWidth - 16) / 2,
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8),
+                                  child: TextFormField(
+                                    controller: fullNameController,
+                                    autofillHints: const [AutofillHints.email],
+                                    decoration: const InputDecoration(
+                                      hintText: 'Full Name',
+                                      errorMaxLines: 2,
+                                    ),
+                                    validator: (value) {
+                                      if (value != null) {
+                                        if (value.isEmpty) {
+                                          return 'Full name is required';
+                                        }
+                                        return null;
+                                      }
+                                      return value;
+                                    },
+                                  ),
+                                ),
                               ),
-                              validator: (value) {
-                                if (value != null) {
-                                  if (value.isEmpty) {
-                                    return 'Full name is required';
-                                  }
-                                  return null;
-                                }
-                                return value;
-                              },
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        SizedBox(
-                          width: (constraints.maxWidth - 16) / 2,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            child: TextFormField(
-                              controller: phoneNumberController,
-                              autofillHints: const [AutofillHints.email],
-                              decoration: const InputDecoration(
-                                hintText: 'Phone Number',
-                                errorMaxLines: 2,
+                              const SizedBox(width: 16),
+                              SizedBox(
+                                width: (constraints.maxWidth - 16) / 2,
+                                child: Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8),
+                                  child: TextFormField(
+                                    controller: phoneNumberController,
+                                    inputFormatters: [
+                                      LengthLimitingTextInputFormatter(11),
+                                      FilteringTextInputFormatter.digitsOnly,
+                                    ],
+                                    autofillHints: const [AutofillHints.email],
+                                    decoration: const InputDecoration(
+                                      hintText: 'Phone Number',
+                                      errorMaxLines: 2,
+                                    ),
+                                    validator: (value) {
+                                      if (value != null) {
+                                        if (value.isEmpty) {
+                                          return 'Contact is required';
+                                        } else if (!RegExp(r'^[0-9]{11}$')
+                                            .hasMatch(value)) {
+                                          return 'Invalid phone number';
+                                        }
+                                        return null;
+                                      }
+                                      return value;
+                                    },
+                                  ),
+                                ),
                               ),
-                              validator: (value) {
-                                if (value != null) {
-                                  if (value.isEmpty) {
-                                    return 'Contact is required';
-                                  } else if (!RegExp(r'^[0-9]{11}$')
-                                      .hasMatch(value)) {
-                                    return 'Invalid phone number';
-                                  }
-                                  return null;
-                                }
-                                return value;
-                              },
+                            ],
+                          );
+                        }),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: TextFormField(
+                            keyboardType: TextInputType.visiblePassword,
+                            obscureText: showPassword,
+                            autofillHints: const [AutofillHints.password],
+                            controller: passwordController,
+                            decoration: InputDecoration(
+                              hintText: 'Password',
+                              suffixIcon: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    showPassword = !showPassword;
+                                  });
+                                },
+                                icon: Icon(!showPassword
+                                    ? Icons.visibility_off
+                                    : Icons.visibility),
+                              ),
                             ),
+                            validator: passwordValidator,
                           ),
                         ),
                       ],
-                    );
-                  }),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: TextFormField(
-                      keyboardType: TextInputType.visiblePassword,
-                      obscureText: showPassword,
-                      autofillHints: const [AutofillHints.password],
-                      controller: passwordController,
-                      decoration: InputDecoration(
-                        hintText: 'Password',
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              showPassword = !showPassword;
-                            });
-                          },
-                          icon: Icon(!showPassword
-                              ? Icons.visibility_off
-                              : Icons.visibility),
-                        ),
-                      ),
-                      validator: passwordValidator,
                     ),
                   ),
                   // Confirm password
@@ -224,17 +240,25 @@ class _SignUpViewState extends State<SignUpView> {
                 ],
               ),
               LoadingButton(
-                onPressed: () {
+                onPressed: () async {
                   if (formKey.currentState!.validate()) {
-                    widget.authController.signUp(
+                    String result = await widget.authController.signUp(
                       email: emailController.text,
                       password: passwordController.text,
                       fullName: fullNameController.text,
                       phoneNumber: phoneNumberController.text,
                     );
+                    resultProcessor(
+                      result: result,
+                      successMessage: 'Verify email to login',
+                      context: context,
+                    );
+                    if (result == 'success') {
+                      Navigator.of(context).pop();
+                    }
                   }
                 },
-                child: const Text('Create Accountd'),
+                child: const Text('Create Account'),
               ),
               Padding(
                 padding: const EdgeInsets.only(bottom: 70),

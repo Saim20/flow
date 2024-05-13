@@ -1,0 +1,99 @@
+// ignore_for_file: use_build_context_synchronously
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:upturn_linker/src/controllers/auth_controller.dart';
+import 'package:upturn_linker/src/helpers/result_processor.dart';
+import 'package:upturn_linker/src/helpers/validators.dart';
+import 'package:upturn_linker/src/widgets/loading_button.dart';
+import 'package:upturn_linker/src/widgets/logo.dart';
+
+class ForgotPasswordView extends StatefulWidget {
+  const ForgotPasswordView({
+    super.key,
+    required this.authController,
+  });
+
+  static const routeName = '/forgot-password';
+
+  final AuthController authController;
+
+  @override
+  State<ForgotPasswordView> createState() => _ForgotPasswordViewState();
+}
+
+class _ForgotPasswordViewState extends State<ForgotPasswordView> {
+  TextEditingController emailController = TextEditingController();
+
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(),
+      body: Form(
+          key: formKey,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 50),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.all(10.0),
+                  child: Logo(),
+                ),
+                AutofillGroup(
+                  child: Column(
+                    children: [
+                      const Text(
+                        'Enter your email address and we will send you a link to reset your password',
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: TextFormField(
+                          controller: emailController,
+                          autofillHints: const [AutofillHints.email],
+                          decoration: const InputDecoration(
+                            hintText: 'Email',
+                          ),
+                          validator: emailValidator,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                LoadingButton(
+                  onPressed: () async {
+                    if (formKey.currentState!.validate()) {
+                      TextInput.finishAutofillContext();
+                      String result =
+                          await widget.authController.sendPasswordResetEmail(
+                        email: emailController.text,
+                      );
+
+                      resultProcessor(
+                        result: result,
+                        context: context,
+                        successMessage: 'Password reset e-mail sent',
+                      );
+                    }
+                  },
+                  child: const Text('Send E-mail'),
+                ),
+                const SizedBox(
+                  height: 70,
+                ),
+              ],
+            ),
+          )),
+    );
+  }
+}
