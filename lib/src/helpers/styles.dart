@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 ButtonStyle? customElevatedButtonTheme = ButtonStyle(
   backgroundColor: const MaterialStatePropertyAll(
-    Color.fromARGB(255, 0x19, 0x2d, 0x46),
+    Color.fromARGB(255, 25, 45, 70),
   ),
   foregroundColor: const MaterialStatePropertyAll(Colors.white),
   shape: MaterialStatePropertyAll(RoundedRectangleBorder(

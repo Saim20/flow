@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
-Color colorSchemeSeed = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
+//Color colorSchemeSeed = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
+Color colorSchemeSeed =  Colors.blue;
+Color buttonColor = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
 Color textColor = const Color.fromARGB(255, 0x00, 0x25, 0x68);
 Color iconColor = const Color.fromARGB(255, 143, 143, 143);
-Color secondarybgColor = const Color.fromARGB(255, 232, 240, 247);
+Color secondarybgColor = const Color.fromARGB(255, 238, 243, 248);
 Color textFieldColor = const Color.fromARGB(255, 0xe3, 0xf3, 0xff);
 
 InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
@@ -29,7 +31,7 @@ InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
 ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
   style: ButtonStyle(
     minimumSize: MaterialStateProperty.all(const Size.fromHeight(60)),
-    backgroundColor: MaterialStateProperty.all(colorSchemeSeed),
+    backgroundColor: MaterialStateProperty.all(buttonColor),
     foregroundColor: MaterialStatePropertyAll(textColor),
   ),
 );
@@ -55,7 +57,6 @@ BottomNavigationBarThemeData bottomNavigationBarTheme =
 );
 
 CardTheme cardTheme = CardTheme(
-  
   elevation: 0,
   color: secondarybgColor,
 );

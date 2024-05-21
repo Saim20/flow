@@ -32,43 +32,66 @@ class _HomeDestinationState extends State<HomeDestination> {
                 ),
               ),
               const SizedBox(height: 10),
-              Wrap(
-                  //Responsive
-                  spacing: 20,
-                  runSpacing: 20,
-                  children: [
-                    DashboardCard(
-                      title: 'Sales',
-                      amount: 325000,
-                      date: DateTime.now(),
-                      monthlyTarget: 5000000,
-                      monthlyReached: 620000,
-                    ),
-                    
-                    DashboardCard(
-                      title: 'Sales',
-                      amount: 325000,
-                      date: DateTime.now(),
-                      monthlyTarget: 5000000,
-                      monthlyReached: 620000,
-                    ),
-                    
-                    DashboardCard(
-                      title: 'Sales',
-                      amount: 325000,
-                      date: DateTime.now(),
-                      monthlyTarget: 5000000,
-                      monthlyReached: 620000,
-                    ),
-                    
-                    DashboardCard(
-                      title: 'Sales',
-                      amount: 325000,
-                      date: DateTime.now(),
-                      monthlyTarget: 5000000,
-                      monthlyReached: 620000,
-                    ),
-                  ]),
+              Center(
+                child: Wrap(
+                    //Responsive
+                    spacing: 20,
+                    runSpacing: 20,
+                    children: [
+                      DashboardCard(
+                        title: 'Sales',
+                        unit: 'Taka',
+                        amount: 325000,
+                        date: DateTime.now(),
+                        monthlyTarget: 5000000,
+                        monthlyReached: 620000,
+                      ),
+                      
+                      DashboardCard(
+                        title: 'Expense',
+                        unit: 'Taka',
+                        amount: 50000,
+                        date: DateTime.now(),
+                        monthlyTarget: 800000,
+                        monthlyReached: 300000,
+                      ),
+                      
+                      DashboardCard(
+                        title: 'Cash Collection',
+                        unit: 'Taka',
+                        amount: 40000,
+                        date: DateTime.now(),
+                        monthlyTarget: 5000000,
+                        monthlyReached: 4000000,
+                      ),
+                      
+                      DashboardCard(
+                        title: 'Due Accrued',
+                        unit: 'Taka',
+                        amount: 75000,
+                        date: DateTime.now(),
+                        monthlyTarget: 600000,
+                        monthlyReached: 80000,
+                      ),
+                      DashboardCard(
+                        title: 'RM Inventory Stock',
+                        unit: 'Units',
+                        amount: 4000,
+                        date: DateTime.now(),
+                        monthlyTarget: 200000,
+                        monthlyReached: 12000,
+                      ),
+                      DashboardCard(
+                        title: 'FG Inventory Stock',
+                        unit: 'Units',
+                        amount: 6000,
+                        date: DateTime.now(),
+                        monthlyTarget: 600000,
+                        monthlyReached: 25000,
+                      ),
+                
+                    ]),
+              ),
               // Padding(
               //   padding: EdgeInsets.only(top: 10),
               //   child: Image(
@@ -102,11 +125,11 @@ class _HomeDestinationState extends State<HomeDestination> {
           child: Row(
             children: [
               Expanded(
-                flex: 2,
+                flex: 2, 
                 child: ElevatedButton(
                   onPressed: () {},
                   style: customElevatedButtonTheme!.copyWith(
-                    backgroundColor: MaterialStatePropertyAll(colorSchemeSeed),
+                    backgroundColor: MaterialStatePropertyAll(buttonColor),
                     foregroundColor: MaterialStatePropertyAll(textColor),
                   ),
                   child: const Text('Edit Schedule'),

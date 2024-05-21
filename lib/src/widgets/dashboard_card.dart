@@ -6,13 +6,14 @@ import 'package:third_eye/src/theme.dart';
 class DashboardCard extends StatelessWidget {
   const DashboardCard(
       {super.key,
+      required this.unit,
       required this.title,
       required this.amount,
       required this.date,
       required this.monthlyTarget,
       required this.monthlyReached});
 
-  final String title;
+  final String title,unit;
   final DateTime date;
   final double amount, monthlyReached, monthlyTarget;
 
@@ -22,8 +23,10 @@ class DashboardCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: SizedBox(
-          width: isWideScreen(context) ? 200 : screenWidth(context),
+          width: isWideScreen(context) ? 220 : screenWidth(context),
+          height: 220,
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
@@ -41,10 +44,12 @@ class DashboardCard extends StatelessWidget {
                 style:
                     const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               ),
-              Text("$amount Taka"),
+              Text("$amount $unit"),
+              const SizedBox(height: 10),
               Text("Monthly $title Target",
                   style: const TextStyle(
                       fontWeight: FontWeight.bold, fontSize: 18)),
+              Text("$monthlyReached / $monthlyTarget $unit"),
               //Progress Bar
               const SizedBox(height: 10),
               LinearProgressIndicator(

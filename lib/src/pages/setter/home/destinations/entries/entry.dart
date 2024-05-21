@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/styles.dart';
-import 'package:third_eye/src/pages/setter/home/destinations/entries/account_entry_view.dart';
 import 'package:third_eye/src/theme.dart';
-import 'package:third_eye/src/widgets/text_field_button.dart';
-import 'package:url_launcher/url_launcher.dart';
+
+import '../../../../../widgets/entry_button.dart';
 
 class EntryDestination extends StatefulWidget {
   const EntryDestination({
@@ -37,25 +36,11 @@ class _EntryDestinationState extends State<EntryDestination> {
             ),
           ),
         ),
-        TextFieldButton(
-              label:"Sales",
-              onTap: () {
-                Navigator.pushNamed(context, AccountEntryView.routeName, arguments: {
-                  'Title': 'Sales',
-                  'data': '325000'
-                } );
-              },
-            ),
+        const SizedBox(height: 10),
         ...widget.dataController.sheets!.map(
           (sheet) => Padding(
             padding: const EdgeInsets.only(top: 10),
-            child: TextFieldButton(
-              label: sheet.name,
-              onTap: () {
-                launchUrl(Uri.parse(sheet.url),
-                    mode: LaunchMode.externalNonBrowserApplication);
-              },
-            ),
+            child: EntryButton(title: sheet.name),
           ),
         ),
         const Padding(
