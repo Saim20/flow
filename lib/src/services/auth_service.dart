@@ -110,7 +110,7 @@ class AuthService {
     );
     final http.Response response = await http.get(
       Uri.parse(
-        'https://people.googleapis.com/v1/people/me?personFields=phoneNumbers,emailAddresses,names,addresses',
+        'https://people.googleapis.com/v1/people/me?personFields=phoneNumbers,names',
       ),
       headers: await googleUser.authHeaders,
     );
