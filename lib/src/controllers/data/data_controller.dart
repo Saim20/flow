@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:third_eye/src/models/name_link.dart';
 import 'package:third_eye/src/models/up_user.dart';
-import 'package:third_eye/src/services/database_service.dart';
+import 'package:third_eye/src/controllers/data/database_service.dart';
 
 class DataController with ChangeNotifier {
   final DatabaseService _dbService = DatabaseService();

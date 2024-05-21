@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/text_field_button.dart';

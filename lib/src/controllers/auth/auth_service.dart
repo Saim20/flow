@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/models/up_user.dart';
 import 'package:http/http.dart' as http;
 

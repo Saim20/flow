@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
-import 'package:third_eye/src/controllers/auth_controller.dart';
-import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/pages/setter/home/data.dart';
 import 'package:third_eye/src/pages/setter/home/destinations/entry.dart';
 import 'package:third_eye/src/pages/setter/home/destinations/home.dart';

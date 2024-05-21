@@ -1,11 +1,15 @@
 import 'dart:developer';
 
+import 'package:flutter/foundation.dart';
 import 'package:mongo_dart/mongo_dart.dart';
+import 'package:http/http.dart' as http;
 
 class DatabaseService {
   late Db _db;
   static const _uriString =
       "mongodb+srv://dbUser:vpSfYjrbhBiTHZME@cluster0.x45ogqj.mongodb.net/upturn?retryWrites=true&w=majority&appName=Cluster0";
+  static const String webConnectionUrl = 'https://ap-south-1.aws.data.mongodb-api.com/app/application-0-nejgxew/endpoint/';
+  
 
   Future<void> initDatabase() async {
     try {
@@ -36,8 +40,21 @@ class DatabaseService {
       rethrow;
     }
   }
-
+  
   Future<Map<String, dynamic>?> getUser(String email) async {
+    if (kIsWeb) {
+      try {
+        http.Response response = await http.post(Uri.parse('${webConnectionUrl}getuser'), body: {
+          'email': email,
+        });
+        if(response.statusCode == 200) {
+          return response.body as Map<String, dynamic>;
+        }
+        return null;
+      } catch (e) {
+        rethrow;
+      }
+    }
     try {
       var user = _db.collection('users').findOne(where.eq('email', email));
       return user;
@@ -53,6 +70,22 @@ class DatabaseService {
     required String id,
     String? profilePictureUrl,
   }) async {
+    if(kIsWeb){
+      try {
+        http.Response response = await http.post(Uri.parse('${webConnectionUrl}updateuser'), body: {
+          'email': email,
+          'full_name': fullName,
+          'phone_number': phoneNumber,
+          'id': id,
+          'profile_picture_url': profilePictureUrl,
+        });
+        if(response.statusCode == 200) {
+          return; 
+        }
+      } catch (e) {
+        rethrow;
+      }
+    }
     try {
       _db.collection('users').update(
         where.eq('email', email),

@@ -3,8 +3,8 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:third_eye/src/controllers/auth_controller.dart';
-import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
 import 'package:third_eye/src/pages/setter/setter.dart';
@@ -12,7 +12,7 @@ import 'package:third_eye/src/pages/setter/login/signup/sign_up_view.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/pages/visualization/visualization_view.dart';
 
-import 'controllers/settings_controller.dart';
+import 'controllers/settings/settings_controller.dart';
 import 'pages/settings/settings_view.dart';
 
 /// The Widget that configures your application.

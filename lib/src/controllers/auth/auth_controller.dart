@@ -4,7 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:third_eye/src/models/up_user.dart';
-import 'package:third_eye/src/services/auth_service.dart';
+import 'package:third_eye/src/controllers/auth/auth_service.dart';
 
 class AuthController with ChangeNotifier {
   final AuthService _authService;

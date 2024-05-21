@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:third_eye/src/controllers/auth_controller.dart';
-import 'package:third_eye/src/services/auth_service.dart';
+import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/controllers/auth/auth_service.dart';
 
 import 'src/app.dart';
-import 'src/controllers/data_controller.dart';
-import 'src/controllers/settings_controller.dart';
-import 'src/services/settings_service.dart';
+import 'src/controllers/data/data_controller.dart';
+import 'src/controllers/settings/settings_controller.dart';
+import 'src/controllers/settings/settings_service.dart';
 
 void main() async {
   // Set up the SettingsController, which will glue user settings to multiple
