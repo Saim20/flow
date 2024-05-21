@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:mongo_dart/mongo_dart.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/pages/setter/home/destinations/entries/account_entry_view.dart';

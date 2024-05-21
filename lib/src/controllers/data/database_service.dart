@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/foundation.dart';
@@ -8,8 +9,19 @@ class DatabaseService {
   late Db _db;
   static const _uriString =
       "mongodb+srv://dbUser:vpSfYjrbhBiTHZME@cluster0.x45ogqj.mongodb.net/upturn?retryWrites=true&w=majority&appName=Cluster0";
-  static const String webConnectionUrl = 'https://ap-south-1.aws.data.mongodb-api.com/app/application-0-nejgxew/endpoint/';
-  
+  static const String webConnectionUrl =
+      'https://ap-south-1.aws.data.mongodb-api.com/app/application-0-nejgxew/endpoint/';
+  static const Map<String, String> headers = {
+    'Content-Type': 'application/json'
+  };
+
+  Future<http.Response> _postRequest(String api, Map<String, dynamic> body,
+      Map<String, String> headers) async {
+    final response = await http.post(Uri.parse(webConnectionUrl + api),
+        headers: headers, body: jsonEncode(body));
+
+    return response;
+  }
 
   Future<void> initDatabase() async {
     try {
@@ -40,16 +52,16 @@ class DatabaseService {
       rethrow;
     }
   }
-  
+
   Future<Map<String, dynamic>?> getUser(String email) async {
     if (kIsWeb) {
       try {
-        http.Response response = await http.post(Uri.parse('${webConnectionUrl}getuser'), body: {
-          'email': email,
-        });
-        if(response.statusCode == 200) {
+        http.Response response =
+            await _postRequest('getuser', {'email': email}, headers);
+        if (response.statusCode == 200) {
           return response.body as Map<String, dynamic>;
         }
+        log(response.body.toString());
         return null;
       } catch (e) {
         rethrow;
@@ -70,17 +82,18 @@ class DatabaseService {
     required String id,
     String? profilePictureUrl,
   }) async {
-    if(kIsWeb){
+    if (kIsWeb) {
       try {
-        http.Response response = await http.post(Uri.parse('${webConnectionUrl}updateuser'), body: {
+        http.Response response =
+            await http.post(Uri.parse('${webConnectionUrl}updateuser'), body: {
           'email': email,
           'full_name': fullName,
           'phone_number': phoneNumber,
           'id': id,
           'profile_picture_url': profilePictureUrl,
         });
-        if(response.statusCode == 200) {
-          return; 
+        if (response.statusCode == 200) {
+          return;
         }
       } catch (e) {
         rethrow;

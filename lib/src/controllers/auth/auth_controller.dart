@@ -70,7 +70,7 @@ class AuthController with ChangeNotifier {
       user = UpUser(
         id: currentUser.id,
         email: currentUser.email!,
-        fullname: currentUser.userMetadata?['full_name'],
+        fullname: currentUser.userMetadata?['full_name']??'',
         phoneNumber: currentUser.phone,
         profilePicture: const AssetImage('assets/images/default_user.png'),
       );
