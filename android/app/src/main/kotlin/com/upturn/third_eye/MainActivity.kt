@@ -1,4 +1,4 @@
-package com.example.upturn_linker
+package com.upturn.third_eye
 
 import io.flutter.embedding.android.FlutterActivity
 

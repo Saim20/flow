@@ -1,15 +1,15 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:upturn_linker/src/models/up_user.dart';
-import 'package:upturn_linker/src/services/auth_service.dart';
+import 'package:third_eye/src/models/up_user.dart';
+import 'package:third_eye/src/services/auth_service.dart';
 
 class AuthController with ChangeNotifier {
   final AuthService _authService;
 
-  AuthController(this._authService) {
-  }
+  AuthController(this._authService);
 
   UpUser? user;
   bool loggedIn = false;
@@ -91,7 +91,7 @@ class AuthController with ChangeNotifier {
       final currentUser = await _authService.signInWithGoogle();
       log(currentUser.userMetadata.toString());
 
-      log(currentUser.phone?? 'None');
+      log(currentUser.phone ?? 'None');
 
       // * Set app user
       user = UpUser(
@@ -99,7 +99,8 @@ class AuthController with ChangeNotifier {
         email: currentUser.email!,
         fullname: currentUser.userMetadata?['full_name'] ?? 'Google User',
         phoneNumber: currentUser.phone ?? '',
-        profilePicture: currentUser.userMetadata?['picture'],
+        profilePicture:
+            CachedNetworkImageProvider(currentUser.userMetadata?['picture']),
       );
       log('UpUser created');
 
@@ -121,12 +122,13 @@ class AuthController with ChangeNotifier {
     }
   }
 
-  void signOut() {
+  void signOut() async {
     _authService.signOut();
+    notifyListeners();
     Future.delayed(const Duration(seconds: 1), () {
       user = null;
+      notifyListeners();
     });
-    notifyListeners();
   }
 
   Future<String> sendPasswordResetEmail({required String email}) async {

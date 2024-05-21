@@ -1,9 +1,12 @@
+import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:upturn_linker/src/controllers/data_controller.dart';
-import 'package:upturn_linker/src/models/up_user.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/models/up_user.dart';
+import 'package:http/http.dart' as http;
 
 class AuthService {
   final SupabaseClient _supabaseClient;
@@ -82,9 +85,12 @@ class AuthService {
     // Client ID registered on Google Cloud.
 
     final GoogleSignIn googleSignIn = GoogleSignIn(
-      clientId: iosClientId,
-      serverClientId: webClientId,
-    );
+        clientId: iosClientId,
+        serverClientId: webClientId,
+        scopes: [
+          'email',
+          'https://www.googleapis.com/auth/user.phonenumbers.read',
+        ]);
     final googleUser = await googleSignIn.signIn();
     final googleAuth = await googleUser!.authentication;
     final accessToken = googleAuth.accessToken;
@@ -101,6 +107,25 @@ class AuthService {
       provider: OAuthProvider.google,
       idToken: idToken,
       accessToken: accessToken,
+    );
+    final http.Response response = await http.get(
+      Uri.parse(
+        'https://people.googleapis.com/v1/people/me?personFields=phoneNumbers,emailAddresses,names,addresses',
+      ),
+      headers: await googleUser.authHeaders,
+    );
+    if (response.statusCode != 200) {
+      log('People API ${response.statusCode} response: ${response.body}');
+    }
+    final Map<String, dynamic> data =
+        json.decode(response.body) as Map<String, dynamic>;
+    _supabaseClient.auth.updateUser(
+      UserAttributes(
+        data: {
+          'full_name': data['names'][0]['displayName'],
+        },
+        phone: data['phoneNumbers']?[0]?['value'] ?? '',
+      ),
     );
     return _supabaseClient.auth.currentUser!;
   }

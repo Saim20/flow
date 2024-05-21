@@ -25,7 +25,9 @@ class UpUser {
       phoneNumber: map['phone_number'],
       profilePicture: map['profile_picture_url'] == null
           ? const AssetImage('assets/images/default_user.png') as ImageProvider
-          : CachedNetworkImageProvider(map['profile_picture_url']),
+          : CachedNetworkImageProvider(
+              map['profile_picture_url'],
+            ),
     );
   }
 }

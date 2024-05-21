@@ -1,8 +1,8 @@
-class NameLinkPair {
+class NameLink {
   String name;
   String url;
 
-  NameLinkPair({
+  NameLink({
     required this.name,
     required this.url,
   });

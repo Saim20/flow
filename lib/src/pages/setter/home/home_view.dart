@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
-import 'package:upturn_linker/functions/responsiveness.dart';
-import 'package:upturn_linker/src/controllers/auth_controller.dart';
-import 'package:upturn_linker/src/controllers/data_controller.dart';
-import 'package:upturn_linker/src/pages/setter/home/data.dart';
-import 'package:upturn_linker/src/pages/setter/home/destinations/entry.dart';
-import 'package:upturn_linker/src/pages/setter/home/destinations/home.dart';
-import 'package:upturn_linker/src/pages/setter/home/destinations/list.dart';
-import 'package:upturn_linker/src/pages/setter/home/profile/profile_view.dart';
-import 'package:upturn_linker/src/widgets/logo_white.dart';
+import 'package:third_eye/src/helpers/responsiveness.dart';
+import 'package:third_eye/src/controllers/auth_controller.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/pages/setter/home/data.dart';
+import 'package:third_eye/src/pages/setter/home/destinations/entry.dart';
+import 'package:third_eye/src/pages/setter/home/destinations/home.dart';
+import 'package:third_eye/src/pages/setter/home/destinations/list.dart';
+import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
+import 'package:third_eye/src/widgets/logo_white.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({

@@ -1,12 +1,9 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
-import 'package:upturn_linker/src/controllers/auth_controller.dart';
-import 'package:upturn_linker/src/controllers/data_controller.dart';
-import 'package:upturn_linker/src/pages/setter/home/home_view.dart';
-import 'package:upturn_linker/src/pages/setter/login/login_view.dart';
-import 'package:upturn_linker/src/widgets/loading_screen.dart';
+import 'package:third_eye/src/controllers/auth_controller.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/pages/setter/home/home_view.dart';
+import 'package:third_eye/src/pages/setter/login/login_view.dart';
+import 'package:third_eye/src/widgets/loading_screen.dart';
 
 class Setter extends StatefulWidget {
   const Setter({

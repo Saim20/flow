@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:upturn_linker/src/controllers/auth_controller.dart';
-import 'package:upturn_linker/src/services/auth_service.dart';
+import 'package:third_eye/src/controllers/auth_controller.dart';
+import 'package:third_eye/src/services/auth_service.dart';
 
 import 'src/app.dart';
 import 'src/controllers/data_controller.dart';

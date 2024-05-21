@@ -1,6 +1,6 @@
 {
-    "name": "upturn_linker",
-    "short_name": "upturn_linker",
+    "name": "third_eye",
+    "short_name": "third_eye",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#hexcode",

@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:upturn_linker/functions/date_time_converters.dart';
-import 'package:upturn_linker/src/controllers/data_controller.dart';
-import 'package:upturn_linker/src/helpers/styles.dart';
-import 'package:upturn_linker/src/theme.dart';
-import 'package:upturn_linker/src/widgets/text_field_button.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/helpers/date_time_helpers.dart';
+import 'package:third_eye/src/widgets/text_field_button.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ListDestination extends StatefulWidget {

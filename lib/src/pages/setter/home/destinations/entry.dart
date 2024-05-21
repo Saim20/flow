@@ -1,10 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:upturn_linker/src/controllers/data_controller.dart';
-import 'package:upturn_linker/src/helpers/styles.dart';
-import 'package:upturn_linker/src/theme.dart';
-import 'package:upturn_linker/src/widgets/text_field_button.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/helpers/styles.dart';
+import 'package:third_eye/src/theme.dart';
+import 'package:third_eye/src/widgets/text_field_button.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class EntryDestination extends StatefulWidget {
@@ -71,7 +69,7 @@ class _EntryDestinationState extends State<EntryDestination> {
           child: Row(
             children: [
               Expanded(
-                flex: 2,
+                flex: 5,
                 child: TextFormField(
                   decoration: const InputDecoration(
                     hintText: 'Enter description',
@@ -80,7 +78,7 @@ class _EntryDestinationState extends State<EntryDestination> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                flex: 1,
+                flex: 3,
                 child: ElevatedButton(
                   onPressed: () {},
                   style: customElevatedButtonTheme,

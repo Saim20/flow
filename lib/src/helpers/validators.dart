@@ -27,3 +27,15 @@ String? passwordValidator(String? value) {
   }
   return value;
 }
+
+String? passwordValidatorLogin(String? value) {
+  if (value != null) {
+    if (value.isEmpty) {
+      return 'Please enter your password';
+    } else if (value.length < 8) {
+      return 'Password must be at least 8 characters long';
+    }
+    return null;
+  }
+  return value;
+}

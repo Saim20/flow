@@ -1,10 +1,6 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:upturn_linker/functions/responsiveness.dart';
-import 'package:upturn_linker/src/helpers/styles.dart';
-import 'package:upturn_linker/src/theme.dart';
+import 'package:third_eye/src/helpers/styles.dart';
+import 'package:third_eye/src/theme.dart';
 
 class HomeDestination extends StatefulWidget {
   const HomeDestination({super.key});

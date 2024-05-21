@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
-import 'package:upturn_linker/src/models/sheet.dart';
-import 'package:upturn_linker/src/models/up_user.dart';
-import 'package:upturn_linker/src/services/database_service.dart';
+import 'package:third_eye/src/models/name_link.dart';
+import 'package:third_eye/src/models/up_user.dart';
+import 'package:third_eye/src/services/database_service.dart';
 
 class DataController with ChangeNotifier {
   final DatabaseService _dbService = DatabaseService();
 
-  List<NameLinkPair>? sheets;
+  List<NameLink>? sheets;
   bool dbInitialized = false;
 
   initDatabase() async {
@@ -66,7 +66,7 @@ class DataController with ChangeNotifier {
       var sheetsList = await _dbService.getSheets();
       for (var sheet in sheetsList) {
         sheets!.add(
-          NameLinkPair(
+          NameLink(
             name: sheet['name'],
             url: sheet['url'],
           ),
