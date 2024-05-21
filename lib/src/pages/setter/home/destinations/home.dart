@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 
+import '../../../../widgets/dashboard_card.dart';
+
 class HomeDestination extends StatefulWidget {
   const HomeDestination({super.key});
 
@@ -18,8 +20,8 @@ class _HomeDestinationState extends State<HomeDestination> {
       children: [
         Expanded(
           child: ListView(
-            children: const [
-              Padding(
+            children: [
+              const Padding(
                 padding: EdgeInsets.only(top: 10),
                 child: Text(
                   'My Dashboards',
@@ -29,14 +31,52 @@ class _HomeDestinationState extends State<HomeDestination> {
                   ),
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.only(top: 10),
-                child: Image(
-                  image: AssetImage('assets/images/dashboard.png'),
-                  fit: BoxFit.cover,
-                ),
-              ),
-              Padding(
+              const SizedBox(height: 10),
+              Wrap(
+                  //Responsive
+                  spacing: 20,
+                  runSpacing: 20,
+                  children: [
+                    DashboardCard(
+                      title: 'Sales',
+                      amount: 325000,
+                      date: DateTime.now(),
+                      monthlyTarget: 5000000,
+                      monthlyReached: 620000,
+                    ),
+                    
+                    DashboardCard(
+                      title: 'Sales',
+                      amount: 325000,
+                      date: DateTime.now(),
+                      monthlyTarget: 5000000,
+                      monthlyReached: 620000,
+                    ),
+                    
+                    DashboardCard(
+                      title: 'Sales',
+                      amount: 325000,
+                      date: DateTime.now(),
+                      monthlyTarget: 5000000,
+                      monthlyReached: 620000,
+                    ),
+                    
+                    DashboardCard(
+                      title: 'Sales',
+                      amount: 325000,
+                      date: DateTime.now(),
+                      monthlyTarget: 5000000,
+                      monthlyReached: 620000,
+                    ),
+                  ]),
+              // Padding(
+              //   padding: EdgeInsets.only(top: 10),
+              //   child: Image(
+              //     image: AssetImage('assets/images/dashboard.png'),
+              //     fit: BoxFit.cover,
+              //   ),
+              // ),
+              const Padding(
                 padding: EdgeInsets.only(top: 10),
                 child: Text(
                   'My Project Management',
@@ -46,14 +86,14 @@ class _HomeDestinationState extends State<HomeDestination> {
                   ),
                 ),
               ),
-              Padding(
+              const Padding(
                 padding: EdgeInsets.only(top: 10),
                 child: Image(
                   image: AssetImage('assets/images/dashboard2.png'),
                   fit: BoxFit.cover,
                 ),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
             ],
           ),
         ),

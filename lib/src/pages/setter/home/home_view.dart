@@ -4,7 +4,7 @@ import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/pages/setter/home/data.dart';
-import 'package:third_eye/src/pages/setter/home/destinations/entry.dart';
+import 'package:third_eye/src/pages/setter/home/destinations/entries/entry.dart';
 import 'package:third_eye/src/pages/setter/home/destinations/home.dart';
 import 'package:third_eye/src/pages/setter/home/destinations/list.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';

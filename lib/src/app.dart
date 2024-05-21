@@ -3,8 +3,10 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:mongo_dart/mongo_dart.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/src/pages/setter/home/destinations/entries/account_entry_view.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
 import 'package:third_eye/src/pages/setter/setter.dart';
@@ -105,12 +107,17 @@ class MyApp extends StatelessWidget {
                     return ForgotPasswordView(
                       authController: authController,
                     );
+                  case AccountEntryView.routeName:
+                    return AccountEntryView(data: routeSettings.arguments as Map<String, String>,
+                    dataController: dataController,);
+
                   case Setter.routeName:
                   default:
                     return Setter(
                       authController: authController,
                       dataController: dataController,
                     );
+                  
                 }
               },
             );

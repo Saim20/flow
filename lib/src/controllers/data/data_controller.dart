@@ -1,10 +1,13 @@
 import 'package:flutter/foundation.dart';
+import 'package:third_eye/src/models/daily_account.dart';
 import 'package:third_eye/src/models/name_link.dart';
 import 'package:third_eye/src/models/up_user.dart';
 import 'package:third_eye/src/controllers/data/database_service.dart';
 
 class DataController with ChangeNotifier {
   final DatabaseService _dbService = DatabaseService();
+
+  List<AccountRecord> accounts = [];
 
   List<NameLink>? sheets;
   bool dbInitialized = false;

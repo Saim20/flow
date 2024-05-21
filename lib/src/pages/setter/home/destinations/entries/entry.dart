@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/styles.dart';
+import 'package:third_eye/src/pages/setter/home/destinations/entries/account_entry_view.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/text_field_button.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -36,6 +37,15 @@ class _EntryDestinationState extends State<EntryDestination> {
             ),
           ),
         ),
+        TextFieldButton(
+              label:"Sales",
+              onTap: () {
+                Navigator.pushNamed(context, AccountEntryView.routeName, arguments: {
+                  'Title': 'Sales',
+                  'data': '325000'
+                } );
+              },
+            ),
         ...widget.dataController.sheets!.map(
           (sheet) => Padding(
             padding: const EdgeInsets.only(top: 10),

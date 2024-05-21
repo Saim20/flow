@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 Color colorSchemeSeed = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
 Color textColor = const Color.fromARGB(255, 0x00, 0x25, 0x68);
 Color iconColor = const Color.fromARGB(255, 143, 143, 143);
+Color secondarybgColor = Color.fromARGB(255, 232, 240, 247);
 Color textFieldColor = const Color.fromARGB(255, 0xe3, 0xf3, 0xff);
 
 InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
@@ -53,6 +54,12 @@ BottomNavigationBarThemeData bottomNavigationBarTheme =
   unselectedLabelStyle: TextStyle(fontWeight: FontWeight.bold),
 );
 
+CardTheme cardTheme = CardTheme(
+  
+  elevation: 0,
+  color: secondarybgColor,
+);
+
 ThemeData lightTheme = ThemeData(
   useMaterial3: true,
   colorSchemeSeed: colorSchemeSeed,
@@ -64,6 +71,7 @@ ThemeData lightTheme = ThemeData(
   bottomNavigationBarTheme: bottomNavigationBarTheme,
   textTheme: textTheme,
   iconTheme: iconTheme,
+  cardTheme: cardTheme,
 );
 // ThemeData darkTheme = ThemeData(
 //     useMaterial3: true,
