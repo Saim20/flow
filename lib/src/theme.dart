@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 
 //Color colorSchemeSeed = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
-Color colorSchemeSeed =  Colors.blue;
+Color colorSchemeSeed = Colors.blue;
 Color buttonColor = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
+Color textButtonColor = const Color.fromARGB(255, 0xff, 0xab, 0x2c);
 Color textColor = const Color.fromARGB(255, 0x00, 0x25, 0x68);
 Color iconColor = const Color.fromARGB(255, 143, 143, 143);
-Color secondarybgColor = const Color.fromARGB(255, 238, 243, 248);
+Color secondarybackgroundColor = const Color.fromARGB(100, 0xe3, 0xf3, 0xff);
 Color textFieldColor = const Color.fromARGB(255, 0xe3, 0xf3, 0xff);
+List<Color> gradientColors = [
+  const Color.fromARGB(255, 0x0b, 0x1d, 0x33),
+  const Color.fromARGB(255, 0x00, 0x23, 0x66),
+];
 
 InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
   fillColor: textFieldColor,
@@ -38,7 +43,7 @@ ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
 
 TextButtonThemeData textButtonTheme = TextButtonThemeData(
   style: ButtonStyle(
-    foregroundColor: MaterialStateProperty.all(textColor),
+    foregroundColor: MaterialStateProperty.all(textButtonColor),
   ),
 );
 
@@ -58,7 +63,7 @@ BottomNavigationBarThemeData bottomNavigationBarTheme =
 
 CardTheme cardTheme = CardTheme(
   elevation: 0,
-  color: secondarybgColor,
+  color: secondarybackgroundColor,
 );
 
 ThemeData lightTheme = ThemeData(

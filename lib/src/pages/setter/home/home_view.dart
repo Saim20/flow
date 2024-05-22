@@ -8,6 +8,7 @@ import 'package:third_eye/src/pages/setter/home/destinations/entries/entry.dart'
 import 'package:third_eye/src/pages/setter/home/destinations/home.dart';
 import 'package:third_eye/src/pages/setter/home/destinations/list.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
+import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 
 class HomeView extends StatefulWidget {
@@ -56,14 +57,11 @@ class _HomeViewState extends State<HomeView> {
           if (!isWideScreen(context)) // wide screen
           Container(
             width: screenWidth(context),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: RadialGradient(
                 center: Alignment.topLeft,
                 radius: 2,
-                colors: [
-                  Color.fromARGB(255, 0x0b, 0x1d, 0x33),
-                  Color.fromARGB(255, 0x00, 0x23, 0x66),
-                ],
+                colors: gradientColors,
               ),
             ),
             child: SafeArea(

@@ -13,7 +13,7 @@ class DashboardCard extends StatelessWidget {
       required this.monthlyTarget,
       required this.monthlyReached});
 
-  final String title,unit;
+  final String title, unit;
   final DateTime date;
   final double amount, monthlyReached, monthlyTarget;
 
@@ -23,7 +23,7 @@ class DashboardCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: SizedBox(
-          width: isWideScreen(context) ? 220 : screenWidth(context),
+          width: isWideScreen(context) ? 350 : screenWidth(context),
           height: 220,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

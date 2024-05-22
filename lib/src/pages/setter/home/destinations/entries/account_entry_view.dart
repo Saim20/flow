@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
-import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/widgets/logo.dart';
+import 'package:third_eye/src/widgets/responsive_card.dart';
 
 class AccountEntryView extends StatefulWidget {
   const AccountEntryView(
@@ -25,45 +25,21 @@ class _AccountEntryViewState extends State<AccountEntryView> {
       body: Center(
           child: Padding(
         padding: const EdgeInsets.all(40.0),
-        child: ResponsiveCard(children: [
-          const Logo(),
-          const SizedBox(height: 20),
-          TextFormField(
-              decoration: const InputDecoration(
-            hintText: 'Amount',
-          )),
-          const SizedBox(height: 20),
-          ElevatedButton(onPressed: () {}, child: const Text('Submit')),
-        ]),
+        child: ResponsiveCard(
+          child: Column(
+            children: [
+              const Logo(),
+              const SizedBox(height: 20),
+              TextFormField(
+                  decoration: const InputDecoration(
+                hintText: 'Amount',
+              )),
+              const SizedBox(height: 20),
+              ElevatedButton(onPressed: () {}, child: const Text('Submit')),
+            ],
+          ),
+        ),
       )),
     );
-  }
-}
-
-class ResponsiveCard extends StatelessWidget {
-  const ResponsiveCard({
-    super.key,
-    required this.children,
-  });
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return isWideScreen(context)
-        ? Card(
-            child: Padding(
-              padding: const EdgeInsets.all(40.0),
-              child: SizedBox(
-                width: 400,
-                child: Column(
-                  children: children,
-                ),
-              ),
-            ),
-          )
-        : Column(
-            children: children,
-          );
   }
 }

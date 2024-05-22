@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
-import 'package:third_eye/src/pages/setter/home/data.dart';
 import 'package:third_eye/src/pages/setter/home/destinations/entries/account_entry_view.dart';
-import 'package:third_eye/src/pages/setter/home/home_view.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
-import 'package:third_eye/src/pages/setter/login/login_view.dart';
 import 'package:third_eye/src/pages/setter/setter.dart';
 import 'package:third_eye/src/pages/setter/login/signup/sign_up_view.dart';
 import 'package:third_eye/src/theme.dart';
-import 'package:third_eye/src/pages/visualization/visualization_view.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 
 import 'controllers/settings/settings_controller.dart';
@@ -91,36 +88,14 @@ class MyApp extends StatelessWidget {
             return MaterialPageRoute<void>(
               settings: routeSettings,
               builder: (BuildContext context) {
-                switch (routeSettings.name) {
-                  case SettingsView.routeName:
-                    return SettingsView(controller: settingsController);
-                  case VisualizationView.routeName:
-                    return const VisualizationView();
-                  case SignUpView.routeName:
-                    return SignUpView(
-                      authController: authController,
-                    );
-                  case ProfileView.routeName:
-                    return ProfileView(
-                      authController: authController,
-                    );
-                  case ForgotPasswordView.routeName:
-                    return ForgotPasswordView(
-                      authController: authController,
-                    );
-                  case AccountEntryView.routeName:
-                    return AccountEntryView(
-                      data: routeSettings.arguments as Map<String, String>,
-                      dataController: dataController,
-                    );
-
-                  case Setter.routeName:
-                  default:
-                    return Setter(
-                      authController: authController,
-                      dataController: dataController,
-                    );
+                if (isWideScreen(context)) {
+                  return WideNav(
+                    dataController: dataController,
+                    authController: authController,
+                    child: getPage(routeSettings),
+                  );
                 }
+                return getPage(routeSettings);
               },
             );
           },
@@ -128,98 +103,157 @@ class MyApp extends StatelessWidget {
       },
     );
   }
-}
 
-class WebNav extends StatelessWidget {
-  const WebNav(
-      {required this.route, super.key, required this.data, required this.auth});
+  Widget getPage(RouteSettings routeSettings) {
+    switch (routeSettings.name) {
+      case SettingsView.routeName:
+        return SettingsView(controller: settingsController);
+      case SignUpView.routeName:
+        return SignUpView(
+          authController: authController,
+        );
+      case ProfileView.routeName:
+        return ProfileView(
+          authController: authController,
+        );
+      case ForgotPasswordView.routeName:
+        return ForgotPasswordView(
+          authController: authController,
+        );
+      case AccountEntryView.routeName:
+        return AccountEntryView(
+          data: routeSettings.arguments as Map<String, String>,
+          dataController: dataController,
+        );
 
-  final DataController data;
-  final AuthController auth;
-  final String route;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 300,
-      height: screenHeight(context),
-      child: Container(
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment.topLeft,
-            radius: 2,
-            colors: [
-              Color.fromARGB(255, 0x0b, 0x1d, 0x33),
-              Color.fromARGB(255, 0x00, 0x23, 0x66),
-            ],
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.only(top: 40),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const LogoWhite(),
-
-              webScreen(data, auth),
-
-              // else const Text('Upturn')
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget webScreen(
-      DataController dataController, AuthController authController) {
-    if (dataController.dbInitialized == true) {
-      authController.registerAuthListener();
-
-      return const Text('Upturn');
-    }
-    // * Wait for the database to initialize
-    if (dataController.dbInitialized == false ||
-        (authController.loggedIn == true && authController.user == null)) {
-      return const Text("Login");
-    }
-
-    // * Check if user is logged in
-    if (authController.loggedIn == false) {
-      return const Text("Loading");
-    } else {
-      // * User is logged in
-      return const NavRail();
+      case Setter.routeName:
+      default:
+        return Setter(
+          authController: authController,
+          dataController: dataController,
+        );
     }
   }
 }
 
-class NavRail extends StatefulWidget {
-  const NavRail({
+class WideNav extends StatefulWidget {
+  const WideNav({
     super.key,
+    required this.dataController,
+    required this.authController,
+    required this.child,
   });
 
+  final DataController dataController;
+  final AuthController authController;
+  final Widget child;
+
   @override
-  State<NavRail> createState() => _NavRailState();
+  State<WideNav> createState() => _WideNavState();
 }
 
-class _NavRailState extends State<NavRail> {
-  List<NavigationRailDestination> destinations = destinationsData
-      .map((e) => NavigationRailDestination(
-            icon: Icon(e['Home']),
-            label: Text(e.keys.first),
-          ))
-      .toList();
-  int selectedIndex = 0;
+class _WideNavState extends State<WideNav> {
+  @override
+  void initState() {
+    widget.dataController.addListener(() {
+      setState(() {});
+    });
+    widget.authController.addListener(() {
+      setState(() {});
+    });
+
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return NavigationRail(
-        destinations: destinations,
-        selectedIndex: selectedIndex,
-        onDestinationSelected: (int index) {
-          setState(() {
-            selectedIndex = index;
-          });
-        });
+    var showLoading = widget.dataController.dbInitialized == false ||
+        (widget.authController.loggedIn == true &&
+            widget.authController.user == null);
+    return Scaffold(
+      body: Stack(
+        children: [
+          Container(
+            width: screenWidth(context),
+            height: screenHeight(context),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomLeft,
+                  colors: gradientColors),
+            ),
+          ),
+          Row(
+            children: [
+              Builder(builder: (context) {
+                if (showLoading) {
+                  return const SizedBox();
+                }
+
+                // * Check if user is logged in
+                if (widget.authController.loggedIn == false) {
+                  return SizedBox(
+                    width: screenWidth(context) / 3,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 40, vertical: 50),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const LogoWhite(),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          SvgPicture.asset('assets/images/supercharge.svg'),
+                          RichText(
+                            text: const TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: 'your business growth with',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w300,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: ' Third Eye',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 30,
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                } else {
+                  return const SizedBox(
+                    width: 350,
+                  );
+                }
+              }),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: showLoading
+                      ? const BorderRadius.only(
+                          topLeft: Radius.circular(0),
+                          bottomLeft: Radius.circular(0),
+                        )
+                      : const BorderRadius.only(
+                          topLeft: Radius.circular(40),
+                          bottomLeft: Radius.circular(40),
+                        ),
+                  child: widget.child,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }
