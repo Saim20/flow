@@ -1,17 +1,20 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/src/helpers/responsiveness.dart';
+import 'package:third_eye/src/pages/setter/home/data.dart';
 import 'package:third_eye/src/pages/setter/home/destinations/entries/account_entry_view.dart';
+import 'package:third_eye/src/pages/setter/home/home_view.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
+import 'package:third_eye/src/pages/setter/login/login_view.dart';
 import 'package:third_eye/src/pages/setter/setter.dart';
 import 'package:third_eye/src/pages/setter/login/signup/sign_up_view.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/pages/visualization/visualization_view.dart';
+import 'package:third_eye/src/widgets/logo_white.dart';
 
 import 'controllers/settings/settings_controller.dart';
 import 'pages/settings/settings_view.dart';
@@ -88,7 +91,6 @@ class MyApp extends StatelessWidget {
             return MaterialPageRoute<void>(
               settings: routeSettings,
               builder: (BuildContext context) {
-                log(routeSettings.name ?? 'none');
                 switch (routeSettings.name) {
                   case SettingsView.routeName:
                     return SettingsView(controller: settingsController);
@@ -107,8 +109,10 @@ class MyApp extends StatelessWidget {
                       authController: authController,
                     );
                   case AccountEntryView.routeName:
-                    return AccountEntryView(data: routeSettings.arguments as Map<String, String>,
-                    dataController: dataController,);
+                    return AccountEntryView(
+                      data: routeSettings.arguments as Map<String, String>,
+                      dataController: dataController,
+                    );
 
                   case Setter.routeName:
                   default:
@@ -116,7 +120,6 @@ class MyApp extends StatelessWidget {
                       authController: authController,
                       dataController: dataController,
                     );
-                  
                 }
               },
             );
@@ -124,5 +127,99 @@ class MyApp extends StatelessWidget {
         );
       },
     );
+  }
+}
+
+class WebNav extends StatelessWidget {
+  const WebNav(
+      {required this.route, super.key, required this.data, required this.auth});
+
+  final DataController data;
+  final AuthController auth;
+  final String route;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 300,
+      height: screenHeight(context),
+      child: Container(
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment.topLeft,
+            radius: 2,
+            colors: [
+              Color.fromARGB(255, 0x0b, 0x1d, 0x33),
+              Color.fromARGB(255, 0x00, 0x23, 0x66),
+            ],
+          ),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(top: 40),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const LogoWhite(),
+
+              webScreen(data, auth),
+
+              // else const Text('Upturn')
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget webScreen(
+      DataController dataController, AuthController authController) {
+    if (dataController.dbInitialized == true) {
+      authController.registerAuthListener();
+
+      return const Text('Upturn');
+    }
+    // * Wait for the database to initialize
+    if (dataController.dbInitialized == false ||
+        (authController.loggedIn == true && authController.user == null)) {
+      return const Text("Login");
+    }
+
+    // * Check if user is logged in
+    if (authController.loggedIn == false) {
+      return const Text("Loading");
+    } else {
+      // * User is logged in
+      return const NavRail();
+    }
+  }
+}
+
+class NavRail extends StatefulWidget {
+  const NavRail({
+    super.key,
+  });
+
+  @override
+  State<NavRail> createState() => _NavRailState();
+}
+
+class _NavRailState extends State<NavRail> {
+  List<NavigationRailDestination> destinations = destinationsData
+      .map((e) => NavigationRailDestination(
+            icon: Icon(e['Home']),
+            label: Text(e.keys.first),
+          ))
+      .toList();
+  int selectedIndex = 0;
+  @override
+  Widget build(BuildContext context) {
+    return NavigationRail(
+        destinations: destinations,
+        selectedIndex: selectedIndex,
+        onDestinationSelected: (int index) {
+          setState(() {
+            selectedIndex = index;
+          });
+        });
   }
 }

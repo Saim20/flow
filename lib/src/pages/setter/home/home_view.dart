@@ -53,6 +53,7 @@ class _HomeViewState extends State<HomeView> {
     return Scaffold(
       body: Column(
         children: [
+          if (!isWideScreen(context)) // wide screen
           Container(
             width: screenWidth(context),
             decoration: const BoxDecoration(
@@ -138,30 +139,32 @@ class _HomeViewState extends State<HomeView> {
           ),
         ],
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: index,
-        iconSize: 35,
-        onTap: (value) {
-          pageController.animateToPage(
-            value,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.ease,
-          );
-        },
-        items: destinationsData.map((e) {
-          late BottomNavigationBarItem item;
-          e.forEach((key, value) {
-            item = BottomNavigationBarItem(
-              icon: Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Icon(value),
-              ),
-              label: key,
-            );
-          });
-          return item;
-        }).toList(),
-      ),
+      bottomNavigationBar: isWideScreen(context)
+          ? null
+          : BottomNavigationBar(
+              currentIndex: index,
+              iconSize: 35,
+              onTap: (value) {
+                pageController.animateToPage(
+                  value,
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.ease,
+                );
+              },
+              items: destinationsData.map((e) {
+                late BottomNavigationBarItem item;
+                e.forEach((key, value) {
+                  item = BottomNavigationBarItem(
+                    icon: Padding(
+                      padding: const EdgeInsets.only(bottom: 5),
+                      child: Icon(value),
+                    ),
+                    label: key,
+                  );
+                });
+                return item;
+              }).toList(),
+            ),
     );
   }
 }

@@ -20,22 +20,21 @@ class _AccountEntryViewState extends State<AccountEntryView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.data['Title']!), 
+        title: Text(widget.data['Title']!),
       ),
       body: Center(
           child: Padding(
         padding: const EdgeInsets.all(40.0),
-        child:         ResponsiveCard(children: [
-                  const Logo(),
-                  const SizedBox(height: 20),
-                  TextFormField(
-                      decoration: const InputDecoration(
-                    hintText: 'Amount',
-                  )),
-                  const SizedBox(height: 20),
-                  ElevatedButton(
-                      onPressed: () {}, child: const Text('Submit')),
-                ]),
+        child: ResponsiveCard(children: [
+          const Logo(),
+          const SizedBox(height: 20),
+          TextFormField(
+              decoration: const InputDecoration(
+            hintText: 'Amount',
+          )),
+          const SizedBox(height: 20),
+          ElevatedButton(onPressed: () {}, child: const Text('Submit')),
+        ]),
       )),
     );
   }
@@ -51,21 +50,20 @@ class ResponsiveCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return isWideScreen(context)? 
-    Card(
-      child: Padding(
-        padding: const EdgeInsets.all(40.0),
-        child: SizedBox(
-          width: 400,
-          child: Column(
+    return isWideScreen(context)
+        ? Card(
+            child: Padding(
+              padding: const EdgeInsets.all(40.0),
+              child: SizedBox(
+                width: 400,
+                child: Column(
+                  children: children,
+                ),
+              ),
+            ),
+          )
+        : Column(
             children: children,
-          ),
-        ),
-      ),
-    )
-    :
-    Column(
-      children: children,
-    );
+          );
   }
 }
