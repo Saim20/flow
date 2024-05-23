@@ -77,11 +77,13 @@ class GreetingsPanel extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.of(context).pushNamed(ProfileView.routeName);
+                    IconButton(
+                      onPressed: () {
+                        Navigator.of(context)
+                            .pushNamed(ProfileView.routeName);
                       },
-                      child: CircleAvatar(
+
+                      icon: CircleAvatar(
                         radius: 20,
                         backgroundImage: authController.user!.profilePicture,
                       ),

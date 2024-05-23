@@ -43,7 +43,7 @@ ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
 
 TextButtonThemeData textButtonTheme = TextButtonThemeData(
   style: ButtonStyle(
-    foregroundColor: MaterialStateProperty.all(textButtonColor),
+    foregroundColor: MaterialStateProperty.all(textColor), //changed to blue
   ),
 );
 
