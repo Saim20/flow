@@ -11,6 +11,8 @@ import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 
+import '../../../widgets/greetings_panel.dart';
+
 class HomeView extends StatefulWidget {
   const HomeView({
     super.key,
@@ -68,42 +70,7 @@ class _HomeViewState extends State<HomeView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(40, 25, 10, 10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const LogoWhite(),
-                        Row(
-                          children: [
-                            IconButton(
-                              onPressed: () {
-                                // TODO open notifiacaions page
-                              },
-                              icon: const Icon(
-                                Icons.notifications,
-                                color: Colors.white,
-                                size: 40,
-                              ),
-                            ),
-                            const SizedBox(width: 10),
-                            GestureDetector(
-                              onTap: () {
-                                Navigator.of(context)
-                                    .pushNamed(ProfileView.routeName);
-                              },
-                              child: CircleAvatar(
-                                radius: 20,
-                                backgroundImage:
-                                    widget.authController.user!.profilePicture,
-                              ),
-                            ),
-                            const SizedBox(width: 20),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
+                  GreetingsPanel(authController: widget.authController,),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(40, 0, 0, 20),
                     child: Text(
