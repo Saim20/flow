@@ -6,7 +6,9 @@ import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/pages/setter/home/data.dart';
-import 'package:third_eye/src/pages/setter/home/destinations/entries/account_entry_view.dart';
+import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
+import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
+import 'package:third_eye/src/pages/setter/home/home_view.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
 import 'package:third_eye/src/pages/setter/setter.dart';
@@ -16,6 +18,7 @@ import 'package:third_eye/src/widgets/greetings_panel.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 
 import 'controllers/settings/settings_controller.dart';
+import 'pages/setter/home/list/list_view.dart';
 import 'pages/settings/settings_view.dart';
 
 /// The Widget that configures your application.
@@ -127,7 +130,16 @@ class MyApp extends StatelessWidget {
           data: routeSettings.arguments as Map<String, String>,
           dataController: dataController,
         );
-
+      case HomeView.routeName:
+        return const HomeView();
+      case EntriesView.routeName:
+        return EntriesView(
+          dataController: dataController,
+        );
+      case ListsView.routeName:
+        return ListsView(
+          dataController: dataController,
+        );
       case Setter.routeName:
       default:
         return Setter(
@@ -206,7 +218,8 @@ class _WideNavState extends State<WideNav> {
                           const SizedBox(
                             height: 10,
                           ),
-                          SvgPicture.asset('assets/images/supercharge.svg'),// TODO: change this to something more visually pleasant
+                          SvgPicture.asset(
+                              'assets/images/supercharge.svg'), // TODO: change this to something more visually pleasant
                           RichText(
                             text: const TextSpan(
                               children: [
@@ -233,7 +246,9 @@ class _WideNavState extends State<WideNav> {
                     ),
                   );
                 } else {
-                  return  WebNavRail(authController: widget.authController,);
+                  return WideNavRail(
+                    authController: widget.authController,
+                  );
                 }
               }),
               Expanded(
@@ -258,46 +273,50 @@ class _WideNavState extends State<WideNav> {
   }
 }
 
-class WebNavRail extends StatefulWidget {
-  const WebNavRail({
+class WideNavRail extends StatefulWidget {
+  const WideNavRail({
     super.key,
     required this.authController,
   });
 
   final AuthController authController;
   @override
-  State<WebNavRail> createState() => _WebNavRailState();
+  State<WideNavRail> createState() => _WideNavRailState();
 }
 
-class _WebNavRailState extends State<WebNavRail> {
-  PageController _pageController = PageController();// TODO somehow get page controller instance made in HomeView
+class _WideNavRailState extends State<WideNavRail> {
+  PageController _pageController =
+      PageController(); // TODO somehow get page controller instance made in HomeView
   //late int test = 0;
   @override
   Widget build(BuildContext context) {
-    return  SizedBox(
+    return SizedBox(
       width: 350,
       child: NavigationRail(
         unselectedLabelTextStyle: const TextStyle(color: Colors.white),
         unselectedIconTheme: const IconThemeData(color: Colors.white),
         selectedLabelTextStyle: TextStyle(color: buttonColor),
         indicatorColor: buttonColor,
-        
-        leading: GreetingsPanel(authController: widget.authController,),
+
+        leading: GreetingsPanel(
+          authController: widget.authController,
+        ),
 
         backgroundColor: Colors.transparent,
-        
-        selectedIndex: _pageController.hasClients ? _pageController.page!.round() : 0, //page no double ken?XD
+
+        selectedIndex: _pageController.hasClients
+            ? _pageController.page!.round()
+            : 0, //page no double ken?XD
         extended: true,
         destinations: destinationsData.map((e) {
           return NavigationRailDestination(
-            icon:Padding(
-                      padding: const EdgeInsets.only(bottom: 5),
-                      child: Icon(e.values.first),
-                    ),
+            icon: Padding(
+              padding: const EdgeInsets.only(bottom: 5),
+              child: Icon(e.values.first),
+            ),
             label: Text(e.keys.first),
           );
-        }
-        ).toList(),
+        }).toList(),
         onDestinationSelected: (int index) {
           _pageController.animateToPage(
             index,
@@ -305,9 +324,7 @@ class _WebNavRailState extends State<WebNavRail> {
             curve: Curves.easeInOut,
           );
         },
-        
       ),
     );
-
   }
 }

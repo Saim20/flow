@@ -1,135 +1,151 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:third_eye/src/helpers/responsiveness.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
-import 'package:third_eye/src/pages/setter/home/data.dart';
-import 'package:third_eye/src/pages/setter/home/destinations/entries/entry.dart';
-import 'package:third_eye/src/pages/setter/home/destinations/home.dart';
-import 'package:third_eye/src/pages/setter/home/destinations/list.dart';
-import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
+import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
-import 'package:third_eye/src/widgets/logo_white.dart';
 
-import '../../../widgets/greetings_panel.dart';
+import '../../../widgets/dashboard_card.dart';
 
 class HomeView extends StatefulWidget {
-  const HomeView({
-    super.key,
-    required this.authController,
-    required this.dataController,
-  });
+  const HomeView({super.key});
 
-  final AuthController authController;
-  final DataController dataController;
+  static const String routeName = '/home';
 
   @override
   State<HomeView> createState() => _HomeViewState();
 }
 
 class _HomeViewState extends State<HomeView> {
-  PageController pageController = PageController();
-  int index = 0;
-
-  @override
-  void initState() {
-    widget.dataController.getSheets();
-    super.initState();
-  }
-
   @override
   Widget build(BuildContext context) {
-    SystemUiOverlayStyle systemUiOverlayStyle = const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-    );
-    SystemChrome.setSystemUIOverlayStyle(systemUiOverlayStyle);
-    List<Widget> destinations = [
-      const HomeDestination(),
-      EntryDestination(
-        dataController: widget.dataController,
-      ),
-      ListDestination(
-        dataController: widget.dataController,
-      ),
-    ];
-    return Scaffold(
-      body: Column(
-        children: [
-          if (!isWideScreen(context)) // wide screen
-          Container(
-            width: screenWidth(context),
-            decoration: BoxDecoration(
-              gradient: RadialGradient(
-                center: Alignment.topLeft,
-                radius: 2,
-                colors: gradientColors,
-              ),
-            ),
-            child: SafeArea(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  GreetingsPanel(authController: widget.authController,),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(40, 0, 0, 20),
-                    child: Text(
-                      'Greetings ${widget.authController.user!.fullname.split(' ')[0]}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 21,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
+    return Column(
+      children: [
+        Expanded(
+          child: ListView(
+            children: [
+              const Padding(
+                padding: EdgeInsets.only(top: 10),
+                child: Text(
+                  'My Dashboards',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
                   ),
-                ],
+                ),
               ),
-            ),
+              const SizedBox(height: 10),
+              Center(
+                child: Wrap(
+                    //Responsive
+                    spacing: 20,
+                    runSpacing: 20,
+                    children: [
+                      DashboardCard(
+                        title: 'Sales',
+                        unit: 'Taka',
+                        amount: 325000,
+                        date: DateTime.now(),
+                        monthlyTarget: 5000000,
+                        monthlyReached: 620000,
+                      ),
+                      DashboardCard(
+                        title: 'Expense',
+                        unit: 'Taka',
+                        amount: 50000,
+                        date: DateTime.now(),
+                        monthlyTarget: 800000,
+                        monthlyReached: 300000,
+                      ),
+                      DashboardCard(
+                        title: 'Cash Collection',
+                        unit: 'Taka',
+                        amount: 40000,
+                        date: DateTime.now(),
+                        monthlyTarget: 5000000,
+                        monthlyReached: 4000000,
+                      ),
+                      DashboardCard(
+                        title: 'Due Accrued',
+                        unit: 'Taka',
+                        amount: 75000,
+                        date: DateTime.now(),
+                        monthlyTarget: 600000,
+                        monthlyReached: 80000,
+                      ),
+                      DashboardCard(
+                        title: 'RM Inventory Stock',
+                        unit: 'Units',
+                        amount: 4000,
+                        date: DateTime.now(),
+                        monthlyTarget: 200000,
+                        monthlyReached: 12000,
+                      ),
+                      DashboardCard(
+                        title: 'FG Inventory Stock',
+                        unit: 'Units',
+                        amount: 6000,
+                        date: DateTime.now(),
+                        monthlyTarget: 600000,
+                        monthlyReached: 25000,
+                      ),
+                    ]),
+              ),
+              // Padding(
+              //   padding: EdgeInsets.only(top: 10),
+              //   child: Image(
+              //     image: AssetImage('assets/images/dashboard.png'),
+              //     fit: BoxFit.cover,
+              //   ),
+              // ),
+              const Padding(
+                padding: EdgeInsets.only(top: 10),
+                child: Text(
+                  'My Project Management',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const Padding(
+                padding: EdgeInsets.only(top: 10),
+                child: Image(
+                  image: AssetImage('assets/images/dashboard2.png'),
+                  fit: BoxFit.cover,
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
           ),
-          Expanded(
-            child: PageView(
-              controller: pageController,
-              children: destinations
-                  .map((e) => Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 40),
-                        child: e,
-                      ))
-                  .toList(),
-              onPageChanged: (value) {
-                setState(() {
-                  index = value;
-                });
-              },
-            ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5),
+          child: Row(
+            children: [
+              Expanded(
+                flex: 2,
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: customElevatedButtonTheme!.copyWith(
+                    backgroundColor: MaterialStatePropertyAll(buttonColor),
+                    foregroundColor: MaterialStatePropertyAll(textColor),
+                  ),
+                  child: const Text('Edit Schedule'),
+                ),
+              ),
+              const SizedBox(
+                width: 10,
+              ),
+              Expanded(
+                flex: 3,
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: customElevatedButtonTheme,
+                  child: const Text('Create a New Schedule'),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-      bottomNavigationBar: isWideScreen(context)
-          ? null
-          : BottomNavigationBar(
-              currentIndex: index,
-              iconSize: 35,
-              onTap: (value) {
-                pageController.animateToPage(
-                  value,
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.ease,
-                );
-              },
-              items: destinationsData.map((e) {
-                late BottomNavigationBarItem item;
-                e.forEach((key, value) {
-                  item = BottomNavigationBarItem(
-                    icon: Padding(
-                      padding: const EdgeInsets.only(bottom: 5),
-                      child: Icon(value),
-                    ),
-                    label: key,
-                  );
-                });
-                return item;
-              }).toList(),
-            ),
+        )
+      ],
     );
   }
 }

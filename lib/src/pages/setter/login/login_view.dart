@@ -7,7 +7,7 @@ import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/helpers/result_processor.dart';
 import 'package:third_eye/src/helpers/validators.dart';
-import 'package:third_eye/src/pages/setter/home/destinations/entries/account_entry_view.dart';
+import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
 import 'package:third_eye/src/pages/setter/login/signup/sign_up_view.dart';
 import 'package:third_eye/src/widgets/loading_button.dart';

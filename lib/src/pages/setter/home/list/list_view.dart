@@ -4,21 +4,21 @@ import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/widgets/text_field_button.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class ListDestination extends StatefulWidget {
-  const ListDestination({
+class ListsView extends StatefulWidget {
+  const ListsView({
     super.key,
     required this.dataController,
   });
 
-  static const String destinationName = 'Entry';
+  static const String routeName = '/list';
 
   final DataController dataController;
 
   @override
-  State<ListDestination> createState() => _ListDestinationState();
+  State<ListsView> createState() => _ListsViewState();
 }
 
-class _ListDestinationState extends State<ListDestination> {
+class _ListsViewState extends State<ListsView> {
   String selectedMonth = monthName(getLastMonthNumber(DateTime.now().month));
   String selectedReport = 'Income Statement';
 

@@ -40,10 +40,8 @@ class AuthController with ChangeNotifier {
     required String phoneNumber,
   }) async {
     try {
-      var currentUser =
-          await _authService.signUp(email, password, fullName, phoneNumber);
+      await _authService.signUp(email, password, fullName, phoneNumber);
       user = UpUser(
-        id: currentUser!.id,
         email: email,
         fullname: fullName,
         phoneNumber: phoneNumber,
@@ -68,9 +66,8 @@ class AuthController with ChangeNotifier {
       final currentUser = await _authService.signIn(email, password);
       log(currentUser!.userMetadata.toString());
       user = UpUser(
-        id: currentUser.id,
         email: currentUser.email!,
-        fullname: currentUser.userMetadata?['full_name']??'',
+        fullname: currentUser.userMetadata?['full_name'] ?? '',
         phoneNumber: currentUser.phone,
         profilePicture: const AssetImage('assets/images/default_user.png'),
       );
@@ -95,7 +92,6 @@ class AuthController with ChangeNotifier {
 
       // * Set app user
       user = UpUser(
-        id: currentUser.id,
         email: currentUser.email!,
         fullname: currentUser.userMetadata?['full_name'] ?? 'Google User',
         phoneNumber: currentUser.phone ?? '',

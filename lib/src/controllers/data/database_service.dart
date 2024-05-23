@@ -9,27 +9,29 @@ class DatabaseService {
   late Db _db;
   static const _uriString =
       "mongodb+srv://dbUser:vpSfYjrbhBiTHZME@cluster0.x45ogqj.mongodb.net/upturn?retryWrites=true&w=majority&appName=Cluster0";
-  static const String webConnectionUrl =
-      'https://ap-south-1.aws.data.mongodb-api.com/app/application-0-nejgxew/endpoint/';
+  static const String webConnectionUrl = 'http://localhost:3000/';
   static const Map<String, String> headers = {
-    'Content-Type': 'application/json'
+    'Content-Type': 'application/json',
   };
 
   Future<http.Response> _postRequest(String api, Map<String, dynamic> body,
       Map<String, String> headers) async {
-    final response = await http.post(Uri.parse(webConnectionUrl + api),
+    log(jsonEncode(body));
+    final response = await http.post(Uri.parse("$webConnectionUrl$api"),
         headers: headers, body: jsonEncode(body));
 
     return response;
   }
 
   Future<void> initDatabase() async {
-    try {
-      _db = await Db.create(_uriString);
-      await _db.open();
-      log('Database initialized');
-    } on Exception catch (e) {
-      log(e.toString());
+    if (!kIsWeb) {
+      try {
+        _db = await Db.create(_uriString);
+        await _db.open();
+        log('Database initialized');
+      } on Exception catch (e) {
+        log(e.toString());
+      }
     }
   }
 
@@ -56,14 +58,18 @@ class DatabaseService {
   Future<Map<String, dynamic>?> getUser(String email) async {
     if (kIsWeb) {
       try {
+        final reqBody = {
+          'email': email,
+        };
         http.Response response =
-            await _postRequest('getuser', {'email': email}, headers);
+            await _postRequest('getuser', reqBody, headers);
         if (response.statusCode == 200) {
-          return response.body as Map<String, dynamic>;
+          log(response.body);
+          return jsonDecode(response.body);
         }
-        log(response.body.toString());
         return null;
       } catch (e) {
+        log(e.toString());
         rethrow;
       }
     }

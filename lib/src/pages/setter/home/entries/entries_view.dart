@@ -3,23 +3,23 @@ import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 
-import '../../../../../widgets/entry_button.dart';
+import '../../../../widgets/entry_button.dart';
 
-class EntryDestination extends StatefulWidget {
-  const EntryDestination({
+class EntriesView extends StatefulWidget {
+  const EntriesView({
     super.key,
     required this.dataController,
   });
 
-  static const String destinationName = 'Entry';
+  static const String routeName = '/entries';
 
   final DataController dataController;
 
   @override
-  State<EntryDestination> createState() => _EntryDestinationState();
+  State<EntriesView> createState() => _EntriesViewState();
 }
 
-class _EntryDestinationState extends State<EntryDestination> {
+class _EntriesViewState extends State<EntriesView> {
   String selected = 'Inventory';
 
   @override

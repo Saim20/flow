@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/pages/setter/home/destinations/entries/account_entry_view.dart';
+import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
 
 class EntryButton extends StatelessWidget {
   const EntryButton({
