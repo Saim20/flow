@@ -130,8 +130,8 @@ class MyApp extends StatelessWidget {
           data: routeSettings.arguments as Map<String, String>,
           dataController: dataController,
         );
-      case HomeView.routeName:
-        return const HomeView();
+      // case HomeView.routeName:
+      //   return const HomeView();
       case EntriesView.routeName:
         return EntriesView(
           dataController: dataController,
