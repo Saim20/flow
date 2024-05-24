@@ -16,136 +16,138 @@ class HomeView extends StatefulWidget {
 class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Expanded(
-          child: ListView(
-            children: [
-              const Padding(
-                padding: EdgeInsets.only(top: 10),
-                child: Text(
-                  'My Dashboards',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
+    return Scaffold(
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: Text(
+                    'My Dashboards',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              Center(
-                child: Wrap(
-                    //Responsive
-                    spacing: 20,
-                    runSpacing: 20,
-                    children: [
-                      DashboardCard(
-                        title: 'Sales',
-                        unit: 'Taka',
-                        amount: 325000,
-                        date: DateTime.now(),
-                        monthlyTarget: 5000000,
-                        monthlyReached: 620000,
-                      ),
-                      DashboardCard(
-                        title: 'Expense',
-                        unit: 'Taka',
-                        amount: 50000,
-                        date: DateTime.now(),
-                        monthlyTarget: 800000,
-                        monthlyReached: 300000,
-                      ),
-                      DashboardCard(
-                        title: 'Cash Collection',
-                        unit: 'Taka',
-                        amount: 40000,
-                        date: DateTime.now(),
-                        monthlyTarget: 5000000,
-                        monthlyReached: 4000000,
-                      ),
-                      DashboardCard(
-                        title: 'Due Accrued',
-                        unit: 'Taka',
-                        amount: 75000,
-                        date: DateTime.now(),
-                        monthlyTarget: 600000,
-                        monthlyReached: 80000,
-                      ),
-                      DashboardCard(
-                        title: 'RM Inventory Stock',
-                        unit: 'Units',
-                        amount: 4000,
-                        date: DateTime.now(),
-                        monthlyTarget: 200000,
-                        monthlyReached: 12000,
-                      ),
-                      DashboardCard(
-                        title: 'FG Inventory Stock',
-                        unit: 'Units',
-                        amount: 6000,
-                        date: DateTime.now(),
-                        monthlyTarget: 600000,
-                        monthlyReached: 25000,
-                      ),
-                    ]),
-              ),
-              // Padding(
-              //   padding: EdgeInsets.only(top: 10),
-              //   child: Image(
-              //     image: AssetImage('assets/images/dashboard.png'),
-              //     fit: BoxFit.cover,
-              //   ),
-              // ),
-              const Padding(
-                padding: EdgeInsets.only(top: 10),
-                child: Text(
-                  'My Project Management',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
+                const SizedBox(height: 10),
+                Center(
+                  child: Wrap(
+                      //Responsive
+                      spacing: 20,
+                      runSpacing: 20,
+                      children: [
+                        DashboardCard(
+                          title: 'Sales',
+                          unit: 'Taka',
+                          amount: 325000,
+                          date: DateTime.now(),
+                          monthlyTarget: 5000000,
+                          monthlyReached: 620000,
+                        ),
+                        DashboardCard(
+                          title: 'Expense',
+                          unit: 'Taka',
+                          amount: 50000,
+                          date: DateTime.now(),
+                          monthlyTarget: 800000,
+                          monthlyReached: 300000,
+                        ),
+                        DashboardCard(
+                          title: 'Cash Collection',
+                          unit: 'Taka',
+                          amount: 40000,
+                          date: DateTime.now(),
+                          monthlyTarget: 5000000,
+                          monthlyReached: 4000000,
+                        ),
+                        DashboardCard(
+                          title: 'Due Accrued',
+                          unit: 'Taka',
+                          amount: 75000,
+                          date: DateTime.now(),
+                          monthlyTarget: 600000,
+                          monthlyReached: 80000,
+                        ),
+                        DashboardCard(
+                          title: 'RM Inventory Stock',
+                          unit: 'Units',
+                          amount: 4000,
+                          date: DateTime.now(),
+                          monthlyTarget: 200000,
+                          monthlyReached: 12000,
+                        ),
+                        DashboardCard(
+                          title: 'FG Inventory Stock',
+                          unit: 'Units',
+                          amount: 6000,
+                          date: DateTime.now(),
+                          monthlyTarget: 600000,
+                          monthlyReached: 25000,
+                        ),
+                      ]),
+                ),
+                // Padding(
+                //   padding: EdgeInsets.only(top: 10),
+                //   child: Image(
+                //     image: AssetImage('assets/images/dashboard.png'),
+                //     fit: BoxFit.cover,
+                //   ),
+                // ),
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: Text(
+                    'My Project Management',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-              ),
-              const Padding(
-                padding: EdgeInsets.only(top: 10),
-                child: Image(
-                  image: AssetImage('assets/images/dashboard2.png'),
-                  fit: BoxFit.cover,
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: Image(
+                    image: AssetImage('assets/images/dashboard2.png'),
+                    fit: BoxFit.cover,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 10),
-            ],
+                const SizedBox(height: 10),
+              ],
+            ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 5),
-          child: Row(
-            children: [
-              Expanded(
-                flex: 2,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: customElevatedButtonTheme!.copyWith(
-                    backgroundColor: MaterialStatePropertyAll(buttonColor),
-                    foregroundColor: MaterialStatePropertyAll(textColor),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: customElevatedButtonTheme!.copyWith(
+                      backgroundColor: MaterialStatePropertyAll(buttonColor),
+                      foregroundColor: MaterialStatePropertyAll(textColor),
+                    ),
+                    child: const Text('Edit Schedule'),
                   ),
-                  child: const Text('Edit Schedule'),
                 ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Expanded(
-                flex: 3,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: customElevatedButtonTheme,
-                  child: const Text('Create a New Schedule'),
+                const SizedBox(
+                  width: 10,
                 ),
-              ),
-            ],
-          ),
-        )
-      ],
+                Expanded(
+                  flex: 3,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: customElevatedButtonTheme,
+                    child: const Text('Create a New Schedule'),
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
 }
