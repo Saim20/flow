@@ -14,6 +14,7 @@ import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password
 import 'package:third_eye/src/pages/setter/setter.dart';
 import 'package:third_eye/src/pages/setter/login/signup/sign_up_view.dart';
 import 'package:third_eye/src/theme.dart';
+import 'package:third_eye/src/widgets/custom_nav_drawer.dart';
 import 'package:third_eye/src/widgets/greetings_panel.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 
@@ -246,9 +247,7 @@ class _WideNavState extends State<WideNav> {
                     ),
                   );
                 } else {
-                  return WideNavRail(
-                    authController: widget.authController,
-                  );
+                  return CustomNavDrawer( authController: widget.authController,);
                 }
               }),
               Expanded(
@@ -259,8 +258,8 @@ class _WideNavState extends State<WideNav> {
                           bottomLeft: Radius.circular(0),
                         )
                       : const BorderRadius.only(
-                          topLeft: Radius.circular(40),
-                          bottomLeft: Radius.circular(40),
+                          topLeft: Radius.circular(20),
+                          bottomLeft: Radius.circular(20),
                         ),
                   child: widget.child,
                 ),
