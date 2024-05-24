@@ -13,7 +13,7 @@ class Setter extends StatefulWidget {
     required this.dataController,
   });
 
-  static const routeName = '/';
+  static const routeName = '/check';
 
   final AuthController authController;
   final DataController dataController;

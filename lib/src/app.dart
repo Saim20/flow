@@ -93,14 +93,11 @@ class MyApp extends StatelessWidget {
             return MaterialPageRoute<void>(
               settings: routeSettings,
               builder: (BuildContext context) {
-                if (isWideScreen(context)) {
-                  return WideNav(
+                  return Nav(
                     dataController: dataController,
                     authController: authController,
                     child: getPage(routeSettings),
                   );
-                }
-                return getPage(routeSettings);
               },
             );
           },
@@ -150,8 +147,8 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class WideNav extends StatefulWidget {
-  const WideNav({
+class Nav extends StatefulWidget {
+  const Nav({
     super.key,
     required this.dataController,
     required this.authController,
@@ -163,10 +160,10 @@ class WideNav extends StatefulWidget {
   final Widget child;
 
   @override
-  State<WideNav> createState() => _WideNavState();
+  State<Nav> createState() => _NavState();
 }
 
-class _WideNavState extends State<WideNav> {
+class _NavState extends State<Nav> {
   @override
   void initState() {
     widget.dataController.addListener(() {
@@ -204,7 +201,7 @@ class _WideNavState extends State<WideNav> {
                 }
 
                 // * Check if user is logged in
-                if (widget.authController.loggedIn == false) {
+                if (!widget.authController.loggedIn) {
                   return SizedBox(
                     width: screenWidth(context) / 3,
                     child: Padding(
@@ -245,7 +242,9 @@ class _WideNavState extends State<WideNav> {
                     ),
                   );
                 } else {
-                  return CustomNavDrawer( authController: widget.authController,);
+                  return CustomNavDrawer(
+                    authController: widget.authController,
+                  );
                 }
               }),
               Expanded(
@@ -259,7 +258,12 @@ class _WideNavState extends State<WideNav> {
                           topLeft: Radius.circular(20),
                           bottomLeft: Radius.circular(20),
                         ),
-                  child: widget.child,
+                  child: Scaffold(
+                    body: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 40),
+                      child: widget.child,
+                    ),
+                  ),
                 ),
               ),
             ],

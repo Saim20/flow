@@ -33,163 +33,161 @@ class _EntriesViewState extends State<EntriesView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: ListView(
-        children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: Text(
-              'Upturn Sheets',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-              ),
+    return ListView(
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(top: 10),
+          child: Text(
+            'Upturn Sheets',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 10),
-          ...inAppEntries.map(
-            (entry) => Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: EntryButton(
-                title: entry,
-                onPressed: () {
-                  Navigator.of(context)
-                      .pushNamed(AccountEntryView.routeName, arguments: {
-                    'title': entry,
-                  });
-                },
-              ),
-            ),
-          ),
-          ListenableBuilder(
-            listenable: widget.dataController,
-            builder: (context, child) {
-              if (widget.dataController.sheets == null) {
-                return const CircularProgressIndicator();
-              }
-              return Column(
-                children: [
-                  ...widget.dataController.sheets!.map(
-                    (sheet) => Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: EntryButton(
-                        title: sheet.name,
-                        onPressed: () {
-                          launchUrl(
-                            Uri.parse(sheet.url),
-                            mode: LaunchMode.externalNonBrowserApplication,
-                          );
-                        },
-                      ),
-                    ),
-                  )
-                ],
-              );
-            },
-          ),
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: Text(
-              'Data Import',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: Text(
-              'What is this file about',
-            ),
-          ),
-          Padding(
+        ),
+        const SizedBox(height: 10),
+        ...inAppEntries.map(
+          (entry) => Padding(
             padding: const EdgeInsets.only(top: 10),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 5,
-                  child: TextFormField(
-                    decoration: const InputDecoration(
-                      hintText: 'Enter description',
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  flex: 3,
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    style: customElevatedButtonTheme,
-                    child: const Text('Submit'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Container(
-              height: 160,
-              decoration: BoxDecoration(
-                color: textFieldColor,
-              ),
-              child: const Row(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.all(40.0),
-                    child: Image(
-                      image: AssetImage('assets/images/folder.png'),
-                    ),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(right: 20),
-                      child: Text(
-                        'Select/Upload file from your device',
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: Text(
-              'My Data Tables',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: Text(
-              'Select a table to view',
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: DropdownButtonFormField<String>(
-              items: const [
-                DropdownMenuItem(value: 'Inventory', child: Text('Inventory')),
-                DropdownMenuItem(value: 'Expense', child: Text('Expense')),
-                DropdownMenuItem(value: 'Sales', child: Text('Sales')),
-                DropdownMenuItem(value: 'Orders', child: Text('Orders')),
-              ],
-              value: selected,
-              onChanged: (value) {
-                setState(() {
-                  selected = value!;
+            child: EntryButton(
+              title: entry,
+              onPressed: () {
+                Navigator.of(context)
+                    .pushNamed(AccountEntryView.routeName, arguments: {
+                  'title': entry,
                 });
               },
             ),
           ),
-          const SizedBox(height: 10),
-        ],
-      ),
+        ),
+        ListenableBuilder(
+          listenable: widget.dataController,
+          builder: (context, child) {
+            if (widget.dataController.sheets == null) {
+              return const CircularProgressIndicator();
+            }
+            return Column(
+              children: [
+                ...widget.dataController.sheets!.map(
+                  (sheet) => Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: EntryButton(
+                      title: sheet.name,
+                      onPressed: () {
+                        launchUrl(
+                          Uri.parse(sheet.url),
+                          mode: LaunchMode.externalNonBrowserApplication,
+                        );
+                      },
+                    ),
+                  ),
+                )
+              ],
+            );
+          },
+        ),
+        const Padding(
+          padding: EdgeInsets.only(top: 10),
+          child: Text(
+            'Data Import',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.only(top: 10),
+          child: Text(
+            'What is this file about',
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Row(
+            children: [
+              Expanded(
+                flex: 5,
+                child: TextFormField(
+                  decoration: const InputDecoration(
+                    hintText: 'Enter description',
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                flex: 3,
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: customElevatedButtonTheme,
+                  child: const Text('Submit'),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: Container(
+            height: 160,
+            decoration: BoxDecoration(
+              color: textFieldColor,
+            ),
+            child: const Row(
+              children: [
+                Padding(
+                  padding: EdgeInsets.all(40.0),
+                  child: Image(
+                    image: AssetImage('assets/images/folder.png'),
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(right: 20),
+                    child: Text(
+                      'Select/Upload file from your device',
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.only(top: 10),
+          child: Text(
+            'My Data Tables',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.only(top: 10),
+          child: Text(
+            'Select a table to view',
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 10),
+          child: DropdownButtonFormField<String>(
+            items: const [
+              DropdownMenuItem(value: 'Inventory', child: Text('Inventory')),
+              DropdownMenuItem(value: 'Expense', child: Text('Expense')),
+              DropdownMenuItem(value: 'Sales', child: Text('Sales')),
+              DropdownMenuItem(value: 'Orders', child: Text('Orders')),
+            ],
+            value: selected,
+            onChanged: (value) {
+              setState(() {
+                selected = value!;
+              });
+            },
+          ),
+        ),
+        const SizedBox(height: 10),
+      ],
     );
   }
 }
