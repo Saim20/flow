@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:third_eye/router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/auth/auth_service.dart';
 
@@ -34,6 +35,11 @@ void main() async {
   // * Add listener for user auth state changes
   authController.registerAuthListener();
 
+  final appRouter = AppRouter (
+    dataController: dataController,
+    authController: authController,
+  );
+
   // Run the app and pass in the SettingsController. The app listens to the
   // SettingsController for changes, then passes it further down to the
   // SettingsView.
@@ -41,5 +47,6 @@ void main() async {
     settingsController: settingsController,
     authController: authController,
     dataController: dataController,
+    appRouter: appRouter,
   ));
 }

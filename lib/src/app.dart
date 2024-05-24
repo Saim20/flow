@@ -2,24 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:third_eye/router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/pages/setter/home/data.dart';
-import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
-import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
-import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
-import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
-import 'package:third_eye/src/pages/setter/setter.dart';
-import 'package:third_eye/src/pages/setter/login/signup/sign_up_view.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/custom_nav_drawer.dart';
 import 'package:third_eye/src/widgets/greetings_panel.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 
 import 'controllers/settings/settings_controller.dart';
-import 'pages/setter/home/list/list_view.dart';
-import 'pages/settings/settings_view.dart';
 
 /// The Widget that configures your application.
 class MyApp extends StatelessWidget {
@@ -28,11 +21,13 @@ class MyApp extends StatelessWidget {
     required this.settingsController,
     required this.authController,
     required this.dataController,
+    required this.appRouter,
   });
 
   final SettingsController settingsController;
   final AuthController authController;
   final DataController dataController;
+  final AppRouter appRouter;
   static const Color textColor = Color.fromARGB(255, 0x00, 0x25, 0x68);
 
   @override
@@ -44,7 +39,7 @@ class MyApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: settingsController,
       builder: (BuildContext context, Widget? child) {
-        return MaterialApp(
+        return MaterialApp.router(
           // Providing a restorationScopeId allows the Navigator built by the
           // MaterialApp to restore the navigation stack when a user leaves and
           // returns to the app after it has been killed while running in the
@@ -87,64 +82,67 @@ class MyApp extends StatelessWidget {
           // Disable debug checked mode banner
           debugShowCheckedModeBanner: false,
 
+          routerConfig: appRouter.router,
+
           // Define a function to handle named routes in order to support
           // Flutter web url navigation and deep linking.
-          onGenerateRoute: (RouteSettings routeSettings) {
-            return MaterialPageRoute<void>(
-              settings: routeSettings,
-              builder: (BuildContext context) {
-                  return Nav(
-                    dataController: dataController,
-                    authController: authController,
-                    child: getPage(routeSettings),
-                  );
-              },
-            );
-          },
+          // onGenerateRoute: (RouteSettings routeSettings) {
+          //   return MaterialPageRoute<void>(
+          //     settings: routeSettings,
+          //     builder: (BuildContext context) {
+          //       return Nav(
+          //         dataController: dataController,
+          //         authController: authController,
+          //         child: getPage(routeSettings),
+          //       );
+          //     },
+          //   );
+          // },
         );
       },
     );
   }
 
-  Widget getPage(RouteSettings routeSettings) {
-    switch (routeSettings.name) {
-      case SettingsView.routeName:
-        return SettingsView(controller: settingsController);
-      case SignUpView.routeName:
-        return SignUpView(
-          authController: authController,
-        );
-      case ProfileView.routeName:
-        return ProfileView(
-          authController: authController,
-        );
-      case ForgotPasswordView.routeName:
-        return ForgotPasswordView(
-          authController: authController,
-        );
-      case AccountEntryView.routeName:
-        return AccountEntryView(
-          data: routeSettings.arguments as Map<String, String>,
-          dataController: dataController,
-        );
-      // case HomeView.routeName:
-      //   return const HomeView();
-      case EntriesView.routeName:
-        return EntriesView(
-          dataController: dataController,
-        );
-      case ListsView.routeName:
-        return ListsView(
-          dataController: dataController,
-        );
-      case Setter.routeName:
-      default:
-        return Setter(
-          authController: authController,
-          dataController: dataController,
-        );
-    }
-  }
+  // Widget getPage(RouteSettings routeSettings) {
+  //   switch (routeSettings.name) {
+  //     case SettingsView.routeName:
+  //       return SettingsView(controller: settingsController);
+  //     case SignUpView.routeName:
+  //       return SignUpView(
+  //         authController: authController,
+  //       );
+  //     case ProfileView.routeName:
+  //       return ProfileView(
+  //         authController: authController,
+  //       );
+  //     case ForgotPasswordView.routeName:
+  //       return ForgotPasswordView(
+  //         authController: authController,
+  //       );
+  //     case AccountEntryView.routeName:
+  //       return AccountEntryView(
+  //         data: routeSettings.arguments as Map<String, String>,
+  //         dataController: dataController,
+  //       );
+  //     // case HomeView.routeName:
+  //     //   return const HomeView();
+  //     case EntriesView.routeName:
+  //       return EntriesView(
+  //         dataController: dataController,
+  //       );
+  //     case ListsView.routeName:
+  //       return ListsView(
+  //         dataController: dataController,
+  //       );
+  //     case Setter.routeName:
+  //     default:
+  //       return Setter(
+  //         authController: authController,
+  //         dataController: dataController,
+  //       );
+  //   }
+  // }
+
 }
 
 class Nav extends StatefulWidget {
@@ -286,7 +284,7 @@ class WideNavRail extends StatefulWidget {
 }
 
 class _WideNavRailState extends State<WideNavRail> {
-  PageController _pageController =
+  final PageController _pageController =
       PageController(); // TODO somehow get page controller instance made in HomeView
   //late int test = 0;
   @override

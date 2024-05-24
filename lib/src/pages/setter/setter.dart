@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
-import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
-import 'package:third_eye/src/pages/setter/home/list/list_view.dart';
+import 'package:third_eye/src/pages/setter/home/home_view.dart';
 import 'package:third_eye/src/pages/setter/login/login_view.dart';
 import 'package:third_eye/src/widgets/loading_screen.dart';
 
@@ -13,7 +12,7 @@ class Setter extends StatefulWidget {
     required this.dataController,
   });
 
-  static const routeName = '/check';
+  static const routeName = '/';
 
   final AuthController authController;
   final DataController dataController;
@@ -46,9 +45,7 @@ class _SetterState extends State<Setter> {
     if (widget.authController.loggedIn == false) {
       return LoginView(authController: widget.authController);
     } else {
-      return ListsView(
-        dataController: widget.dataController,
-      );
+      return const HomeView();
     }
   }
 }

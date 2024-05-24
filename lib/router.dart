@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/app.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
@@ -6,6 +7,10 @@ import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
 import 'package:third_eye/src/pages/setter/home/list/list_view.dart';
 
 import 'src/pages/setter/setter.dart';
+
+final GlobalKey<NavigatorState> _rootNavigator = GlobalKey(debugLabel: 'root');
+final GlobalKey<NavigatorState> _shellNavigator =
+    GlobalKey(debugLabel: 'shell');
 
 class AppRouter {
   final DataController dataController;
@@ -17,26 +22,34 @@ class AppRouter {
     required this.authController,
   }) {
     router = GoRouter(
+      navigatorKey: _rootNavigator,
       routes: [
         ShellRoute(
+          navigatorKey: _shellNavigator,
           routes: [
             GoRoute(
               path: Setter.routeName,
-              builder: (context, state) => Setter(
-                authController: authController,
-                dataController: dataController,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: Setter(
+                  authController: authController,
+                  dataController: dataController,
+                ),
               ),
             ),
             GoRoute(
               path: EntriesView.routeName,
-              builder: (context, state) => EntriesView(
-                dataController: dataController,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: EntriesView(
+                  dataController: dataController,
+                ),
               ),
             ),
             GoRoute(
               path: ListsView.routeName,
-              builder: (context, state) => ListsView(
-                dataController: dataController,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: ListsView(
+                  dataController: dataController,
+                ),
               ),
             ),
           ],

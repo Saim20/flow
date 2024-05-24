@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/greetings_panel.dart';
@@ -46,10 +47,12 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
                               (e) => ListTile(
                                 title: Padding(
                                   padding: const EdgeInsets.only(left: 20),
-                                  child: Text(e.key, style: const TextStyle(color: Colors.white),),
+                                  child: Text(
+                                    e.key,
+                                    style: const TextStyle(color: Colors.white),
+                                  ),
                                 ),
-                                onTap: () =>
-                                    Navigator.pushNamed(context, e.value),
+                                onTap: () => context.go(e.value),
                               ),
                             )
                             .toList(),
