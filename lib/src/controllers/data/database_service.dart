@@ -1,11 +1,9 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:mongo_dart/mongo_dart.dart';
 import 'package:http/http.dart' as http;
 
 class DatabaseService {
-  late Db _db;
   // static const _uriString =
   // "mongodb+srv://dbUser:vpSfYjrbhBiTHZME@cluster0.x45ogqj.mongodb.net/upturn?retryWrites=true&w=majority&appName=Cluster0";
   // static const String webConnectionUrl = 'http://localhost:3000/';
@@ -86,13 +84,6 @@ class DatabaseService {
     }
   }
 
-  Future<void> deleteUser(String email) async {
-    try {
-      _db.collection('users').remove(where.eq('email', email));
-    } catch (e) {
-      rethrow;
-    }
-  }
 
   Future<List<dynamic>> getSheets() async {
     try {

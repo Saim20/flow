@@ -53,10 +53,6 @@ class DataController with ChangeNotifier {
     );
   }
 
-  Future<void> deleteUser(String email) async {
-    await _dbService.deleteUser(email);
-  }
-
   getSheets() async {
     if (sheets == null) {
       sheets = [];
