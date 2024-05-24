@@ -31,6 +31,9 @@ void main() async {
     dataController,
   ));
 
+  // * Add listener for user auth state changes
+  authController.registerAuthListener();
+
   // Run the app and pass in the SettingsController. The app listens to the
   // SettingsController for changes, then passes it further down to the
   // SettingsView.

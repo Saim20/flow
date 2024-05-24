@@ -8,7 +8,6 @@ import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/pages/setter/home/data.dart';
 import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
 import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
-import 'package:third_eye/src/pages/setter/home/home_view.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
 import 'package:third_eye/src/pages/setter/setter.dart';
@@ -182,9 +181,8 @@ class _WideNavState extends State<WideNav> {
 
   @override
   Widget build(BuildContext context) {
-    var showLoading = widget.dataController.dbInitialized == false ||
-        (widget.authController.loggedIn == true &&
-            widget.authController.user == null);
+    var showLoading = (widget.authController.loggedIn == true &&
+        widget.authController.user == null);
     return Scaffold(
       body: Stack(
         children: [

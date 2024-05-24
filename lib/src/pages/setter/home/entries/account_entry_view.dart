@@ -20,7 +20,7 @@ class _AccountEntryViewState extends State<AccountEntryView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.data['Title']!),
+        title: Text(widget.data['title']!),
       ),
       body: Center(
           child: Padding(

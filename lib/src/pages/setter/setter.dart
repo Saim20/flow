@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
+import 'package:third_eye/src/pages/setter/home/list/list_view.dart';
 import 'package:third_eye/src/pages/setter/login/login_view.dart';
 import 'package:third_eye/src/widgets/loading_screen.dart';
-
-import 'home/home_view.dart';
 
 class Setter extends StatefulWidget {
   const Setter({
@@ -25,7 +25,6 @@ class Setter extends StatefulWidget {
 class _SetterState extends State<Setter> {
   @override
   void initState() {
-    widget.dataController.initDatabase();
     widget.authController.addListener(() {
       setState(() {});
     });
@@ -37,14 +36,9 @@ class _SetterState extends State<Setter> {
 
   @override
   Widget build(BuildContext context) {
-    // * Add listener for user auth once the database is initialized
-    if (widget.dataController.dbInitialized == true) {
-      widget.authController.registerAuthListener();
-    }
     // * Wait for the database to initialize
-    if (widget.dataController.dbInitialized == false ||
-        (widget.authController.loggedIn == true &&
-            widget.authController.user == null)) {
+    if (widget.authController.loggedIn == true &&
+        widget.authController.user == null) {
       return const LoadingScreen();
     }
 
@@ -52,7 +46,8 @@ class _SetterState extends State<Setter> {
     if (widget.authController.loggedIn == false) {
       return LoginView(authController: widget.authController);
     } else {
-      return const HomeView(
+      return ListsView(
+        dataController: widget.dataController,
       );
     }
   }

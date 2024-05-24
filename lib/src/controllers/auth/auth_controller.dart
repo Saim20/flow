@@ -46,6 +46,7 @@ class AuthController with ChangeNotifier {
         fullname: fullName,
         phoneNumber: phoneNumber,
         profilePicture: const AssetImage('assets/images/default_user.png'),
+        role: 'user',
       );
       notifyListeners();
       return 'success';
@@ -70,6 +71,7 @@ class AuthController with ChangeNotifier {
         fullname: currentUser.userMetadata?['full_name'] ?? '',
         phoneNumber: currentUser.phone,
         profilePicture: const AssetImage('assets/images/default_user.png'),
+        role: 'user',
       );
       notifyListeners();
       return 'success';
@@ -97,6 +99,7 @@ class AuthController with ChangeNotifier {
         phoneNumber: currentUser.phone ?? '',
         profilePicture:
             CachedNetworkImageProvider(currentUser.userMetadata?['picture']),
+        role: 'user',
       );
       log('UpUser created');
 

@@ -10,12 +10,8 @@ class DataController with ChangeNotifier {
   List<AccountRecord> accounts = [];
 
   List<NameLink>? sheets;
-  bool dbInitialized = false;
 
-  initDatabase() async {
-    await _dbService.initDatabase();
-    dbInitialized = true;
-    notifyListeners();
+  DataController() {
     getSheets();
   }
 
@@ -30,7 +26,6 @@ class DataController with ChangeNotifier {
       email: email,
       fullName: fullName,
       phoneNumber: phoneNumber,
-      id: id,
       profilePictureUrl: profilePictureUrl,
     );
   }
@@ -54,7 +49,6 @@ class DataController with ChangeNotifier {
       email: email,
       fullName: fullName,
       phoneNumber: phoneNumber,
-      id: id,
       profilePictureUrl: profilePictureUrl,
     );
   }

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/styles.dart';
+import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
 import 'package:third_eye/src/theme.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../widgets/entry_button.dart';
 
@@ -22,6 +24,13 @@ class EntriesView extends StatefulWidget {
 class _EntriesViewState extends State<EntriesView> {
   String selected = 'Inventory';
 
+  List<String> inAppEntries = [
+    'Sales',
+    'Expense',
+    'Cash Collection',
+    'Additional Due Accrued',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,11 +47,45 @@ class _EntriesViewState extends State<EntriesView> {
             ),
           ),
           const SizedBox(height: 10),
-          ...widget.dataController.sheets!.map(
-            (sheet) => Padding(
+          ...inAppEntries.map(
+            (entry) => Padding(
               padding: const EdgeInsets.only(top: 10),
-              child: EntryButton(title: sheet.name),
+              child: EntryButton(
+                title: entry,
+                onPressed: () {
+                  Navigator.of(context)
+                      .pushNamed(AccountEntryView.routeName, arguments: {
+                    'title': entry,
+                  });
+                },
+              ),
             ),
+          ),
+          ListenableBuilder(
+            listenable: widget.dataController,
+            builder: (context, child) {
+              if (widget.dataController.sheets == null) {
+                return const CircularProgressIndicator();
+              }
+              return Column(
+                children: [
+                  ...widget.dataController.sheets!.map(
+                    (sheet) => Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: EntryButton(
+                        title: sheet.name,
+                        onPressed: () {
+                          launchUrl(
+                            Uri.parse(sheet.url),
+                            mode: LaunchMode.externalNonBrowserApplication,
+                          );
+                        },
+                      ),
+                    ),
+                  )
+                ],
+              );
+            },
           ),
           const Padding(
             padding: EdgeInsets.only(top: 10),
