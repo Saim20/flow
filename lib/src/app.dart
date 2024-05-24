@@ -270,11 +270,13 @@ class _NavState extends State<Nav> {
                         ),
                   child: Scaffold(
                     appBar: AppBar(
-                      title: Text('Greetings, ${widget.authController.user!.fullname}'), //TODO: font
+                      title: Text('Greetings, ${widget.authController.user!.fullname}',
+                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)), //TODO: font
                       actions: [
                         IconButton(
                           icon: const Icon(
                             Icons.notifications,
+                            size: 30,
                           ),
                           onPressed: () {
                             // TODO Notifications
