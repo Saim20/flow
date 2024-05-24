@@ -30,6 +30,7 @@ Map<String, Map<String, String>> pages = {
           "Daily Input":"/daily_input"},
   'List':{"Analyzed Tables":"/analyzed_tables",
           "Reports":"/reports"},
+  
   };
 
 class PageGroup{

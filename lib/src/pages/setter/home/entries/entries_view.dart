@@ -24,127 +24,129 @@ class _EntriesViewState extends State<EntriesView> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: [
-        const Padding(
-          padding: EdgeInsets.only(top: 10),
-          child: Text(
-            'Upturn Sheets',
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
+    return Scaffold(
+      body: ListView(
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: Text(
+              'Upturn Sheets',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 10),
-        ...widget.dataController.sheets!.map(
-          (sheet) => Padding(
+          const SizedBox(height: 10),
+          ...widget.dataController.sheets!.map(
+            (sheet) => Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: EntryButton(title: sheet.name),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: Text(
+              'Data Import',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: Text(
+              'What is this file about',
+            ),
+          ),
+          Padding(
             padding: const EdgeInsets.only(top: 10),
-            child: EntryButton(title: sheet.name),
-          ),
-        ),
-        const Padding(
-          padding: EdgeInsets.only(top: 10),
-          child: Text(
-            'Data Import',
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        const Padding(
-          padding: EdgeInsets.only(top: 10),
-          child: Text(
-            'What is this file about',
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 10),
-          child: Row(
-            children: [
-              Expanded(
-                flex: 5,
-                child: TextFormField(
-                  decoration: const InputDecoration(
-                    hintText: 'Enter description',
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                flex: 3,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: customElevatedButtonTheme,
-                  child: const Text('Submit'),
-                ),
-              ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 10),
-          child: Container(
-            height: 160,
-            decoration: BoxDecoration(
-              color: textFieldColor,
-            ),
-            child: const Row(
+            child: Row(
               children: [
-                Padding(
-                  padding: EdgeInsets.all(40.0),
-                  child: Image(
-                    image: AssetImage('assets/images/folder.png'),
+                Expanded(
+                  flex: 5,
+                  child: TextFormField(
+                    decoration: const InputDecoration(
+                      hintText: 'Enter description',
+                    ),
                   ),
                 ),
+                const SizedBox(width: 10),
                 Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(right: 20),
-                    child: Text(
-                      'Select/Upload file from your device',
-                    ),
+                  flex: 3,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: customElevatedButtonTheme,
+                    child: const Text('Submit'),
                   ),
                 ),
               ],
             ),
           ),
-        ),
-        const Padding(
-          padding: EdgeInsets.only(top: 10),
-          child: Text(
-            'My Data Tables',
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Container(
+              height: 160,
+              decoration: BoxDecoration(
+                color: textFieldColor,
+              ),
+              child: const Row(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.all(40.0),
+                    child: Image(
+                      image: AssetImage('assets/images/folder.png'),
+                    ),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(right: 20),
+                      child: Text(
+                        'Select/Upload file from your device',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-        const Padding(
-          padding: EdgeInsets.only(top: 10),
-          child: Text(
-            'Select a table to view',
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: Text(
+              'My Data Tables',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 10),
-          child: DropdownButtonFormField<String>(
-            items: const [
-              DropdownMenuItem(value: 'Inventory', child: Text('Inventory')),
-              DropdownMenuItem(value: 'Expense', child: Text('Expense')),
-              DropdownMenuItem(value: 'Sales', child: Text('Sales')),
-              DropdownMenuItem(value: 'Orders', child: Text('Orders')),
-            ],
-            value: selected,
-            onChanged: (value) {
-              setState(() {
-                selected = value!;
-              });
-            },
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: Text(
+              'Select a table to view',
+            ),
           ),
-        ),
-        const SizedBox(height: 10),
-      ],
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: DropdownButtonFormField<String>(
+              items: const [
+                DropdownMenuItem(value: 'Inventory', child: Text('Inventory')),
+                DropdownMenuItem(value: 'Expense', child: Text('Expense')),
+                DropdownMenuItem(value: 'Sales', child: Text('Sales')),
+                DropdownMenuItem(value: 'Orders', child: Text('Orders')),
+              ],
+              value: selected,
+              onChanged: (value) {
+                setState(() {
+                  selected = value!;
+                });
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
+      ),
     );
   }
 }
