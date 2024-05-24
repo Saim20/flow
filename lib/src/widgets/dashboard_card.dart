@@ -23,22 +23,13 @@ class DashboardCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: SizedBox(
-          width: isWideScreen(context) ? 350 : screenWidth(context),
+          width: 260,
           height: 220,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Text(
-                    "Last Update ${formattedDate(date)}",
-                    style: const TextStyle(color: Colors.grey, fontSize: 12),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
+              
               Text(
                 "Today's $title",
                 style:
@@ -57,7 +48,18 @@ class DashboardCard extends StatelessWidget {
                 color: textColor,
                 minHeight: 10,
                 borderRadius: BorderRadius.circular(10),
-              )
+              ),
+              
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    "Last Update ${formattedDate(date)}",
+                    style: const TextStyle(color: Colors.grey, fontSize: 12),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

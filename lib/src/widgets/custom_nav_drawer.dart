@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/greetings_panel.dart';
+import 'package:third_eye/src/widgets/logo_white.dart';
 import '../pages/setter/home/data.dart';
 
 class CustomNavDrawer extends StatefulWidget {
@@ -29,12 +30,15 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          GreetingsPanel(authController: widget.authController),
-          const SizedBox(height: 20),
+          const Padding(
+            padding: EdgeInsets.all(20),
+            child: LogoWhite(),
+          ),
           Expanded(
             child: SingleChildScrollView(
               child: Column(
-                children: pageGroups
+                children: [
+                  ...pageGroups
                     .map(
                       (e) => ExpansionTile(
                         collapsedTextColor: Colors.white,
@@ -57,13 +61,50 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
                             )
                             .toList(),
                       ),
-                    )
-                    .toList(),
+                    ),
+                    //.toList(),
+                    ...pageTiles]
+                    
               ),
             ),
           ),
+          
         ],
       ),
     );
   }
 }
+
+class ProPageTile extends StatelessWidget {
+  const ProPageTile({super.key, required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      title: Row(
+    
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    
+        children: [
+          Text(title, style: const TextStyle(color: Colors.white)),
+          Icon(Icons.star, color: buttonColor),
+        ],
+      ),
+
+      onTap: () => context.go('/pro'),
+      
+    );
+  }
+}
+
+List<String> titles = [
+  'Sales Analytics',
+  'Market Analytics',
+  'Budgeting & Forecasting',
+  'HR Analytics',
+  'Tax Optimization',
+];
+
+List<ProPageTile> pageTiles = titles.map((title) => ProPageTile(title: title)).toList();

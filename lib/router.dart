@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/app.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/src/pages/setter/Pro/pro.dart';
 import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
 import 'package:third_eye/src/pages/setter/home/list/list_view.dart';
+import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 
 import 'src/pages/setter/setter.dart';
 
@@ -37,6 +39,13 @@ class AppRouter {
               ),
             ),
             GoRoute(
+              path: ProfileView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: ProfileView(
+                  authController: authController,
+                )
+              )),
+            GoRoute(
               path: EntriesView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
                 child: EntriesView(
@@ -51,6 +60,11 @@ class AppRouter {
                   dataController: dataController,
                 ),
               ),
+            ),
+            GoRoute(path: ProView.routeName
+            , pageBuilder: (context, state) => const NoTransitionPage(
+              child: ProView(),
+            ),
             ),
           ],
           builder: (context, state, child) {

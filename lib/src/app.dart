@@ -1,7 +1,10 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:third_eye/router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
@@ -13,6 +16,15 @@ import 'package:third_eye/src/widgets/greetings_panel.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 
 import 'controllers/settings/settings_controller.dart';
+
+class MyCustomScrollBehavior extends MaterialScrollBehavior {
+  // Override behavior methods and getters like dragDevices
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+        PointerDeviceKind.touch,
+        PointerDeviceKind.mouse,
+      };
+}
 
 /// The Widget that configures your application.
 class MyApp extends StatelessWidget {
@@ -40,6 +52,7 @@ class MyApp extends StatelessWidget {
       listenable: settingsController,
       builder: (BuildContext context, Widget? child) {
         return MaterialApp.router(
+          scrollBehavior: MyCustomScrollBehavior() ,
           // Providing a restorationScopeId allows the Navigator built by the
           // MaterialApp to restore the navigation stack when a user leaves and
           // returns to the app after it has been killed while running in the
@@ -142,7 +155,6 @@ class MyApp extends StatelessWidget {
   //       );
   //   }
   // }
-
 }
 
 class Nav extends StatefulWidget {
@@ -257,8 +269,32 @@ class _NavState extends State<Nav> {
                           bottomLeft: Radius.circular(20),
                         ),
                   child: Scaffold(
+                    appBar: AppBar(
+                      title: Text('Greetings, ${widget.authController.user!.fullname}'), //TODO: font
+                      actions: [
+                        IconButton(
+                          icon: const Icon(
+                            Icons.notifications,
+                          ),
+                          onPressed: () {
+                            // TODO Notifications
+                          },
+                        ),
+                        IconButton(
+                          onPressed: () {
+                            context.go('/profile');
+                          },
+                          icon: CircleAvatar(
+                            radius: 15,
+                            backgroundImage:
+                                widget.authController.user!.profilePicture,
+                          ),
+                        ),
+                      ],
+                    ),
+                    //main app body
                     body: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 40),
+                      padding: const EdgeInsets.all(20),
                       child: widget.child,
                     ),
                   ),

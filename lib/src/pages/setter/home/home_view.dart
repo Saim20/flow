@@ -1,6 +1,11 @@
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
+import 'package:third_eye/src/widgets/analysis_card.dart';
 
 import '../../../widgets/dashboard_card.dart';
 
@@ -33,86 +38,98 @@ class _HomeViewState extends State<HomeView> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Center(
-                  child: Wrap(
-                      //Responsive
-                      spacing: 20,
-                      runSpacing: 20,
-                      children: [
-                        DashboardCard(
-                          title: 'Sales',
-                          unit: 'Taka',
-                          amount: 325000,
-                          date: DateTime.now(),
-                          monthlyTarget: 5000000,
-                          monthlyReached: 620000,
-                        ),
-                        DashboardCard(
-                          title: 'Expense',
-                          unit: 'Taka',
-                          amount: 50000,
-                          date: DateTime.now(),
-                          monthlyTarget: 800000,
-                          monthlyReached: 300000,
-                        ),
-                        DashboardCard(
-                          title: 'Cash Collection',
-                          unit: 'Taka',
-                          amount: 40000,
-                          date: DateTime.now(),
-                          monthlyTarget: 5000000,
-                          monthlyReached: 4000000,
-                        ),
-                        DashboardCard(
-                          title: 'Due Accrued',
-                          unit: 'Taka',
-                          amount: 75000,
-                          date: DateTime.now(),
-                          monthlyTarget: 600000,
-                          monthlyReached: 80000,
-                        ),
-                        DashboardCard(
-                          title: 'RM Inventory Stock',
-                          unit: 'Units',
-                          amount: 4000,
-                          date: DateTime.now(),
-                          monthlyTarget: 200000,
-                          monthlyReached: 12000,
-                        ),
-                        DashboardCard(
-                          title: 'FG Inventory Stock',
-                          unit: 'Units',
-                          amount: 6000,
-                          date: DateTime.now(),
-                          monthlyTarget: 600000,
-                          monthlyReached: 25000,
-                        ),
-                      ]),
+                SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  scrollDirection: Axis.horizontal,
+                  child: Row(                    
+                    //Responsive
+                    children: [
+                      DashboardCard(
+                        title: 'Sales',
+                        unit: 'Taka',
+                        amount: 325000,
+                        date: DateTime.now(),
+                        monthlyTarget: 5000000,
+                        monthlyReached: 620000,
+                      ),
+                      DashboardCard(
+                        title: 'Expense',
+                        unit: 'Taka',
+                        amount: 50000,
+                        date: DateTime.now(),
+                        monthlyTarget: 800000,
+                        monthlyReached: 300000,
+                      ),
+                      DashboardCard(
+                        title: 'Cash Collection',
+                        unit: 'Taka',
+                        amount: 40000,
+                        date: DateTime.now(),
+                        monthlyTarget: 5000000,
+                        monthlyReached: 4000000,
+                      ),
+                      DashboardCard(
+                        title: 'Due Accrued',
+                        unit: 'Taka',
+                        amount: 75000,
+                        date: DateTime.now(),
+                        monthlyTarget: 600000,
+                        monthlyReached: 80000,
+                      ),
+                      DashboardCard(
+                        title: 'RM Inventory Stock',
+                        unit: 'Units',
+                        amount: 4000,
+                        date: DateTime.now(),
+                        monthlyTarget: 200000,
+                        monthlyReached: 12000,
+                      ),
+                      DashboardCard(
+                        title: 'FG Inventory Stock',
+                        unit: 'Units',
+                        amount: 6000,
+                        date: DateTime.now(),
+                        monthlyTarget: 600000,
+                        monthlyReached: 25000,
+                      ),
+                    ],
+                  ),
                 ),
-                // Padding(
-                //   padding: EdgeInsets.only(top: 10),
-                //   child: Image(
-                //     image: AssetImage('assets/images/dashboard.png'),
-                //     fit: BoxFit.cover,
-                //   ),
-                // ),
+              
                 const Padding(
                   padding: EdgeInsets.only(top: 10),
                   child: Text(
-                    'My Project Management',
+                    'Analysis Tab',
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: Image(
-                    image: AssetImage('assets/images/dashboard2.png'),
-                    fit: BoxFit.cover,
+                const SizedBox(height: 10),
+
+                const SingleChildScrollView(
+                  physics: BouncingScrollPhysics(),
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      AnalysisCard(title: "Liquidity", value: 1.27, type: AnalysisIndicatorType.good),
+                      AnalysisCard(title: "Profitability", value: 15, type: AnalysisIndicatorType.medium),
+                      AnalysisCard(title: "Leverage", value: 50, type: AnalysisIndicatorType.bad),
+
+                    ]
                   ),
                 ),
+
+
+
+                // const Padding(
+                //   padding: EdgeInsets.only(top: 10),
+                //   child: Image(
+                //     image: AssetImage('assets/images/dashboard2.png'),
+                //     fit: BoxFit.cover,
+                //   ),
+                // ),
                 const SizedBox(height: 10),
               ],
             ),
