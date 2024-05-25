@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/helpers/image_error_builder.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
@@ -113,8 +114,7 @@ class _LoginViewState extends State<LoginView> {
                                 children: [
                                   TextButton(
                                     onPressed: () {
-                                      Navigator.of(context).pushNamed(
-                                          ForgotPasswordView.routeName);
+                                      context.go(ForgotPasswordView.routeName);
                                     },
                                     style: ButtonStyle(
                                       foregroundColor: MaterialStatePropertyAll(
@@ -188,8 +188,7 @@ class _LoginViewState extends State<LoginView> {
                               const Text('Don\'t have an account?'),
                               TextButton(
                                 onPressed: () {
-                                  Navigator.of(context)
-                                      .pushNamed(SignUpView.routeName);
+                                  context.go(SignUpView.routeName);
                                 },
                                 // TODO convince to remove this shit
                                 style: ButtonStyle(

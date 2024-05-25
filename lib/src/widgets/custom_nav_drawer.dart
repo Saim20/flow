@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 import '../pages/setter/home/data.dart';
@@ -14,11 +15,10 @@ class CustomNavDrawer extends StatefulWidget {
 }
 
 class _CustomNavDrawerState extends State<CustomNavDrawer> {
-
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 320,
+      width: screenWidth(context) / 4,
       decoration: BoxDecoration(
         gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -44,7 +44,6 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
               ),
             ),
           ),
-          
         ],
       ),
     );
@@ -99,17 +98,13 @@ class ProPageTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       title: Row(
-    
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    
         children: [
           Text(title, style: const TextStyle(color: Colors.white)),
           Icon(Icons.star, color: buttonColor),
         ],
       ),
-
       onTap: () => context.go('/pro'),
-      
     );
   }
 }
@@ -122,4 +117,5 @@ List<String> titles = [
   'Tax Optimization',
 ];
 
-List<ProPageTile> pageTiles = titles.map((title) => ProPageTile(title: title)).toList();
+List<ProPageTile> pageTiles =
+    titles.map((title) => ProPageTile(title: title)).toList();

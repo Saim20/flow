@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 
 class ProfileView extends StatefulWidget {
@@ -66,7 +67,7 @@ class _ProfileViewState extends State<ProfileView> {
                         ),
                         onTap: () {
                           widget.authController.signOut();
-                          Navigator.of(context).pop();
+                          context.pop();
                         },
                       ),
                     ],

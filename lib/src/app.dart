@@ -52,7 +52,7 @@ class MyApp extends StatelessWidget {
       listenable: settingsController,
       builder: (BuildContext context, Widget? child) {
         return MaterialApp.router(
-          scrollBehavior: MyCustomScrollBehavior() ,
+          scrollBehavior: MyCustomScrollBehavior(),
           // Providing a restorationScopeId allows the Navigator built by the
           // MaterialApp to restore the navigation stack when a user leaves and
           // returns to the app after it has been killed while running in the
@@ -251,8 +251,7 @@ class _NavState extends State<Nav> {
                       ),
                     ),
                   );
-                }
-                 else {
+                } else {
                   return CustomNavDrawer(
                     authController: widget.authController,
                   );
@@ -271,37 +270,48 @@ class _NavState extends State<Nav> {
                         ),
                   child: Scaffold(
                     appBar: // * Check if user is logged in
-                    widget.authController.loggedIn && widget.authController.user != null ?
-                      AppBar(
-                      title: Text('Greetings, ${widget.authController.user!.fullname}',
-                          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)), //TODO: font
-                      actions: [
-                        IconButton(
-                          icon: const Icon(
-                            Icons.notifications,
-                            size: 30,
-                          ),
-                          onPressed: () {
-                            // TODO Notifications
-                          },
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            context.go('/profile');
-                          },
-                          icon: CircleAvatar(
-                            radius: 15,
-                            backgroundImage:
-                                widget.authController.user!.profilePicture,
-                          ),
-                        ),
-                      ],
-                    )
-                    : null,
-                    
+                        widget.authController.loggedIn &&
+                                widget.authController.user != null
+                            ? PreferredSize(
+                                preferredSize: const Size.fromHeight(80),
+                                child: AppBar(
+                                  title: Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(25, 40, 0, 0),
+                                    child: Text(
+                                        'Greetings, ${widget.authController.user!.fullname}',
+                                        style: TextStyle(
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.bold)),
+                                  ), //TODO: font
+                                  actions: [
+                                    IconButton(
+                                      icon: const Icon(
+                                        Icons.notifications,
+                                        size: 30,
+                                      ),
+                                      onPressed: () {
+                                        // TODO Notifications
+                                      },
+                                    ),
+                                    IconButton(
+                                      onPressed: () {
+                                        context.go('/profile');
+                                      },
+                                      icon: CircleAvatar(
+                                        radius: 15,
+                                        backgroundImage: widget.authController
+                                            .user!.profilePicture,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            : null,
+
                     //main app body
                     body: Padding(
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.fromLTRB(40, 0, 0, 0),
                       child: widget.child,
                     ),
                   ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
@@ -52,10 +53,7 @@ class _EntriesViewState extends State<EntriesView> {
             child: EntryButton(
               title: entry,
               onPressed: () {
-                Navigator.of(context)
-                    .pushNamed(AccountEntryView.routeName, arguments: {
-                  'title': entry,
-                });
+                context.go(AccountEntryView.routeName, extra: {'title': entry});
               },
             ),
           ),

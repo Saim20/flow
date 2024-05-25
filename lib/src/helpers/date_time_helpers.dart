@@ -1,8 +1,3 @@
-String formattedDate(DateTime dateTime) {
-  return '${dateTime.day}-${dateTime.month}-${dateTime.year}';
-}
-
-
 String monthName(int num) {
   switch (num) {
     case 1:
@@ -62,4 +57,9 @@ int getLastMonthNumber(int currentMonth){
 String dateTimeToFormattedString(DateTime date) {
   // DateTime to YYYY-MM-DD
   return '${date.year}-${date.month<10?"0":""}${date.month}-${date.day<10?"0":""}${date.day}';
+}
+
+String dateTimeToMMMMYYYY(DateTime date) {
+  // DateTime to MonthName YYYY
+  return '${monthName(date.month)} ${date.year}';
 }
