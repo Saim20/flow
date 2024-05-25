@@ -226,27 +226,15 @@ class _NavState extends State<Nav> {
                           ),
                           SvgPicture.asset(
                               'assets/images/supercharge.svg'), // TODO: change this to something more visually pleasant
-                          RichText(
-                            text: const TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: 'your business growth with',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w300,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text: ' Third Eye',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 30,
-                                  ),
-                                )
-                              ],
+                          const Text(
+                            'your business growth with',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w300,
                             ),
                           ),
+                          SvgPicture.asset('assets/images/third_eye.svg'),
                         ],
                       ),
                     ),

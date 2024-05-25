@@ -39,7 +39,7 @@ class _HomeViewState extends State<HomeView> {
                     children: [
                       DashboardCard(
                         title: 'Sales',
-                        targetText: 'Taka',
+                        targetText: 'Monthly Target Achieved',
                         amount: 325000,
                         date: DateTime.now(),
                         monthlyTarget: 5000000,
@@ -47,7 +47,7 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       DashboardCard(
                         title: 'Expense',
-                        targetText: 'Taka',
+                        targetText: 'Monthly Budget Exhausted',
                         amount: 50000,
                         date: DateTime.now(),
                         monthlyTarget: 800000,
@@ -55,7 +55,7 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       DashboardCard(
                         title: 'Cash Collection',
-                        targetText: 'Taka',
+                        targetText: 'Monthly Cash Collected',
                         amount: 40000,
                         date: DateTime.now(),
                         monthlyTarget: 5000000,
@@ -63,7 +63,7 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       DashboardCard(
                         title: 'Due Accrued',
-                        targetText: 'Taka',
+                        targetText: 'Monthly Due Accrued',
                         amount: 75000,
                         date: DateTime.now(),
                         monthlyTarget: 600000,
@@ -125,7 +125,7 @@ class _HomeViewState extends State<HomeView> {
                   child: SectionHeader(title: 'News & Reminders'),
                 ),
                 const SizedBox(height: 10),
-                
+
                 const NewsAndReminders(),
                 //News & Reminder end
       

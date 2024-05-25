@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
@@ -32,16 +33,13 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
             padding: EdgeInsets.all(20),
             child: LogoWhite(),
           ),
+          ThirdEyeLogo(),
           Expanded(
             child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  ...allPages.map((e) => 
-                    PagesExpansionTile(pageGroup: e)
-                    ),
-                    ...pageTiles]
-                    
-              ),
+              child: Column(children: [
+                ...allPages.map((e) => PagesExpansionTile(pageGroup: e)),
+                ...pageTiles
+              ]),
             ),
           ),
         ],
@@ -50,38 +48,66 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
   }
 }
 
-class PagesExpansionTile extends StatelessWidget {
-  const PagesExpansionTile({
+class ThirdEyeLogo extends StatelessWidget {
+  const ThirdEyeLogo({
     super.key,
-    required this.pageGroup
   });
+
+  @override
+  Widget build(BuildContext context) {
+    return SvgPicture.asset(
+      'assets/images/third_eye.svg',
+      width: 200,
+    );
+  }
+}
+
+class PagesExpansionTile extends StatelessWidget {
+  const PagesExpansionTile({super.key, required this.pageGroup});
 
   final PageGroup pageGroup;
 
   @override
   Widget build(BuildContext context) {
-    String currentRoute = GoRouter.of(context).routerDelegate.currentConfiguration.uri.toString();
+    String currentRoute =
+        GoRouter.of(context).routerDelegate.currentConfiguration.uri.toString();
     return ExpansionTile(
-      onExpansionChanged: (value) {
-        context.go(pageGroup.route);
-      },
-      collapsedTextColor: currentRoute == pageGroup.route ? buttonColor : Colors.white,
-      textColor:  currentRoute == pageGroup.route ? buttonColor : Colors.white,
+      collapsedTextColor:
+          currentRoute == pageGroup.route ? buttonColor : Colors.white,
+      textColor: currentRoute == pageGroup.route ? buttonColor : Colors.white,
       collapsedIconColor: Colors.white,
       iconColor: buttonColor,
-      title: Text(pageGroup.groupName),
-      children: pageGroup.pages.map(
-            (e) => ListTile(
-              title: Padding(
-                padding: const EdgeInsets.only(left: 20),
-                child: Text(
-                  e,
-                  style: const TextStyle(color: Colors.white),
-                ),
+      shape: Border.all(
+        style: BorderStyle.none,
+      ),
+      title: GestureDetector(
+        onTap: () {
+          context.go(pageGroup.route);
+        },
+        child: Text(
+          pageGroup.groupName,
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+          ),
+        ),
+      ),
+      children: pageGroup.pages
+          .map(
+            (headings) => Padding(
+              padding: const EdgeInsets.fromLTRB(40, 0, 10, 10),
+              child: Row(
+                children: [
+                  Text(
+                    headings,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w200,
+                    ),
+                  ),
+                ],
               ),
-              onTap: () {
-                //TODO move to that part of page
-              },
             ),
           )
           .toList(),
@@ -100,8 +126,15 @@ class ProPageTile extends StatelessWidget {
       title: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: const TextStyle(color: Colors.white)),
-          Icon(Icons.star, color: buttonColor),
+          Text(
+            title,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
+            ),
+          ),
+          SvgPicture.asset('assets/images/pro.svg'),
         ],
       ),
       onTap: () => context.go('/pro'),

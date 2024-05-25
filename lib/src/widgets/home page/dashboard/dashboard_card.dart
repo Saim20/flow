@@ -3,14 +3,15 @@ import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/helpers/number_formatter.dart';
 
 class DashboardCard extends StatelessWidget {
-  const DashboardCard(
-      {super.key,
-      required this.targetText,
-      required this.title,
-      required this.amount,
-      required this.date,
-      required this.monthlyTarget,
-      required this.monthlyReached});
+  const DashboardCard({
+    super.key,
+    required this.targetText,
+    required this.title,
+    required this.amount,
+    required this.date,
+    required this.monthlyTarget,
+    required this.monthlyReached,
+  });
 
   final String title, targetText;
   final DateTime date;
@@ -42,7 +43,7 @@ class DashboardCard extends StatelessWidget {
                 style: highlightedNumberStyle,
               ),
               Text(
-                "Monthly $title Target",
+                targetText,
                 style: const TextStyle(fontSize: 18),
               ),
               Row(
