@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-ButtonStyle? customElevatedButtonTheme = ButtonStyle(
+ButtonStyle customElevatedButtonTheme = ButtonStyle(
   backgroundColor: const MaterialStatePropertyAll(
     Color.fromARGB(255, 25, 45, 70),
   ),

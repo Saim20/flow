@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
+import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 
 enum Status { notStarted, inProgress, completed }
@@ -27,105 +28,165 @@ class ProjectSchedulerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextStyle sectionTextStyle = const TextStyle(fontWeight: FontWeight.bold);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Text(
-                  'Task: ',
-                  style: sectionTextStyle,
-                ),
-                Text(taskName),
-                Expanded(child: Container()),
-                PriorityIndicator(priority: priority)
-              ],
-            ),
-            Column(
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: Row(
-                        children: [
-                          Text(
-                            'Department: ',
-                            style: sectionTextStyle,
-                          ),
-                          Text(dept),
-                        ],
+    return Row(
+      children: [
+        Expanded(
+          child: Card(
+            color: const Color.fromARGB(255, 227, 243, 255),
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        'Task: ',
+                        style: sectionTextStyle,
                       ),
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Row(
-                        children: [
-                          Text(
-                            'Project: ',
-                            style: sectionTextStyle,
-                          ),
-                          Text(projectName),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: Row(
-                        children: [
-                          Text(
-                            'Deadline: ',
-                            style: sectionTextStyle,
-                          ),
-                          Text(dateTimeToFormattedString(date)),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Row(
-                        children: [
-                          Text(
-                            'Status: ',
-                            style: sectionTextStyle,
-                          ),
-                          Text(status),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Assigned: ',
-                  style: sectionTextStyle,
-                ),
-                Expanded(
-                  child: Wrap(
-                    direction: Axis.horizontal,
-                    children: assignedUsers
-                        .map((user) => UserHandle(name: user))
-                        .toList(),
+                      Text(taskName),
+                      Expanded(child: Container()),
+                      PriorityIndicator(priority: priority)
+                    ],
                   ),
-                ),
-                //UserHandle(name: "Saim"),
-              ],
+                  Row(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                'Department: ',
+                                style: sectionTextStyle,
+                              ),
+                              Text(dept),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Text(
+                                'Deadline: ',
+                                style: sectionTextStyle,
+                              ),
+                              Text(dateTimeToFormattedString(date)),
+                            ],
+                          ),
+                          
+                        ],
+                      ),
+                      const SizedBox(width: 20),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                'Project: ',
+                                style: sectionTextStyle,
+                              ),
+                              Text(projectName, maxLines: 3,),
+                            ],
+                          ),
+                          Row(
+                            children: [
+                              Text(
+                                'Status: ',
+                                style: sectionTextStyle,
+                              ),
+                              Text(status, maxLines: 3,),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Assigned: ',
+                        style: sectionTextStyle,
+                      ),
+                      Expanded(
+                        child: Wrap(
+                          direction: Axis.horizontal,
+                          children: assignedUsers
+                              .map((user) => UserHandle(name: user))
+                              .toList(),
+                        ),
+                      ),
+                      //UserHandle(name: "Saim"),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
-      ),
+        Padding(
+          padding: const EdgeInsets.all(10),
+          child: SizedBox(
+            width: 115,
+            child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ElevatedButton(
+                    onPressed: () {},
+                    style: customElevatedButtonTheme.copyWith(
+                      minimumSize:
+                          const MaterialStatePropertyAll(Size.fromHeight(60)),
+                      backgroundColor: MaterialStatePropertyAll(
+                        Colors.grey.shade800,
+                      ),
+                      foregroundColor:
+                          const MaterialStatePropertyAll(Colors.white),
+                    ),
+                    child: const Text(
+                      "Update Status",
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: () {},
+                    style: customElevatedButtonTheme.copyWith(
+                      minimumSize:
+                          const MaterialStatePropertyAll(Size.fromHeight(60)),
+                      backgroundColor: MaterialStatePropertyAll(
+                        Colors.grey.shade600,
+                      ),
+                      foregroundColor:
+                          const MaterialStatePropertyAll(Colors.white),
+                    ),
+                    child: const Text(
+                      "Raise Issue",
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: () {},
+                    style: customElevatedButtonTheme.copyWith(
+                      minimumSize:
+                          const MaterialStatePropertyAll(Size.fromHeight(60)),
+                      backgroundColor: MaterialStatePropertyAll(
+                        Colors.grey.shade400,
+                      ),
+                      foregroundColor:
+                          const MaterialStatePropertyAll(Colors.white),
+                    ),
+                    child: const Text(
+                      "Comment",
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ]),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -168,20 +229,21 @@ class UserHandle extends StatelessWidget {
         onPressed: () {
           //TODO: go to user profile
         },
-        style: ElevatedButton.styleFrom(backgroundColor: Colors.white,
-            minimumSize: const Size(0,0),
-            ), //TODO make button style
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.white,
+          minimumSize: const Size(0, 0),
+        ), //TODO make button style
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-             Icon(
+            Icon(
               Icons.person,
               color: Colors.blue.shade200,
             ),
             const SizedBox(width: 5),
             Text(
               name,
-              style:  TextStyle(color: textColor),
+              style: TextStyle(color: textColor),
             ),
           ],
         ),

@@ -277,10 +277,10 @@ class _NavState extends State<Nav> {
                                 child: AppBar(
                                   title: Padding(
                                     padding:
-                                        const EdgeInsets.fromLTRB(25, 40, 0, 0),
+                                        const EdgeInsets.all(20),
                                     child: Text(
                                         'Greetings, ${widget.authController.user!.fullname}',
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                             fontSize: 24,
                                             fontWeight: FontWeight.bold)),
                                   ), //TODO: font

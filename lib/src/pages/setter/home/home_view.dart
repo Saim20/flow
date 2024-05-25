@@ -131,13 +131,7 @@ class _HomeViewState extends State<HomeView> {
             // Project Scheduler
             const Padding(
               padding: EdgeInsets.only(top: 10),
-              child: Text(
-                'Project Scheduler',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              child: SectionHeader(title: 'Project Scheduler'),
             ),
             const SizedBox(height: 10),
             Column(
