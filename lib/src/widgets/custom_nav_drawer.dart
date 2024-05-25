@@ -37,9 +37,8 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
               child: Column(
                 children: [
                   ...allPages.map((e) => 
-                    PagesExpansionTile(e: e)
+                    PagesExpansionTile(pageGroup: e)
                     ),
-                    //.toList(),
                     ...pageTiles]
                     
               ),
@@ -55,24 +54,24 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
 class PagesExpansionTile extends StatelessWidget {
   const PagesExpansionTile({
     super.key,
-    required this.e
+    required this.pageGroup
   });
 
-  final PageGroup e;
+  final PageGroup pageGroup;
 
   @override
   Widget build(BuildContext context) {
+    String currentRoute = GoRouter.of(context).routerDelegate.currentConfiguration.uri.toString();
     return ExpansionTile(
       onExpansionChanged: (value) {
-        context.go(e.route);
-        
+        context.go(pageGroup.route);
       },
-      collapsedTextColor: Colors.white,
-      textColor: buttonColor,
+      collapsedTextColor: currentRoute == pageGroup.route ? buttonColor : Colors.white,
+      textColor:  currentRoute == pageGroup.route ? buttonColor : Colors.white,
       collapsedIconColor: Colors.white,
       iconColor: buttonColor,
-      title: Text(e.groupName),
-      children: e.pages.map(
+      title: Text(pageGroup.groupName),
+      children: pageGroup.pages.map(
             (e) => ListTile(
               title: Padding(
                 padding: const EdgeInsets.only(left: 20),
