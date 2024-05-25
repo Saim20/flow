@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:third_eye/src/widgets/errors/error_detect.dart';
 import 'package:third_eye/src/widgets/home%20page/analysis/analysis_card.dart';
 import 'package:third_eye/src/widgets/home%20page/news%20and%20reminder/news.dart';
 import 'package:third_eye/src/widgets/home%20page/project%20scheduler/project_scheduler.dart';
@@ -166,6 +167,15 @@ class _HomeViewState extends State<HomeView> {
               ],
             ),
             // Project Scheduler end
+            // Error Log
+            const Padding(
+              padding: EdgeInsets.only(top: 10),
+              child: SectionHeader(title: 'Error Detector'),
+            ),
+            const SizedBox(height: 10),
+            const ErrorDetector(),
+            // Error Log end
+
               ],
             ),
           ),

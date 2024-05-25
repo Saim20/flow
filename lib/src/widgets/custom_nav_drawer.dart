@@ -18,7 +18,7 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: screenWidth(context) / 4,
+      width: 300, // needs to be constant
       decoration: BoxDecoration(
         gradient: LinearGradient(
             begin: Alignment.topLeft,
