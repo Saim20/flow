@@ -5,6 +5,7 @@ import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/section_header.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../widgets/entry_button.dart';
 
@@ -29,8 +30,18 @@ class _EntriesViewState extends State<EntriesView> {
     'Sales',
     'Expense',
     'Cash Collection',
-    'Additional Due Accrued',
+    'Due Accrued',
+    'RM Inventory Count',
+    'Finished Goods Inventory Count',
   ];
+
+  @override
+  void initState() {
+    widget.dataController.addListener(() {
+      if (mounted) setState(() {});
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,8 +49,21 @@ class _EntriesViewState extends State<EntriesView> {
     return Center(
       child: ListView(
         children: [
-          const SectionHeader(title: 'Upturn Sheets'),
-          const SizedBox(height: 10),
+          Padding(
+            padding: edgeInsets,
+            child: Text(
+              'Data Entry Made Easy!',
+              style: TextStyle(
+                fontSize: 30,
+                color: vibrantBlue,
+              ),
+            ),
+          ),
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: SectionHeader(title: 'Upturn Sheets'),
+          ),
+          const SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 40),
             child: Wrap(
@@ -50,58 +74,20 @@ class _EntriesViewState extends State<EntriesView> {
                   (entry) => EntryButton(
                     title: entry.name,
                     onPressed: () {
-                      context.go(AccountEntryView.routeName,
-                          extra: {'title': entry.url});
+                      launchUrl(Uri.parse(entry.url),
+                          mode: LaunchMode.externalNonBrowserApplication);
                     },
                   ),
                 ),
               ],
             ),
           ),
-
-          // ...inAppEntries.map(
-          //   (entry) => Padding(
-          //     padding: const EdgeInsets.only(top: 10),
-          //     child: EntryButton(
-          //       title: entry,
-          //       onPressed: () {
-          //         context.go(AccountEntryView.routeName, extra: {'title': entry});
-          //       },
-          //     ),
-          //   ),
-          // ),
-          // ListenableBuilder(
-          //   listenable: widget.dataController,
-          //   builder: (context, child) {
-          //     if (widget.dataController.sheets == null) {
-          //       return const CircularProgressIndicator();
-          //     }
-          //     return Column(
-          //       children: [
-          //         ...widget.dataController.sheets!.map(
-          //           (sheet) => Padding(
-          //             padding: const EdgeInsets.only(top: 10),
-          //             child: EntryButton(
-          //               title: sheet.name,
-          //               onPressed: () {
-          //                 launchUrl(
-          //                   Uri.parse(sheet.url),
-          //                   mode: LaunchMode.externalNonBrowserApplication,
-          //                 );
-          //               },
-          //             ),
-          //           ),
-          //         )
-          //       ],
-          //     );
-          //   },
-          // ),
           const Padding(
-            padding: EdgeInsets.only(top: 10),
+            padding: EdgeInsets.only(top: 20),
             child: SectionHeader(title: 'CSV Data Import'),
           ),
           const Padding(
-            padding: EdgeInsets.only(top: 10, left: 40),
+            padding: EdgeInsets.only(top: 20, left: 40),
             child: Text(
               'What is this file about',
             ),
@@ -118,7 +104,7 @@ class _EntriesViewState extends State<EntriesView> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 20),
                 Expanded(
                   flex: 3,
                   child: ElevatedButton(
@@ -157,34 +143,55 @@ class _EntriesViewState extends State<EntriesView> {
               ),
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: SectionHeader(title: 'Data Tables'),
-          ),
-          const Padding(
-            padding: edgeInsets,
-            child: Text(
-              'Select a table to view',
-            ),
-          ),
+          const SizedBox(height: 20),
+          const SectionHeader(title: 'Data Tables'),
+          const SizedBox(height: 20),
           Padding(
-            padding: edgeInsets.copyWith(bottom: 40),
-            child: DropdownButtonFormField<String>(
-              items: const [
-                DropdownMenuItem(value: 'Inventory', child: Text('Inventory')),
-                DropdownMenuItem(value: 'Expense', child: Text('Expense')),
-                DropdownMenuItem(value: 'Sales', child: Text('Sales')),
-                DropdownMenuItem(value: 'Orders', child: Text('Orders')),
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Wrap(
+              spacing: 40,
+              runSpacing: 15,
+              children: [
+                ...widget.dataController.dataTables!.map(
+                  (entry) => EntryButton(
+                    title: entry.name,
+                    backgroundColor: textColor,
+                    foregroundColor: Colors.white,
+                    onPressed: () {
+                      launchUrl(Uri.parse(entry.url),
+                          mode: LaunchMode.externalNonBrowserApplication);
+                    },
+                  ),
+                ),
               ],
-              value: selected,
-              onChanged: (value) {
-                setState(() {
-                  selected = value!;
-                });
-              },
             ),
           ),
-          const SizedBox(height: 10),
+          const Padding(
+            padding: EdgeInsets.only(top: 20),
+            child: SectionHeader(title: 'Daily Input'),
+          ),
+          const SizedBox(height: 20),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Wrap(
+              spacing: 40,
+              runSpacing: 15,
+              children: [
+                ...inAppEntries.map(
+                  (entry) => EntryButton(
+                    title: entry,
+                    backgroundColor: vibrantBlue,
+                    foregroundColor: Colors.white,
+                    onPressed: () {
+                      GoRouter.of(context).go(AccountEntryView.routeName,
+                          extra: {'title': entry});
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
         ],
       ),
     );

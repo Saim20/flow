@@ -9,6 +9,7 @@ Color iconColor = const Color.fromARGB(255, 143, 143, 143);
 Color secondarybackgroundColor = const Color.fromARGB(100, 0xe3, 0xf3, 0xff);
 Color textFieldColor = const Color.fromARGB(255, 228, 243, 255);
 Color progressColor = const Color.fromARGB(255, 71, 75, 77);
+Color vibrantBlue = const Color.fromARGB(255, 0x1d, 0x65, 0xe9);
 Color cardColor = const Color.fromARGB(
     255, 0xd9, 0xd9, 0xd9); // TODO : looks trash , use textFieldColor
 List<Color> gradientColors = [

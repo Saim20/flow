@@ -10,9 +10,11 @@ class DataController with ChangeNotifier {
   List<AccountRecord> accounts = [];
 
   List<NameLink>? sheets;
+  List<NameLink>? dataTables;
 
   DataController() {
     getSheets();
+    getTables();
   }
 
   Future<void> createUser({
@@ -62,6 +64,21 @@ class DataController with ChangeNotifier {
           NameLink(
             name: sheet['name'],
             url: sheet['url'],
+          ),
+        );
+      }
+    }
+  }
+
+  getTables() async {
+    if (dataTables == null) {
+      dataTables = [];
+      var tablesList = await _dbService.getTables();
+      for (var table in tablesList) {
+        dataTables!.add(
+          NameLink(
+            name: table['name'],
+            url: table['url'],
           ),
         );
       }

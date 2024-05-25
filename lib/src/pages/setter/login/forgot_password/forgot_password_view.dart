@@ -2,9 +2,11 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/helpers/result_processor.dart';
 import 'package:third_eye/src/helpers/validators.dart';
+import 'package:third_eye/src/pages/setter/setter.dart';
 import 'package:third_eye/src/widgets/loading_button.dart';
 import 'package:third_eye/src/widgets/logo.dart';
 
@@ -70,23 +72,33 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                     ],
                   ),
                 ),
-                LoadingButton(
-                  onPressed: () async {
-                    if (formKey.currentState!.validate()) {
-                      TextInput.finishAutofillContext();
-                      String result =
-                          await widget.authController.sendPasswordResetEmail(
-                        email: emailController.text,
-                      );
+                Column(
+                  children: [
+                    LoadingButton(
+                      onPressed: () async {
+                        if (formKey.currentState!.validate()) {
+                          TextInput.finishAutofillContext();
+                          String result = await widget.authController
+                              .sendPasswordResetEmail(
+                            email: emailController.text,
+                          );
 
-                      resultProcessor(
-                        result: result,
-                        context: context,
-                        successMessage: 'Password reset e-mail sent',
-                      );
-                    }
-                  },
-                  child: const Text('Send E-mail'),
+                          resultProcessor(
+                            result: result,
+                            context: context,
+                            successMessage: 'Password reset e-mail sent',
+                          );
+                        }
+                      },
+                      child: const Text('Send E-mail'),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        context.go(Setter.routeName);
+                      },
+                      child: const Text('Back to login'),
+                    ),
+                  ],
                 ),
                 const SizedBox(
                   height: 70,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
+import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/section_header.dart';
 import 'package:third_eye/src/widgets/text_field_button.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -23,13 +25,13 @@ class _ReportsViewState extends State<ReportsView> {
   String selectedMonth = monthName(getLastMonthNumber(DateTime.now().month));
   String selectedReport = 'Income Statement';
 
-  List<String> outstandingBalance = [
-    'Finished Goods Inventory',
+  List<String> analyzedTables = [
     'Raw Materials Inventory',
-    'Suppliers Due & Payments',
-    'Receivalble Balance',
-    'Prepaid Expenses',
-    'Cash Transactions',
+    'Finished Goods Inventory',
+    'Receivables Balance (Client-wise)',
+    'Client wise Sales',
+    'Region wise Sales',
+    'Product wise Sales',
   ];
 
   List<String> reports = [
@@ -60,11 +62,21 @@ class _ReportsViewState extends State<ReportsView> {
     const edgeInsets = EdgeInsets.fromLTRB(40, 10, 40, 0);
     return ListView(
       children: [
+        Padding(
+          padding: edgeInsets,
+          child: Text(
+            'Let Data Maximize Your Profits!',
+            style: TextStyle(
+              fontSize: 30,
+              color: vibrantBlue,
+            ),
+          ),
+        ),
         const Padding(
           padding: EdgeInsets.only(top: 10),
           child: SectionHeader(title: 'Analyzed Tables'),
         ),
-        ...outstandingBalance.map(
+        ...analyzedTables.map(
           (e) => Padding(
             padding: edgeInsets,
             child: TextFieldButton(

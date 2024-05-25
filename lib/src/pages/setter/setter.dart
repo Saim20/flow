@@ -25,10 +25,14 @@ class _SetterState extends State<Setter> {
   @override
   void initState() {
     widget.authController.addListener(() {
-      setState(() {});
+      if (mounted) {
+        setState(() {});
+      }
     });
     widget.dataController.addListener(() {
-      setState(() {});
+      if (mounted) {
+        setState(() {});
+      }
     });
     super.initState();
   }

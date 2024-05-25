@@ -79,7 +79,7 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       DashboardCard(
                         title: 'RM Inventory Stock',
-                        targetText: 'Units',
+                        targetText: 'Monthly RM Purchased',
                         amount: 4000,
                         date: DateTime.now(),
                         monthlyTarget: 200000,
@@ -87,11 +87,14 @@ class _HomeViewState extends State<HomeView> {
                       ),
                       DashboardCard(
                         title: 'FG Inventory Stock',
-                        targetText: 'Units',
+                        targetText: 'Monthly FG Delivered',
                         amount: 6000,
                         date: DateTime.now(),
                         monthlyTarget: 600000,
                         monthlyReached: 25000,
+                      ),
+                      const SizedBox(
+                        width: 20,
                       ),
                     ],
                   ),
@@ -207,9 +210,9 @@ class _HomeViewState extends State<HomeView> {
                   child: SectionHeader(title: 'Error Detector'),
                 ),
                 const SizedBox(height: 10),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(40, 0, 40, 40),
-                  child: const ErrorDetector(),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(40, 0, 40, 40),
+                  child: ErrorDetector(),
                 ),
                 // Error Log end
               ],

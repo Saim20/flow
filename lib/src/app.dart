@@ -272,7 +272,7 @@ class _NavState extends State<Nav> {
                                 widget.authController.user != null
                             ? Padding(
                                 padding:
-                                    const EdgeInsets.fromLTRB(30, 30, 30, 10),
+                                    const EdgeInsets.fromLTRB(40, 30, 30, 10),
                                 child: Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,

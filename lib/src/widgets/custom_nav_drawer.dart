@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
+import 'package:third_eye/src/pages/setter/Pro/pro.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 import '../pages/setter/home/data.dart';
@@ -127,7 +128,7 @@ class ProPageTile extends StatelessWidget {
           SvgPicture.asset('assets/images/pro.svg'),
         ],
       ),
-      onTap: () => context.go('/pro'),
+      onTap: () => context.go(ProView.routeName),
     );
   }
 }

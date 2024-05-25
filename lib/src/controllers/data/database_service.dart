@@ -84,10 +84,22 @@ class DatabaseService {
     }
   }
 
-
   Future<List<dynamic>> getSheets() async {
     try {
       http.Response response = await _postRequest('getsheets', {}, headers);
+      if (response.statusCode == 200) {
+        return jsonDecode(response.body);
+      }
+      return [];
+    } catch (e) {
+      log(e.toString());
+      rethrow;
+    }
+  }
+
+  Future<List<dynamic>> getTables() async {
+    try {
+      http.Response response = await _postRequest('gettables', {}, headers);
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
       }
