@@ -7,7 +7,8 @@ Color textButtonColor = const Color.fromARGB(255, 0xff, 0xab, 0x2c);
 Color textColor = const Color.fromARGB(255, 0x00, 0x25, 0x68);
 Color iconColor = const Color.fromARGB(255, 143, 143, 143);
 Color secondarybackgroundColor = const Color.fromARGB(100, 0xe3, 0xf3, 0xff);
-Color textFieldColor = const Color.fromARGB(255, 0xe3, 0xf3, 0xff);
+Color textFieldColor = const Color.fromARGB(255, 228, 243, 255);
+Color cardColor = const Color.fromARGB( 255, 217, 217, 217); // TODO : looks trash , use textFieldColor
 List<Color> gradientColors = [
   const Color.fromARGB(255, 0x0b, 0x1d, 0x33),
   const Color.fromARGB(255, 0x00, 0x23, 0x66),
@@ -63,7 +64,7 @@ BottomNavigationBarThemeData bottomNavigationBarTheme =
 
 CardTheme cardTheme = CardTheme(
   elevation: 0,
-  color: secondarybackgroundColor,
+  color: textFieldColor,
 );
 
 ThemeData lightTheme = ThemeData(

@@ -31,7 +31,7 @@ Map<String, Map<String, String>> pages = {
     "Data Table": "/data_table",
     "Daily Input": "/daily_input"
   },
-  'List': {
+  'Reports': {
     "Analyzed Tables": "/analyzed_tables",
     "Reports": ListsView.routeName
   },

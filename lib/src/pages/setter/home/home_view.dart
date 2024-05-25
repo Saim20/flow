@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/analysis_card.dart';
+import 'package:third_eye/src/widgets/home%20page/news%20and%20reminder/news.dart';
 
 import '../../../widgets/dashboard_card.dart';
 
@@ -27,6 +28,7 @@ class _HomeViewState extends State<HomeView> {
           Expanded(
             child: ListView(
               children: [
+                //Dashboard cards
                 const Padding(
                   padding: EdgeInsets.only(top: 10),
                   child: Text(
@@ -41,7 +43,7 @@ class _HomeViewState extends State<HomeView> {
                 SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
                   scrollDirection: Axis.horizontal,
-                  child: Row(                    
+                  child: Row(
                     //Responsive
                     children: [
                       DashboardCard(
@@ -95,7 +97,8 @@ class _HomeViewState extends State<HomeView> {
                     ],
                   ),
                 ),
-              
+                //Dashboard cards end
+                //Analysis Cards
                 const Padding(
                   padding: EdgeInsets.only(top: 10),
                   child: Text(
@@ -107,30 +110,37 @@ class _HomeViewState extends State<HomeView> {
                   ),
                 ),
                 const SizedBox(height: 10),
-
                 const SingleChildScrollView(
                   physics: BouncingScrollPhysics(),
                   scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      AnalysisCard(title: "Liquidity", value: 1.27, type: AnalysisIndicatorType.good),
-                      AnalysisCard(title: "Profitability", value: 15, type: AnalysisIndicatorType.medium),
-                      AnalysisCard(title: "Leverage", value: 50, type: AnalysisIndicatorType.bad),
-
-                    ]
+                  child: Row(children: [
+                    AnalysisCard(
+                        title: "Liquidity",
+                        value: 1.27,
+                        type: AnalysisIndicatorType.good),
+                    AnalysisCard(
+                        title: "Profitability",
+                        value: 15,
+                        type: AnalysisIndicatorType.medium),
+                    AnalysisCard(
+                        title: "Leverage",
+                        value: 50,
+                        type: AnalysisIndicatorType.bad),
+                  ]),
+                ),
+                //Analysis Cards end
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: Text(
+                    'News & Reminder',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-
-
-
-                // const Padding(
-                //   padding: EdgeInsets.only(top: 10),
-                //   child: Image(
-                //     image: AssetImage('assets/images/dashboard2.png'),
-                //     fit: BoxFit.cover,
-                //   ),
-                // ),
                 const SizedBox(height: 10),
+                const NewsAndReminders(),
               ],
             ),
           ),
