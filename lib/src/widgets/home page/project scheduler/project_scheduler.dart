@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
+import 'package:third_eye/src/theme.dart';
 
 enum Status { notStarted, inProgress, completed }
 
@@ -163,22 +164,24 @@ class UserHandle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: IconButton(
+      child: ElevatedButton(
         onPressed: () {
           //TODO: go to user profile
         },
-        style: IconButton.styleFrom(backgroundColor: Colors.white),
-        icon: Row(
+        style: ElevatedButton.styleFrom(backgroundColor: Colors.white,
+            minimumSize: const Size(0,0),
+            ), //TODO make button style
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+             Icon(
               Icons.person,
-              color: Colors.black,
+              color: Colors.blue.shade200,
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 5),
             Text(
               name,
-              style: const TextStyle(color: Colors.black),
+              style:  TextStyle(color: textColor),
             ),
           ],
         ),
