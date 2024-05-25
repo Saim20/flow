@@ -1,4 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:third_eye/src/pages/setter/home/reports/reports_view.dart';
 import 'package:third_eye/src/widgets/errors/error_detect.dart';
 import 'package:third_eye/src/widgets/home%20page/analysis/analysis_card.dart';
 import 'package:third_eye/src/widgets/home%20page/news%20and%20reminder/news.dart';
@@ -27,16 +30,21 @@ class _HomeViewState extends State<HomeView> {
               children: [
                 //Dashboard cards
                 const Padding(
-                  padding: EdgeInsets.only(top: 10),
+                  padding: EdgeInsets.only(
+                    top: 10,
+                  ),
                   child: SectionHeader(title: 'Dashboard'),
                 ),
                 const SizedBox(height: 10),
-                SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    //Responsive
+                SizedBox(
+                  height: 220,
+                  child: ListView(
+                    physics: const BouncingScrollPhysics(),
+                    scrollDirection: Axis.horizontal,
                     children: [
+                      const SizedBox(
+                        width: 40,
+                      ),
                       DashboardCard(
                         title: 'Sales',
                         targetText: 'Monthly Target Achieved',
@@ -95,29 +103,35 @@ class _HomeViewState extends State<HomeView> {
                   child: SectionHeader(title: 'Analysis'),
                 ),
                 const SizedBox(height: 10),
-                SingleChildScrollView(
-                  physics: BouncingScrollPhysics(),
-                  scrollDirection: Axis.horizontal,
-                  child: Row(children: [
-                    AnalysisCard(
-                      title: "Liquidity",
-                      value: "1.27",
-                      type: AnalysisIndicatorType.good,
-                      dateTime: DateTime.now(),
-                    ),
-                    AnalysisCard(
-                      title: "Profitability",
-                      value: "15%",
-                      type: AnalysisIndicatorType.medium,
-                      dateTime: DateTime.now(),
-                    ),
-                    AnalysisCard(
-                      title: "Leverage",
-                      value: "50%",
-                      type: AnalysisIndicatorType.bad,
-                      dateTime: DateTime.now(),
-                    ),
-                  ]),
+                SizedBox(
+                  height: 140,
+                  child: ListView(
+                    physics: const BouncingScrollPhysics(),
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      const SizedBox(
+                        width: 40,
+                      ),
+                      AnalysisCard(
+                        title: "Liquidity",
+                        value: "1.27",
+                        type: AnalysisIndicatorType.good,
+                        dateTime: DateTime.now(),
+                      ),
+                      AnalysisCard(
+                        title: "Profitability",
+                        value: "15%",
+                        type: AnalysisIndicatorType.medium,
+                        dateTime: DateTime.now(),
+                      ),
+                      AnalysisCard(
+                        title: "Leverage",
+                        value: "50%",
+                        type: AnalysisIndicatorType.bad,
+                        dateTime: DateTime.now(),
+                      ),
+                    ],
+                  ),
                 ),
                 //Analysis Cards end
                 const Padding(
@@ -126,56 +140,78 @@ class _HomeViewState extends State<HomeView> {
                 ),
                 const SizedBox(height: 10),
 
-                const NewsAndReminders(),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 40),
+                  child: NewsAndReminders(),
+                ),
                 //News & Reminder end
-      
-            // Project Scheduler
-            const Padding(
-              padding: EdgeInsets.only(top: 10),
-              child: SectionHeader(title: 'Project Scheduler'),
-            ),
-            const SizedBox(height: 10),
-            Column(
-              children: [
-                ProjectSchedulerCard(
-                  taskName: "Insert Task Name",
-                  projectName: "Third-Eye Product Launch",
-                  dept: "Marketing",
-                  date: DateTime(2024, 6, 11),
-                  status: "Not Started",
-                  priority: 1,
-                  assignedUsers: const ["Ashraful Islam", "Zarif Alam", "Rashid Hossain", "Alamin Kabir" , "Shariful Islam"],
-                ),
-                ProjectSchedulerCard(
-                  taskName: "Insert Task Name",
-                  projectName: "Business Development",
-                  dept: "Sales",
-                  date: DateTime(2024, 1, 1),
-                  status: "Not Started",
-                  priority: 2,
-                  assignedUsers: const ["Rashid Hossain", "Alamin Kabir" , "Shariful Islam"],
-                ),
-                ProjectSchedulerCard(
-                  taskName: "Insert Task Name",
-                  projectName: "Analytics Integration",
-                  dept: "Accounting",
-                  date: DateTime(2024, 11, 1),
-                  status: "Not Started",
-                  priority: 3,
-                  assignedUsers: const ["Zarif Alam", "Rashid Hossain", "Alamin Kabir"],
-                ),
-              ],
-            ),
-            // Project Scheduler end
-            // Error Log
-            const Padding(
-              padding: EdgeInsets.only(top: 10),
-              child: SectionHeader(title: 'Error Detector'),
-            ),
-            const SizedBox(height: 10),
-            const ErrorDetector(),
-            // Error Log end
 
+                // Project Scheduler
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: SectionHeader(title: 'Project Scheduler'),
+                ),
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 40),
+                  child: Column(
+                    children: [
+                      ProjectSchedulerCard(
+                        taskName: "Insert Task Name",
+                        projectName: "Third-Eye Product Launch",
+                        dept: "Marketing",
+                        date: DateTime(2024, 6, 11),
+                        status: "Not Started",
+                        priority: 1,
+                        assignedUsers: const [
+                          "Ashraful Islam",
+                          "Zarif Alam",
+                          "Rashid Hossain",
+                          "Alamin Kabir",
+                          "Shariful Islam"
+                        ],
+                      ),
+                      ProjectSchedulerCard(
+                        taskName: "Insert Task Name",
+                        projectName: "Business Development",
+                        dept: "Sales",
+                        date: DateTime(2024, 1, 1),
+                        status: "Not Started",
+                        priority: 2,
+                        assignedUsers: const [
+                          "Rashid Hossain",
+                          "Alamin Kabir",
+                          "Shariful Islam"
+                        ],
+                      ),
+                      ProjectSchedulerCard(
+                        taskName: "Insert Task Name",
+                        projectName: "Analytics Integration",
+                        dept: "Accounting",
+                        date: DateTime(2024, 11, 1),
+                        status: "Not Started",
+                        priority: 3,
+                        assignedUsers: const [
+                          "Zarif Alam",
+                          "Rashid Hossain",
+                          "Alamin Kabir"
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                // Project Scheduler end
+                // Error Log
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: SectionHeader(title: 'Error Detector'),
+                ),
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(40, 0, 40, 40),
+                  child: const ErrorDetector(),
+                ),
+                // Error Log end
               ],
             ),
           ),

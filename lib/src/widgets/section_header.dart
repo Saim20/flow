@@ -7,11 +7,15 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      title,
-      style: const TextStyle(
-        fontSize: 20,
-        color: Color.fromARGB(255, 0x1d, 0x65, 0xe9)
+    return Padding(
+      padding: const EdgeInsets.only(left: 40),
+      child: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 25,
+          color: Colors.black,
+          fontWeight: FontWeight.bold,
+        ),
       ),
     );
   }

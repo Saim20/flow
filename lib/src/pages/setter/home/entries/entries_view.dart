@@ -4,7 +4,7 @@ import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
 import 'package:third_eye/src/theme.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:third_eye/src/widgets/section_header.dart';
 
 import '../../../../widgets/entry_button.dart';
 
@@ -34,36 +34,31 @@ class _EntriesViewState extends State<EntriesView> {
 
   @override
   Widget build(BuildContext context) {
+    const edgeInsets = EdgeInsets.fromLTRB(40, 10, 40, 0);
     return Center(
       child: ListView(
         children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: Text(
-              'Upturn Sheets',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-              ),
+          const SectionHeader(title: 'Upturn Sheets'),
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Wrap(
+              spacing: 40,
+              runSpacing: 15,
+              children: [
+                ...widget.dataController.sheets!.map(
+                  (entry) => EntryButton(
+                    title: entry.name,
+                    onPressed: () {
+                      context.go(AccountEntryView.routeName,
+                          extra: {'title': entry.url});
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              ...widget.dataController.sheets!.map(
-                (entry) => EntryButton(
-                  title: entry.name,
-                  onPressed: () {
-                    context.go(AccountEntryView.routeName, extra: {'title': entry.url});
-                  },
-                ),
-              ),
-            ],
-          ),
-          
-      
+
           // ...inAppEntries.map(
           //   (entry) => Padding(
           //     padding: const EdgeInsets.only(top: 10),
@@ -103,22 +98,16 @@ class _EntriesViewState extends State<EntriesView> {
           // ),
           const Padding(
             padding: EdgeInsets.only(top: 10),
-            child: Text(
-              'Data Import',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            child: SectionHeader(title: 'CSV Data Import'),
           ),
           const Padding(
-            padding: EdgeInsets.only(top: 10),
+            padding: EdgeInsets.only(top: 10, left: 40),
             child: Text(
               'What is this file about',
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 10),
+            padding: edgeInsets,
             child: Row(
               children: [
                 Expanded(
@@ -142,7 +131,7 @@ class _EntriesViewState extends State<EntriesView> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 10),
+            padding: edgeInsets,
             child: Container(
               height: 160,
               decoration: BoxDecoration(
@@ -170,22 +159,16 @@ class _EntriesViewState extends State<EntriesView> {
           ),
           const Padding(
             padding: EdgeInsets.only(top: 10),
-            child: Text(
-              'My Data Tables',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            child: SectionHeader(title: 'Data Tables'),
           ),
           const Padding(
-            padding: EdgeInsets.only(top: 10),
+            padding: edgeInsets,
             child: Text(
               'Select a table to view',
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(top: 10),
+            padding: edgeInsets.copyWith(bottom: 40),
             child: DropdownButtonFormField<String>(
               items: const [
                 DropdownMenuItem(value: 'Inventory', child: Text('Inventory')),

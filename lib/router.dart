@@ -6,7 +6,7 @@ import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/pages/setter/Pro/pro.dart';
 import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
 import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
-import 'package:third_eye/src/pages/setter/home/list/list_view.dart';
+import 'package:third_eye/src/pages/setter/home/reports/reports_view.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
 import 'package:third_eye/src/pages/setter/login/signup/sign_up_view.dart';
@@ -56,9 +56,9 @@ class AppRouter {
               ),
             ),
             GoRoute(
-              path: ListsView.routeName,
+              path: ReportsView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
-                child: ListsView(
+                child: ReportsView(
                   dataController: dataController,
                 ),
               ),

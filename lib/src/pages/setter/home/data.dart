@@ -1,7 +1,7 @@
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
-import 'package:third_eye/src/pages/setter/home/list/list_view.dart';
+import 'package:third_eye/src/pages/setter/home/reports/reports_view.dart';
 import 'package:third_eye/src/pages/setter/setter.dart';
 
 List<Map<String, IconData>> destinationsData = [
@@ -53,7 +53,7 @@ Map<String, Map<String, String>> pages = {
   },
   'Reports': {
     "Analyzed Tables": "/analyzed_tables",
-    "Reports": ListsView.routeName
+    "Reports": ReportsView.routeName
   },
 };
 
@@ -88,7 +88,6 @@ List<PageGroup> allPages = [
   PageGroup(
       groupName: 'Entry',
       pages: [
-        'Account Entry',
         'Upturn Forms',
         'CSV Data Import',
         'Data Table',
@@ -101,5 +100,5 @@ List<PageGroup> allPages = [
         'Analyzed Tables',
         'Reports',
       ],
-      route: ListsView.routeName),
+      route: ReportsView.routeName),
 ];

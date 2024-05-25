@@ -6,6 +6,7 @@ import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 import '../pages/setter/home/data.dart';
+import 'third_eye_logo.dart';
 
 class CustomNavDrawer extends StatefulWidget {
   const CustomNavDrawer({super.key, required this.authController});
@@ -19,7 +20,8 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 300, // needs to be constant
+      width: screenWidth(context) * 6 / 21,
+      padding: const EdgeInsets.fromLTRB(30, 30, 30, 0),
       decoration: BoxDecoration(
         gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -28,12 +30,16 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Padding(
             padding: EdgeInsets.all(20),
             child: LogoWhite(),
           ),
-          ThirdEyeLogo(),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: ThirdEyeLogo(),
+          ),
           Expanded(
             child: SingleChildScrollView(
               child: Column(children: [
@@ -44,20 +50,6 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class ThirdEyeLogo extends StatelessWidget {
-  const ThirdEyeLogo({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SvgPicture.asset(
-      'assets/images/third_eye.svg',
-      width: 200,
     );
   }
 }
@@ -87,7 +79,6 @@ class PagesExpansionTile extends StatelessWidget {
         child: Text(
           pageGroup.groupName,
           style: const TextStyle(
-            fontWeight: FontWeight.bold,
             fontSize: 20,
           ),
         ),
@@ -130,7 +121,6 @@ class ProPageTile extends StatelessWidget {
             title,
             style: const TextStyle(
               color: Colors.white,
-              fontWeight: FontWeight.bold,
               fontSize: 20,
             ),
           ),

@@ -38,7 +38,7 @@ InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
 
 ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
   style: ButtonStyle(
-    minimumSize: MaterialStateProperty.all(const Size(100,60,)),
+    minimumSize: MaterialStateProperty.all(const Size.fromHeight(60)),
     backgroundColor: MaterialStateProperty.all(buttonColor),
     foregroundColor: MaterialStatePropertyAll(textColor),
   ),

@@ -10,10 +10,12 @@ import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/pages/setter/home/data.dart';
+import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/custom_nav_drawer.dart';
 import 'package:third_eye/src/widgets/greetings_panel.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
+import 'package:third_eye/src/widgets/third_eye_logo.dart';
 
 import 'controllers/settings/settings_controller.dart';
 
@@ -224,6 +226,9 @@ class _NavState extends State<Nav> {
                           const SizedBox(
                             height: 10,
                           ),
+                          const SizedBox(
+                            height: 10,
+                          ),
                           SvgPicture.asset(
                               'assets/images/supercharge.svg'), // TODO: change this to something more visually pleasant
                           const Text(
@@ -234,7 +239,10 @@ class _NavState extends State<Nav> {
                               fontWeight: FontWeight.w300,
                             ),
                           ),
-                          SvgPicture.asset('assets/images/third_eye.svg'),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          const ThirdEyeLogo(),
                         ],
                       ),
                     ),
@@ -257,50 +265,59 @@ class _NavState extends State<Nav> {
                           bottomLeft: Radius.circular(20),
                         ),
                   child: Scaffold(
-                    appBar: // * Check if user is logged in
+                    //main app body
+                    body: Column(
+                      children: [
                         widget.authController.loggedIn &&
                                 widget.authController.user != null
-                            ? PreferredSize(
-                                preferredSize: const Size.fromHeight(80),
-                                child: AppBar(
-                                  title: Padding(
-                                    padding:
-                                        const EdgeInsets.all(20),
-                                    child: Text(
-                                        'Greetings, ${widget.authController.user!.fullname}',
-                                        style: const TextStyle(
-                                            fontSize: 24,
-                                            fontWeight: FontWeight.bold)),
-                                  ), //TODO: font
-                                  actions: [
-                                    IconButton(
-                                      icon: const Icon(
-                                        Icons.notifications,
-                                        size: 30,
-                                      ),
-                                      onPressed: () {
-                                        // TODO Notifications
-                                      },
-                                    ),
-                                    IconButton(
-                                      onPressed: () {
-                                        context.go('/profile');
-                                      },
-                                      icon: CircleAvatar(
-                                        radius: 15,
-                                        backgroundImage: widget.authController
-                                            .user!.profilePicture,
+                            ? Padding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(30, 30, 30, 10),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      'Greetings, ${widget.authController.user!.fullname}!',
+                                      style: const TextStyle(
+                                        fontSize: 30,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black,
                                       ),
                                     ),
+                                    Row(
+                                      children: [
+                                        IconButton(
+                                          icon: const Icon(
+                                            Icons.notifications,
+                                            size: 40,
+                                          ),
+                                          onPressed: () {
+                                            // TODO Notifications
+                                          },
+                                        ),
+                                        IconButton(
+                                          onPressed: () {
+                                            context.go(ProfileView.routeName);
+                                          },
+                                          icon: CircleAvatar(
+                                            radius: 20,
+                                            backgroundImage: widget
+                                                .authController
+                                                .user!
+                                                .profilePicture,
+                                          ),
+                                        ),
+                                      ],
+                                    )
                                   ],
                                 ),
                               )
-                            : null,
-
-                    //main app body
-                    body: Padding(
-                      padding: const EdgeInsets.fromLTRB(40, 0, 0, 0),
-                      child: widget.child,
+                            : const SizedBox(),
+                        Expanded(
+                          child: widget.child,
+                        ),
+                      ],
                     ),
                   ),
                 ),

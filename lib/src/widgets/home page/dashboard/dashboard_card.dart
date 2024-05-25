@@ -17,19 +17,20 @@ class DashboardCard extends StatelessWidget {
   final DateTime date;
   final double amount, monthlyReached, monthlyTarget;
 
+  final highlightedNumberStyle = const TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.bold,
+    color: Colors.black,
+  );
+
   @override
   Widget build(BuildContext context) {
-    const highlightedNumberStyle = TextStyle(
-      fontSize: 24,
-      fontWeight: FontWeight.bold,
-      color: Colors.black,
-    );
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(15.0),
-        child: SizedBox(
-          width: 280,
-          height: 200,
+    return SizedBox(
+      width: 300,
+      height: 200,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,

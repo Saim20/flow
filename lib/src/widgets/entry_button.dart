@@ -13,7 +13,7 @@ class EntryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      width: 240,
+      width: 400,
       child: TextButton(
         style: TextButton.styleFrom(
           backgroundColor: const Color.fromARGB(255, 0xe3, 0xf3, 0xff),
