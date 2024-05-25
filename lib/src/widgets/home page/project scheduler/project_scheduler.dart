@@ -84,7 +84,7 @@ class ProjectSchedulerCard extends StatelessWidget {
                             'Deadline: ',
                             style: sectionTextStyle,
                           ),
-                          Text(formattedDate(date)),
+                          Text(dateTimeToFormattedString(date)),
                         ],
                       ),
                     ),
