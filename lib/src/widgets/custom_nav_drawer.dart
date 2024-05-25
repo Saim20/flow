@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/theme.dart';
-import 'package:third_eye/src/widgets/greetings_panel.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
 import '../pages/setter/home/data.dart';
 
@@ -15,7 +14,6 @@ class CustomNavDrawer extends StatefulWidget {
 }
 
 class _CustomNavDrawerState extends State<CustomNavDrawer> {
-  final List<PageGroup> pageGroups = generatePageGroups();
 
   @override
   Widget build(BuildContext context) {
@@ -38,29 +36,8 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  ...pageGroups
-                    .map(
-                      (e) => ExpansionTile(
-                        collapsedTextColor: Colors.white,
-                        textColor: buttonColor,
-                        collapsedIconColor: Colors.white,
-                        iconColor: buttonColor,
-                        title: Text(e.groupName),
-                        children: e.pages.entries
-                            .map(
-                              (e) => ListTile(
-                                title: Padding(
-                                  padding: const EdgeInsets.only(left: 20),
-                                  child: Text(
-                                    e.key,
-                                    style: const TextStyle(color: Colors.white),
-                                  ),
-                                ),
-                                onTap: () => context.go(e.value),
-                              ),
-                            )
-                            .toList(),
-                      ),
+                  ...allPages.map((e) => 
+                    PagesExpansionTile(e: e)
                     ),
                     //.toList(),
                     ...pageTiles]
@@ -71,6 +48,45 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
           
         ],
       ),
+    );
+  }
+}
+
+class PagesExpansionTile extends StatelessWidget {
+  const PagesExpansionTile({
+    super.key,
+    required this.e
+  });
+
+  final PageGroup e;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExpansionTile(
+      onExpansionChanged: (value) {
+        context.go(e.route);
+        
+      },
+      collapsedTextColor: Colors.white,
+      textColor: buttonColor,
+      collapsedIconColor: Colors.white,
+      iconColor: buttonColor,
+      title: Text(e.groupName),
+      children: e.pages.map(
+            (e) => ListTile(
+              title: Padding(
+                padding: const EdgeInsets.only(left: 20),
+                child: Text(
+                  e,
+                  style: const TextStyle(color: Colors.white),
+                ),
+              ),
+              onTap: () {
+                //TODO move to that part of page
+              },
+            ),
+          )
+          .toList(),
     );
   }
 }

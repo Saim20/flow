@@ -64,7 +64,7 @@ BottomNavigationBarThemeData bottomNavigationBarTheme =
 
 CardTheme cardTheme = CardTheme(
   elevation: 0,
-  color: textFieldColor,
+  color: secondarybackgroundColor,
 );
 
 ThemeData lightTheme = ThemeData(

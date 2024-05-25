@@ -251,7 +251,8 @@ class _NavState extends State<Nav> {
                       ),
                     ),
                   );
-                } else {
+                }
+                 else {
                   return CustomNavDrawer(
                     authController: widget.authController,
                   );
@@ -270,7 +271,7 @@ class _NavState extends State<Nav> {
                         ),
                   child: Scaffold(
                     appBar: // * Check if user is logged in
-                    widget.authController.loggedIn ?
+                    widget.authController.loggedIn && widget.authController.user != null ?
                       AppBar(
                       title: Text('Greetings, ${widget.authController.user!.fullname}',
                           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)), //TODO: font
@@ -314,58 +315,59 @@ class _NavState extends State<Nav> {
   }
 }
 
-class WideNavRail extends StatefulWidget {
-  const WideNavRail({
-    super.key,
-    required this.authController,
-  });
+// useless
+// class WideNavRail extends StatefulWidget {
+//   const WideNavRail({
+//     super.key,
+//     required this.authController,
+//   });
 
-  final AuthController authController;
-  @override
-  State<WideNavRail> createState() => _WideNavRailState();
-}
+//   final AuthController authController;
+//   @override
+//   State<WideNavRail> createState() => _WideNavRailState();
+// }
 
-class _WideNavRailState extends State<WideNavRail> {
-  final PageController _pageController =
-      PageController(); // TODO somehow get page controller instance made in HomeView
-  //late int test = 0;
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 350,
-      child: NavigationRail(
-        unselectedLabelTextStyle: const TextStyle(color: Colors.white),
-        unselectedIconTheme: const IconThemeData(color: Colors.white),
-        selectedLabelTextStyle: TextStyle(color: buttonColor),
-        indicatorColor: buttonColor,
+// class _WideNavRailState extends State<WideNavRail> {
+//   final PageController _pageController =
+//       PageController(); // TODO somehow get page controller instance made in HomeView
+//   //late int test = 0;
+//   @override
+//   Widget build(BuildContext context) {
+//     return SizedBox(
+//       width: 350,
+//       child: NavigationRail(
+//         unselectedLabelTextStyle: const TextStyle(color: Colors.white),
+//         unselectedIconTheme: const IconThemeData(color: Colors.white),
+//         selectedLabelTextStyle: TextStyle(color: buttonColor),
+//         indicatorColor: buttonColor,
 
-        leading: GreetingsPanel(
-          authController: widget.authController,
-        ),
+//         leading: GreetingsPanel(
+//           authController: widget.authController,
+//         ),
 
-        backgroundColor: Colors.transparent,
+//         backgroundColor: Colors.transparent,
 
-        selectedIndex: _pageController.hasClients
-            ? _pageController.page!.round()
-            : 0, //page no double ken?XD
-        extended: true,
-        destinations: destinationsData.map((e) {
-          return NavigationRailDestination(
-            icon: Padding(
-              padding: const EdgeInsets.only(bottom: 5),
-              child: Icon(e.values.first),
-            ),
-            label: Text(e.keys.first),
-          );
-        }).toList(),
-        onDestinationSelected: (int index) {
-          _pageController.animateToPage(
-            index,
-            duration: const Duration(milliseconds: 500),
-            curve: Curves.easeInOut,
-          );
-        },
-      ),
-    );
-  }
-}
+//         selectedIndex: _pageController.hasClients
+//             ? _pageController.page!.round()
+//             : 0, //page no double ken?XD
+//         extended: true,
+//         destinations: destinationsData.map((e) {
+//           return NavigationRailDestination(
+//             icon: Padding(
+//               padding: const EdgeInsets.only(bottom: 5),
+//               child: Icon(e.values.first),
+//             ),
+//             label: Text(e.keys.first),
+//           );
+//         }).toList(),
+//         onDestinationSelected: (int index) {
+//           _pageController.animateToPage(
+//             index,
+//             duration: const Duration(milliseconds: 500),
+//             curve: Curves.easeInOut,
+//           );
+//         },
+//       ),
+//     );
+//   }
+// }

@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
-import 'package:third_eye/src/widgets/analysis_card.dart';
+import 'package:third_eye/src/widgets/home%20page/analysis/analysis_card.dart';
 import 'package:third_eye/src/widgets/home%20page/news%20and%20reminder/news.dart';
 
-import '../../../widgets/dashboard_card.dart';
+import '../../../widgets/home page/dashboard/dashboard_card.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
