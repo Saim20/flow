@@ -269,9 +269,11 @@ class _NavState extends State<Nav> {
                           bottomLeft: Radius.circular(20),
                         ),
                   child: Scaffold(
-                    appBar: AppBar(
+                    appBar: // * Check if user is logged in
+                    widget.authController.loggedIn ?
+                      AppBar(
                       title: Text('Greetings, ${widget.authController.user!.fullname}',
-                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)), //TODO: font
+                          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)), //TODO: font
                       actions: [
                         IconButton(
                           icon: const Icon(
@@ -293,7 +295,9 @@ class _NavState extends State<Nav> {
                           ),
                         ),
                       ],
-                    ),
+                    )
+                    : null,
+                    
                     //main app body
                     body: Padding(
                       padding: const EdgeInsets.all(20),
