@@ -165,7 +165,7 @@ class _HomeViewState extends State<HomeView> {
                   date: DateTime(2024, 6, 11),
                   status: "Not Started",
                   priority: 1,
-                  assignedUsers: const ["Saim", "Sajid", "Rafid", "Sakib" , "Zarif"],
+                  assignedUsers: const ["Ashraful Islam", "Zarif Alam", "Rashid Hossain", "Alamin Kabir" , "Shariful Islam"],
                 ),
                 ProjectSchedulerCard(
                   taskName: "Insert Task Name",
@@ -174,7 +174,7 @@ class _HomeViewState extends State<HomeView> {
                   date: DateTime(2024, 1, 1),
                   status: "Not Started",
                   priority: 2,
-                  assignedUsers: const ["Saim", "Sajid", "Rafid"],
+                  assignedUsers: const ["Rashid Hossain", "Alamin Kabir" , "Shariful Islam"],
                 ),
                 ProjectSchedulerCard(
                   taskName: "Insert Task Name",
@@ -183,7 +183,7 @@ class _HomeViewState extends State<HomeView> {
                   date: DateTime(2024, 11, 1),
                   status: "Not Started",
                   priority: 3,
-                  assignedUsers: const ["Saim", "Sajid", "Rafid"],
+                  assignedUsers: const ["Zarif Alam", "Rashid Hossain", "Alamin Kabir"],
                 ),
               ],
             ),

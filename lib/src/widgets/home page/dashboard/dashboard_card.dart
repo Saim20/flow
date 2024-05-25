@@ -32,15 +32,16 @@ class DashboardCard extends StatelessWidget {
               
               Text(
                 "Today's $title",
-                style:
-                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                
               ),
-              Text("$amount $unit"),
+              Text("$amount $unit",
+              style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),),
               const SizedBox(height: 10),
-              Text("Monthly $title Target",
+              Text("Monthly $title Target",),
+              Text("$monthlyReached / $monthlyTarget $unit",
                   style: const TextStyle(
                       fontWeight: FontWeight.bold, fontSize: 18)),
-              Text("$monthlyReached / $monthlyTarget $unit"),
               //Progress Bar
               const SizedBox(height: 10),
               LinearProgressIndicator(
