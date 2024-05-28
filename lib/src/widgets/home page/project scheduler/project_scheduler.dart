@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/helpers/styles.dart';
+import 'package:third_eye/src/pages/setter/home/project%20scheduler/project_scheduler_ev.dart';
 import 'package:third_eye/src/theme.dart';
 
 enum Status { notStarted, inProgress, completed }
@@ -134,7 +136,9 @@ class ProjectSchedulerCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      GoRouter.of(context).push(ProjectSchedulerEmployeeView.routeName, extra: taskName);
+                    },
                     style: customElevatedButtonTheme.copyWith(
                       minimumSize:
                           const MaterialStatePropertyAll(Size.fromHeight(60)),
@@ -151,7 +155,10 @@ class ProjectSchedulerCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      GoRouter.of(context).push(ProjectSchedulerEmployeeView.routeName, extra: taskName);
+
+                    },
                     style: customElevatedButtonTheme.copyWith(
                       minimumSize:
                           const MaterialStatePropertyAll(Size.fromHeight(60)),
@@ -168,7 +175,9 @@ class ProjectSchedulerCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      GoRouter.of(context).push(ProjectSchedulerEmployeeView.routeName, extra: taskName);
+                      },
                     style: customElevatedButtonTheme.copyWith(
                       minimumSize:
                           const MaterialStatePropertyAll(Size.fromHeight(60)),
@@ -185,6 +194,7 @@ class ProjectSchedulerCard extends StatelessWidget {
                   ),
                 ]),
           ),
+
         ),
       ],
     );

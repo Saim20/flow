@@ -6,6 +6,7 @@ import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/pages/setter/Pro/pro.dart';
 import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
 import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
+import 'package:third_eye/src/pages/setter/home/project%20scheduler/project_scheduler_ev.dart';
 import 'package:third_eye/src/pages/setter/home/reports/reports_view.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
@@ -41,12 +42,19 @@ class AppRouter {
                 ),
               ),
             ),
+
             GoRoute(
                 path: ProfileView.routeName,
                 pageBuilder: (context, state) => NoTransitionPage(
                         child: ProfileView(
                       authController: authController,
                     ))),
+GoRoute(path: ProjectSchedulerEmployeeView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: ProjectSchedulerEmployeeView(
+                  id: state.extra as String,
+                ),
+              )),
             GoRoute(
               path: EntriesView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(

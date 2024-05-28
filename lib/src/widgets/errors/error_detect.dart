@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/theme.dart';
+//TODO fully hardcoded, change later
 
 class ErrorDetector extends StatelessWidget {
   const ErrorDetector({super.key});
