@@ -77,7 +77,9 @@ class ProjectSchedulerEmployeeView extends StatelessWidget {
                   description: 'Description of the task here',
                 ),
                 const SizedBox(height: 20),
-                const CommentCard(comment: "Sir, I think we would be needing some more time than this." ,
+                const CommentCard(
+                    comment:
+                        "Sir, I think we would be needing some more time than this.",
                     name: "Ashraful Islam",
                     time: "2 hours ago"),
               ]),
@@ -112,10 +114,10 @@ class CommentCard extends StatelessWidget {
           children: [
             Row(children: [
               UserHandle(name: name),
-              SizedBox(width: 10),
+              const SizedBox(width: 10),
               Text(time),
             ]),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Container(
               height: 100,
               width: double.infinity,
@@ -137,7 +139,6 @@ class CommentCard extends StatelessWidget {
                 ),
               ),
             )
-          
           ],
         ),
       ),
@@ -305,7 +306,13 @@ class ProjectSchedulerButtons extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return const Center(child: UpdateStatusCard());
+                    });
+              },
               style: customElevatedButtonTheme.copyWith(
                 minimumSize:
                     const MaterialStatePropertyAll(Size.fromHeight(60)),
@@ -321,7 +328,13 @@ class ProjectSchedulerButtons extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return const Center(child: RaiseIssueCard());
+                    });
+              },
               style: customElevatedButtonTheme.copyWith(
                 minimumSize:
                     const MaterialStatePropertyAll(Size.fromHeight(60)),
@@ -413,6 +426,155 @@ class UserHandle extends StatelessWidget {
               style: TextStyle(color: textColor),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class RaiseIssueCard extends StatelessWidget {
+  const RaiseIssueCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: gradientColors),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      width: 300,
+      height: 300,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text("Raise Issue!",
+                  style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white)),
+              const SizedBox(height: 20),
+              const Text(
+                  "Let your team and manager know that you are facing problem with the task.",
+                  style: TextStyle(fontSize: 18, color: Colors.white)),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: const Text("Submit"))
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class UpdateStatusCard extends StatefulWidget {
+  const UpdateStatusCard({super.key});
+
+  @override
+  State<UpdateStatusCard> createState() => _UpdateStatusCardState();
+}
+
+class _UpdateStatusCardState extends State<UpdateStatusCard> {
+  int? _selectedValue = 0;
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      
+      color: Colors.transparent,
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: gradientColors),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        width: 300,
+
+        height: 500,
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text("Update Status",
+                    style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white)),
+                const SizedBox(height: 20),
+                RadioListTile<int>(
+                      value: 0,
+                      groupValue: _selectedValue,
+                      onChanged: (int? value) {
+                        setState(() {
+                          _selectedValue = value;
+                        });
+                      },
+                      title: const Text('Not started yet', style: TextStyle(color: Colors.white),),
+                    ),
+                    RadioListTile<int>(
+                      value: 1,
+                      groupValue: _selectedValue,
+                      onChanged: (int? value) {
+                        setState(() {
+                          _selectedValue = value;
+                        });
+                      },
+                      title: const Text('Approx. 25%', style: TextStyle(color: Colors.white),),
+                    ),
+                    RadioListTile<int>(
+                      value: 2,
+                      groupValue: _selectedValue,
+                      onChanged: (int? value) {
+                        setState(() {
+                          _selectedValue = value;
+                        });
+                      },
+                      title: const Text('Approx. 50%',  style: TextStyle(color: Colors.white),),
+                    ),
+                    RadioListTile<int>(
+                      value: 3,
+                      groupValue: _selectedValue,
+                      onChanged: (int? value) {
+                        setState(() {
+                          _selectedValue = value;
+                        });
+                      },
+                      title: const Text('Approx. 75%',  style: TextStyle(color: Colors.white),),
+                    ),
+                    RadioListTile<int>(
+                      value: 4,
+                      groupValue: _selectedValue,
+                      onChanged: (int? value) {
+                        setState(() {
+                          _selectedValue = value;
+                        });
+                      },
+                      title: const Text('Done'  ,  style: TextStyle(color: Colors.white),),
+                    ),
+                  
+                    
+                const SizedBox(height: 20),
+                ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    child: const Text("Submit"))
+              ],
+            ),
+          ),
         ),
       ),
     );
