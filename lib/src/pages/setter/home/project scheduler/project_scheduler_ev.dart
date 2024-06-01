@@ -350,7 +350,9 @@ class ProjectSchedulerButtons extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                //TODO add comment page
+              },
               style: customElevatedButtonTheme.copyWith(
                 minimumSize:
                     const MaterialStatePropertyAll(Size.fromHeight(60)),

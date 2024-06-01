@@ -10,6 +10,8 @@ import 'package:third_eye/src/widgets/section_header.dart';
 
 import '../../../widgets/home page/dashboard/dashboard_card.dart';
 
+enum ViewType { employee, manager }
+
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
 
@@ -20,204 +22,223 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  ViewType _viewType = ViewType.employee;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
+      body: ListView(
         children: [
-          Expanded(
+          // segmented button to choose viewtype
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: SegmentedButton(
+              segments: const [
+                ButtonSegment(
+                  label: Text('Employee'),
+                  value: ViewType.employee,
+                ),
+                ButtonSegment(
+                  label: Text('Manager'),
+                  value: ViewType.manager,
+                ),
+              ],
+              selected: {_viewType},
+              onSelectionChanged: (value) {
+                setState(() {
+                  _viewType = value.first;
+                });
+              },
+            ),
+          ),
+          //Dashboard cards
+          const Padding(
+            padding: EdgeInsets.only(
+              top: 10,
+            ),
+            child: SectionHeader(title: 'Dashboard'),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 220,
             child: ListView(
+              physics: const BouncingScrollPhysics(),
+              scrollDirection: Axis.horizontal,
               children: [
-                //Dashboard cards
-                const Padding(
-                  padding: EdgeInsets.only(
-                    top: 10,
-                  ),
-                  child: SectionHeader(title: 'Dashboard'),
+                const SizedBox(
+                  width: 40,
                 ),
-                const SizedBox(height: 10),
-                SizedBox(
-                  height: 220,
-                  child: ListView(
-                    physics: const BouncingScrollPhysics(),
-                    scrollDirection: Axis.horizontal,
-                    children: [
-                      const SizedBox(
-                        width: 40,
-                      ),
-                      DashboardCard(
-                        title: 'Sales',
-                        targetText: 'Monthly Target Achieved',
-                        amount: 325000,
-                        date: DateTime.now(),
-                        monthlyTarget: 5000000,
-                        monthlyReached: 620000,
-                      ),
-                      DashboardCard(
-                        title: 'Expense',
-                        targetText: 'Monthly Budget Exhausted',
-                        amount: 50000,
-                        date: DateTime.now(),
-                        monthlyTarget: 800000,
-                        monthlyReached: 300000,
-                      ),
-                      DashboardCard(
-                        title: 'Cash Collection',
-                        targetText: 'Monthly Cash Collected',
-                        amount: 40000,
-                        date: DateTime.now(),
-                        monthlyTarget: 5000000,
-                        monthlyReached: 4000000,
-                      ),
-                      DashboardCard(
-                        title: 'Due Accrued',
-                        targetText: 'Monthly Due Accrued',
-                        amount: 75000,
-                        date: DateTime.now(),
-                        monthlyTarget: 600000,
-                        monthlyReached: 80000,
-                      ),
-                      DashboardCard(
-                        title: 'RM Inventory Stock',
-                        targetText: 'Monthly RM Purchased',
-                        amount: 4000,
-                        date: DateTime.now(),
-                        monthlyTarget: 200000,
-                        monthlyReached: 12000,
-                      ),
-                      DashboardCard(
-                        title: 'FG Inventory Stock',
-                        targetText: 'Monthly FG Delivered',
-                        amount: 6000,
-                        date: DateTime.now(),
-                        monthlyTarget: 600000,
-                        monthlyReached: 25000,
-                      ),
-                      const SizedBox(
-                        width: 20,
-                      ),
-                    ],
-                  ),
+                DashboardCard(
+                  title: 'Sales',
+                  targetText: 'Monthly Target Achieved',
+                  amount: 325000,
+                  date: DateTime.now(),
+                  monthlyTarget: 5000000,
+                  monthlyReached: 620000,
                 ),
-                //Dashboard cards end
-                //Analysis Cards
-                const Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: SectionHeader(title: 'Analysis'),
+                DashboardCard(
+                  title: 'Expense',
+                  targetText: 'Monthly Budget Exhausted',
+                  amount: 50000,
+                  date: DateTime.now(),
+                  monthlyTarget: 800000,
+                  monthlyReached: 300000,
                 ),
-                const SizedBox(height: 10),
-                SizedBox(
-                  height: 140,
-                  child: ListView(
-                    physics: const BouncingScrollPhysics(),
-                    scrollDirection: Axis.horizontal,
-                    children: [
-                      const SizedBox(
-                        width: 40,
-                      ),
-                      AnalysisCard(
-                        title: "Liquidity",
-                        value: "1.27",
-                        type: AnalysisIndicatorType.good,
-                        dateTime: DateTime.now(),
-                      ),
-                      AnalysisCard(
-                        title: "Profitability",
-                        value: "15%",
-                        type: AnalysisIndicatorType.medium,
-                        dateTime: DateTime.now(),
-                      ),
-                      AnalysisCard(
-                        title: "Leverage",
-                        value: "50%",
-                        type: AnalysisIndicatorType.bad,
-                        dateTime: DateTime.now(),
-                      ),
-                    ],
-                  ),
+                DashboardCard(
+                  title: 'Cash Collection',
+                  targetText: 'Monthly Cash Collected',
+                  amount: 40000,
+                  date: DateTime.now(),
+                  monthlyTarget: 5000000,
+                  monthlyReached: 4000000,
                 ),
-                //Analysis Cards end
-                const Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: SectionHeader(title: 'News & Reminders'),
+                DashboardCard(
+                  title: 'Due Accrued',
+                  targetText: 'Monthly Due Accrued',
+                  amount: 75000,
+                  date: DateTime.now(),
+                  monthlyTarget: 600000,
+                  monthlyReached: 80000,
                 ),
-                const SizedBox(height: 10),
-
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 40),
-                  child: NewsAndReminders(),
+                DashboardCard(
+                  title: 'RM Inventory Stock',
+                  targetText: 'Monthly RM Purchased',
+                  amount: 4000,
+                  date: DateTime.now(),
+                  monthlyTarget: 200000,
+                  monthlyReached: 12000,
                 ),
-                //News & Reminder end
-
-                // Project Scheduler
-                const Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: SectionHeader(title: 'Project Scheduler'),
+                DashboardCard(
+                  title: 'FG Inventory Stock',
+                  targetText: 'Monthly FG Delivered',
+                  amount: 6000,
+                  date: DateTime.now(),
+                  monthlyTarget: 600000,
+                  monthlyReached: 25000,
                 ),
-                const SizedBox(height: 10),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 40),
-                  child: Column(
-                    children: [
-                      ProjectSchedulerCard(
-                        taskName: "Insert Task Name",
-                        projectName: "Third-Eye Product Launch",
-                        dept: "Marketing",
-                        date: DateTime(2024, 6, 11),
-                        status: "Not Started",
-                        priority: 1,
-                        assignedUsers: const [
-                          "Ashraful Islam",
-                          "Zarif Alam",
-                          "Rashid Hossain",
-                          "Alamin Kabir",
-                          "Shariful Islam"
-                        ],
-                      ),
-                      ProjectSchedulerCard(
-                        taskName: "Insert Task Name",
-                        projectName: "Business Development",
-                        dept: "Sales",
-                        date: DateTime(2024, 1, 1),
-                        status: "Not Started",
-                        priority: 2,
-                        assignedUsers: const [
-                          "Rashid Hossain",
-                          "Alamin Kabir",
-                          "Shariful Islam"
-                        ],
-                      ),
-                      ProjectSchedulerCard(
-                        taskName: "Insert Task Name",
-                        projectName: "Analytics Integration",
-                        dept: "Accounting",
-                        date: DateTime(2024, 11, 1),
-                        status: "Not Started",
-                        priority: 3,
-                        assignedUsers: const [
-                          "Zarif Alam",
-                          "Rashid Hossain",
-                          "Alamin Kabir"
-                        ],
-                      ),
-                    ],
-                  ),
+                const SizedBox(
+                  width: 20,
                 ),
-                // Project Scheduler end
-                // Error Log
-                const Padding(
-                  padding: EdgeInsets.only(top: 10),
-                  child: SectionHeader(title: 'Error Detector'),
-                ),
-                const SizedBox(height: 10),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(40, 0, 40, 40),
-                  child: ErrorDetector(),
-                ),
-                // Error Log end
               ],
             ),
           ),
+          //Dashboard cards end
+          //Analysis Cards
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: SectionHeader(title: 'Analysis'),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 140,
+            child: ListView(
+              physics: const BouncingScrollPhysics(),
+              scrollDirection: Axis.horizontal,
+              children: [
+                const SizedBox(
+                  width: 40,
+                ),
+                AnalysisCard(
+                  title: "Liquidity",
+                  value: "1.27",
+                  type: AnalysisIndicatorType.good,
+                  dateTime: DateTime.now(),
+                ),
+                AnalysisCard(
+                  title: "Profitability",
+                  value: "15%",
+                  type: AnalysisIndicatorType.medium,
+                  dateTime: DateTime.now(),
+                ),
+                AnalysisCard(
+                  title: "Leverage",
+                  value: "50%",
+                  type: AnalysisIndicatorType.bad,
+                  dateTime: DateTime.now(),
+                ),
+              ],
+            ),
+          ),
+          //Analysis Cards end
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: SectionHeader(title: 'News & Reminders'),
+          ),
+          const SizedBox(height: 10),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: _viewType == ViewType.employee
+                ? const NewsAndRemindersEV()
+                : const NewsAndRemindersMV(),
+          ),
+          //News & Reminder end
+
+          // Project Scheduler
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: SectionHeader(title: 'Project Scheduler'),
+          ),
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 40),
+            child: Column(
+              children: [
+                ProjectSchedulerCard(
+                  taskName: "Insert Task Name",
+                  projectName: "Third-Eye Product Launch",
+                  dept: "Marketing",
+                  date: DateTime(2024, 6, 11),
+                  status: "Not Started",
+                  priority: 1,
+                  assignedUsers: const [
+                    "Ashraful Islam",
+                    "Zarif Alam",
+                    "Rashid Hossain",
+                    "Alamin Kabir",
+                    "Shariful Islam"
+                  ],
+                ),
+                ProjectSchedulerCard(
+                  taskName: "Insert Task Name",
+                  projectName: "Business Development",
+                  dept: "Sales",
+                  date: DateTime(2024, 1, 1),
+                  status: "Not Started",
+                  priority: 2,
+                  assignedUsers: const [
+                    "Rashid Hossain",
+                    "Alamin Kabir",
+                    "Shariful Islam"
+                  ],
+                ),
+                ProjectSchedulerCard(
+                  taskName: "Insert Task Name",
+                  projectName: "Analytics Integration",
+                  dept: "Accounting",
+                  date: DateTime(2024, 11, 1),
+                  status: "Not Started",
+                  priority: 3,
+                  assignedUsers: const [
+                    "Zarif Alam",
+                    "Rashid Hossain",
+                    "Alamin Kabir"
+                  ],
+                ),
+              ],
+            ),
+          ),
+          // Project Scheduler end
+          // Error Log
+          const Padding(
+            padding: EdgeInsets.only(top: 10),
+            child: SectionHeader(title: 'Error Detector'),
+          ),
+          const SizedBox(height: 10),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(40, 0, 40, 40),
+            child: ErrorDetector(),
+          ),
+          // Error Log end
         ],
       ),
     );
