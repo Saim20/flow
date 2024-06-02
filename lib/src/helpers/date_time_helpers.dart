@@ -63,3 +63,8 @@ String dateTimeToMMMMYYYY(DateTime date) {
   // DateTime to MonthName YYYY
   return '${monthName(date.month)} ${date.year}';
 }
+
+String dateTimeToDDMMMMYYYY(DateTime date) {
+  // DateTime to MonthName YYYY
+  return '${date.day} ${monthName(date.month)}, ${date.year}';
+}

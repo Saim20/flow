@@ -4,11 +4,69 @@ import 'package:flutter/widgets.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
+import 'package:third_eye/src/widgets/home%20page/project%20scheduler/project_scheduler.dart';
 
 enum Status { notStarted, inProgress, completed }
 
 class ProjectSchedulerEmployeeView extends StatelessWidget {
-  ProjectSchedulerEmployeeView({
+  const ProjectSchedulerEmployeeView({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 40),
+      child: Column(
+        children: [
+          ProjectSchedulerCard(
+            taskName: "Insert Task Name",
+            projectName: "Third-Eye Product Launch",
+            dept: "Marketing",
+            date: DateTime(2024, 6, 11),
+            status: "Not Started",
+            priority: 1,
+            assignedUsers: const [
+              "Ashraful Islam",
+              "Zarif Alam",
+              "Rashid Hossain",
+              "Alamin Kabir",
+              "Shariful Islam"
+            ],
+          ),
+          ProjectSchedulerCard(
+            taskName: "Insert Task Name",
+            projectName: "Business Development",
+            dept: "Sales",
+            date: DateTime(2024, 1, 1),
+            status: "Not Started",
+            priority: 2,
+            assignedUsers: const [
+              "Rashid Hossain",
+              "Alamin Kabir",
+              "Shariful Islam"
+            ],
+          ),
+          ProjectSchedulerCard(
+            taskName: "Insert Task Name",
+            projectName: "Analytics Integration",
+            dept: "Accounting",
+            date: DateTime(2024, 11, 1),
+            status: "Not Started",
+            priority: 3,
+            assignedUsers: const [
+              "Zarif Alam",
+              "Rashid Hossain",
+              "Alamin Kabir"
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+class ProjectSchedulerEmployeeViewPage extends StatelessWidget {
+  ProjectSchedulerEmployeeViewPage({
     super.key,
     required this.id,
   });
@@ -85,7 +143,7 @@ class ProjectSchedulerEmployeeView extends StatelessWidget {
               ]),
             ),
           ),
-          const ProjectSchedulerButtons()
+          const ProjectSchedulerEmployeeViewButtons()
         ],
       ),
     ));
@@ -290,8 +348,8 @@ class ProjectDetailsCard extends StatelessWidget {
   }
 }
 
-class ProjectSchedulerButtons extends StatelessWidget {
-  const ProjectSchedulerButtons({
+class ProjectSchedulerEmployeeViewButtons extends StatelessWidget {
+  const ProjectSchedulerEmployeeViewButtons({
     super.key,
   });
 

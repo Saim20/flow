@@ -137,7 +137,7 @@ class ProjectSchedulerCard extends StatelessWidget {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      GoRouter.of(context).push(ProjectSchedulerEmployeeView.routeName, extra: taskName);
+                      GoRouter.of(context).push(ProjectSchedulerEmployeeViewPage.routeName, extra: taskName);
                     },
                     style: customElevatedButtonTheme.copyWith(
                       minimumSize:
@@ -156,7 +156,7 @@ class ProjectSchedulerCard extends StatelessWidget {
                   const SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: () {
-                      GoRouter.of(context).push(ProjectSchedulerEmployeeView.routeName, extra: taskName);
+                      GoRouter.of(context).push(ProjectSchedulerEmployeeViewPage.routeName, extra: taskName);
 
                     },
                     style: customElevatedButtonTheme.copyWith(
@@ -176,7 +176,7 @@ class ProjectSchedulerCard extends StatelessWidget {
                   const SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: () {
-                      GoRouter.of(context).push(ProjectSchedulerEmployeeView.routeName, extra: taskName);
+                      GoRouter.of(context).push(ProjectSchedulerEmployeeViewPage.routeName, extra: taskName);
                       },
                     style: customElevatedButtonTheme.copyWith(
                       minimumSize:

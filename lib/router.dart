@@ -49,9 +49,9 @@ class AppRouter {
                         child: ProfileView(
                       authController: authController,
                     ))),
-GoRoute(path: ProjectSchedulerEmployeeView.routeName,
+GoRoute(path: ProjectSchedulerEmployeeViewPage.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
-                child: ProjectSchedulerEmployeeView(
+                child: ProjectSchedulerEmployeeViewPage(
                   id: state.extra as String,
                 ),
               )),

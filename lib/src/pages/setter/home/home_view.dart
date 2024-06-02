@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:third_eye/src/pages/setter/home/project%20scheduler/project_scheduler_ev.dart';
+import 'package:third_eye/src/pages/setter/home/project%20scheduler/project_scheduler_mv.dart';
 import 'package:third_eye/src/pages/setter/home/reports/reports_view.dart';
 import 'package:third_eye/src/widgets/errors/error_detect.dart';
 import 'package:third_eye/src/widgets/home%20page/analysis/analysis_card.dart';
@@ -179,54 +181,9 @@ class _HomeViewState extends State<HomeView> {
             child: SectionHeader(title: 'Project Scheduler'),
           ),
           const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40),
-            child: Column(
-              children: [
-                ProjectSchedulerCard(
-                  taskName: "Insert Task Name",
-                  projectName: "Third-Eye Product Launch",
-                  dept: "Marketing",
-                  date: DateTime(2024, 6, 11),
-                  status: "Not Started",
-                  priority: 1,
-                  assignedUsers: const [
-                    "Ashraful Islam",
-                    "Zarif Alam",
-                    "Rashid Hossain",
-                    "Alamin Kabir",
-                    "Shariful Islam"
-                  ],
-                ),
-                ProjectSchedulerCard(
-                  taskName: "Insert Task Name",
-                  projectName: "Business Development",
-                  dept: "Sales",
-                  date: DateTime(2024, 1, 1),
-                  status: "Not Started",
-                  priority: 2,
-                  assignedUsers: const [
-                    "Rashid Hossain",
-                    "Alamin Kabir",
-                    "Shariful Islam"
-                  ],
-                ),
-                ProjectSchedulerCard(
-                  taskName: "Insert Task Name",
-                  projectName: "Analytics Integration",
-                  dept: "Accounting",
-                  date: DateTime(2024, 11, 1),
-                  status: "Not Started",
-                  priority: 3,
-                  assignedUsers: const [
-                    "Zarif Alam",
-                    "Rashid Hossain",
-                    "Alamin Kabir"
-                  ],
-                ),
-              ],
-            ),
-          ),
+          _viewType == ViewType.employee
+              ? const ProjectSchedulerEmployeeView()
+              : const ProjectSchedulerManagerView(),
           // Project Scheduler end
           // Error Log
           const Padding(
@@ -244,3 +201,5 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 }
+
+
