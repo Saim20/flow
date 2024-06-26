@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:third_eye/src/models/up_user.dart';
 import 'package:third_eye/src/controllers/auth/auth_service.dart';
 
@@ -21,8 +20,15 @@ class AuthController with ChangeNotifier {
         if (user != null) {
           loggedIn = true;
           notifyListeners();
-          this.user = await _authService.getUser(user.email!);
-          notifyListeners();
+          _authService.getUser(user.email!).then((upUser) {
+            this.user = upUser;
+            if (this.user!.company != null) {
+              _authService.companyPostLogin();
+            } else {
+              _authService.userPostLogin();
+            }
+            notifyListeners();
+          });
         } else {
           loggedIn = false;
           this.user = null;
@@ -40,7 +46,8 @@ class AuthController with ChangeNotifier {
     required String phoneNumber,
   }) async {
     try {
-      await _authService.signUp(email, password, fullName, phoneNumber);
+      final currentUser =
+          await _authService.signUp(email, password, fullName, phoneNumber);
       user = UpUser(
         email: email,
         fullname: fullName,
@@ -48,13 +55,18 @@ class AuthController with ChangeNotifier {
         profilePicture: const AssetImage('assets/images/default_user.png'),
         role: 'user',
       );
+      // * Upload user to database
+      await _authService.createUser(
+        email: email,
+        fullName: fullName,
+        phoneNumber: phoneNumber,
+        id: currentUser!.uid,
+        profilePictureUrl: currentUser.photoURL,
+      );
       notifyListeners();
       return 'success';
     } on Exception catch (e) {
       log(e.toString());
-      if (e is AuthException && e.statusCode == '23505') {
-        return 'Email already in use';
-      }
       return 'Error signing Up';
     }
   }
@@ -65,20 +77,24 @@ class AuthController with ChangeNotifier {
   }) async {
     try {
       final currentUser = await _authService.signIn(email, password);
-      log(currentUser!.userMetadata.toString());
       user = UpUser(
-        email: currentUser.email!,
-        fullname: currentUser.userMetadata?['full_name'] ?? '',
-        phoneNumber: currentUser.phone,
+        email: currentUser!.email!,
+        fullname: currentUser.displayName ?? 'User',
+        phoneNumber: currentUser.phoneNumber,
         profilePicture: const AssetImage('assets/images/default_user.png'),
         role: 'user',
       );
+      if (user!.company == null) {
+        _authService.userPostLogin();
+      } else {
+        _authService.companyPostLogin();
+      }
       notifyListeners();
       return 'success';
-    } on AuthException catch (e) {
+    } on Exception catch (e) {
       log(e.toString());
-      if (e.statusCode == '400') {
-        return 'Invalid email or password';
+      if (e.toString().contains('invalid-credential')) {
+        return 'Invalid login credentials';
       }
       return 'Error signing In';
     }
@@ -88,17 +104,13 @@ class AuthController with ChangeNotifier {
     try {
       // * Sign in with Google
       final currentUser = await _authService.signInWithGoogle();
-      log(currentUser.userMetadata.toString());
-
-      log(currentUser.phone ?? 'None');
 
       // * Set app user
       user = UpUser(
-        email: currentUser.email!,
-        fullname: currentUser.userMetadata?['full_name'] ?? 'Google User',
-        phoneNumber: currentUser.phone ?? '',
-        profilePicture:
-            CachedNetworkImageProvider(currentUser.userMetadata?['picture']),
+        email: currentUser!.email!,
+        fullname: currentUser.displayName ?? 'Google User',
+        phoneNumber: currentUser.phoneNumber ?? '',
+        profilePicture: CachedNetworkImageProvider(currentUser.photoURL ?? ''),
         role: 'user',
       );
       log('UpUser created');
@@ -106,10 +118,10 @@ class AuthController with ChangeNotifier {
       // * Upload user to database
       await _authService.createUser(
         email: currentUser.email!,
-        fullName: currentUser.userMetadata?['full_name'] ?? 'Google User',
-        phoneNumber: currentUser.phone,
-        id: currentUser.id,
-        profilePictureUrl: currentUser.userMetadata?['picture'],
+        fullName: currentUser.displayName ?? 'Google User',
+        phoneNumber: currentUser.phoneNumber,
+        id: currentUser.uid,
+        profilePictureUrl: currentUser.photoURL,
       );
       log('User uploaded to database');
 

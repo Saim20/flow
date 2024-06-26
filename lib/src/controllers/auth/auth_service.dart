@@ -1,27 +1,23 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/models/up_user.dart';
-import 'package:http/http.dart' as http;
 
 class AuthService {
-  final SupabaseClient _supabaseClient;
   final DataController _dataController;
-  late final GoTrueClient auth;
+  final _auth = FirebaseAuth.instance;
 
-  AuthService(this._supabaseClient, this._dataController) {
-    auth = _supabaseClient.auth;
-  }
+  AuthService(this._dataController);
 
   void authListener(Function(User?) listener) {
-    auth.onAuthStateChange.listen(
-      (event) {
-        if (event.session != null) {
-          listener(event.session!.user);
+    _auth.authStateChanges().listen(
+      (user) {
+        if (user != null) {
+          listener(user);
         } else {
           listener(null);
         }
@@ -29,32 +25,21 @@ class AuthService {
     );
   }
 
+  companyPostLogin() {
+    _dataController.companyPostLogin();
+  }
+
+  userPostLogin() {
+    // * Use if required
+    _dataController.userPostLogin();
+  }
+
   Future<User?> signUp(String email, String password, String fullName,
       String phoneNumber) async {
     try {
       // * Sign up
-      final response = await auth.signUp(password: password, email: email);
-
-      // // * Sign in after signing up
-      // await auth.signInWithPassword(password: password, email: email);
-
-      // // * Set user metadata
-      // auth.updateUser(
-      //   UserAttributes(
-      //     data: {
-      //       'full_name': fullName,
-      //     },
-      //     phone: phoneNumber,
-      //   ),
-      // );
-
-      // * Create user in database
-      _dataController.createUser(
-        email: email,
-        fullName: fullName,
-        phoneNumber: phoneNumber,
-        id: response.user!.id,
-      );
+      final response = await _auth.createUserWithEmailAndPassword(
+          password: password, email: email);
 
       return response.user;
     } on Exception {
@@ -64,74 +49,56 @@ class AuthService {
 
   Future<User?> signIn(String email, String password) async {
     try {
-      final response =
-          await auth.signInWithPassword(password: password, email: email);
+      final response = await _auth.signInWithEmailAndPassword(
+          password: password, email: email);
       return response.user;
     } on Exception {
       rethrow;
     }
   }
 
-  Future<User> signInWithGoogle() async {
-    /// Web Client ID that you registered with Google Cloud.
-    const webClientId =
-        '631680094555-2psqisimlsqt3qeni8qli0vt4fuech4a.apps.googleusercontent.com';
+  Future<User?> signInWithGoogle() async {
+    try {
+      /// Web Client ID that you registered with Google Cloud.
+      const webClientId =
+          '631680094555-2psqisimlsqt3qeni8qli0vt4fuech4a.apps.googleusercontent.com';
 
-    /// iOS Client ID that you registered with Google Cloud.
-    const iosClientId =
-        '631680094555-2psqisimlsqt3qeni8qli0vt4fuech4a.apps.googleusercontent.com';
+      /// iOS Client ID that you registered with Google Cloud.
+      const iosClientId =
+          '631680094555-2psqisimlsqt3qeni8qli0vt4fuech4a.apps.googleusercontent.com';
 
-    // Google sign in on Android will work without providing the Android
-    // Client ID registered on Google Cloud.
+      // Google sign in on Android will work without providing the Android
+      // Client ID registered on Google Cloud.
 
-    final GoogleSignIn googleSignIn = GoogleSignIn(
-        clientId: iosClientId,
-        serverClientId: webClientId,
+      final GoogleSignIn googleSignIn = GoogleSignIn(
+        clientId: webClientId,
+        serverClientId: kIsWeb ? null : webClientId,
         scopes: [
           'email',
           'https://www.googleapis.com/auth/user.phonenumbers.read',
-        ]);
-    final googleUser = await googleSignIn.signIn();
-    final googleAuth = await googleUser!.authentication;
-    final accessToken = googleAuth.accessToken;
-    final idToken = googleAuth.idToken;
+        ],
+      );
+      try {
+        final googleUser = await googleSignIn.signIn();
+        final googleAuth = await googleUser!.authentication;
+        final credential = GoogleAuthProvider.credential(
+          accessToken: googleAuth.accessToken,
+          idToken: googleAuth.idToken,
+        );
+        await _auth.signInWithCredential(credential);
+      } catch (e) {
+        log(e.toString());
+      }
 
-    if (accessToken == null) {
-      throw const AuthException('No Access Token found.');
+      return _auth.currentUser!;
+    } on Exception catch (e) {
+      log(e.toString());
+      return null;
     }
-    if (idToken == null) {
-      throw const AuthException('No ID Token found.');
-    }
-
-    await _supabaseClient.auth.signInWithIdToken(
-      provider: OAuthProvider.google,
-      idToken: idToken,
-      accessToken: accessToken,
-    );
-    final http.Response response = await http.get(
-      Uri.parse(
-        'https://people.googleapis.com/v1/people/me?personFields=phoneNumbers,names',
-      ),
-      headers: await googleUser.authHeaders,
-    );
-    if (response.statusCode != 200) {
-      log('People API ${response.statusCode} response: ${response.body}');
-    }
-    final Map<String, dynamic> data =
-        json.decode(response.body) as Map<String, dynamic>;
-    _supabaseClient.auth.updateUser(
-      UserAttributes(
-        data: {
-          'full_name': data['names'][0]['displayName'],
-        },
-        phone: data['phoneNumbers']?[0]?['value'] ?? '',
-      ),
-    );
-    return _supabaseClient.auth.currentUser!;
   }
 
   Future<void> signOut() async {
-    await auth.signOut();
+    await _auth.signOut();
     if (Platform.isAndroid || Platform.isIOS) {
       await GoogleSignIn().signOut();
     }
@@ -143,7 +110,7 @@ class AuthService {
 
   void sendPasswordResetEmail(String email) {
     try {
-      auth.resetPasswordForEmail(email);
+      _auth.sendPasswordResetEmail(email: email);
     } on Exception catch (_) {
       rethrow;
     }
@@ -161,7 +128,7 @@ class AuthService {
       email: email,
       fullName: fullName,
       phoneNumber: phoneNumber,
-      id: auth.currentUser!.id,
+      id: _auth.currentUser!.uid,
       profilePictureUrl: profilePictureUrl,
     );
   }

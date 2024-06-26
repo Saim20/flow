@@ -87,6 +87,9 @@ class _LoginViewState extends State<LoginView> {
                             child: TextFormField(
                               keyboardType: TextInputType.visiblePassword,
                               obscureText: !showPassword,
+                              onFieldSubmitted: (value) {
+                                login();
+                              },
                               autofillHints: const [AutofillHints.password],
                               controller: passwordController,
                               decoration: InputDecoration(
@@ -136,22 +139,7 @@ class _LoginViewState extends State<LoginView> {
                     Column(
                       children: [
                         LoadingButton(
-                          onPressed: () async {
-                            if (formKey.currentState!.validate()) {
-                              TextInput.finishAutofillContext();
-                              String result =
-                                  await widget.authController.signIn(
-                                email: emailController.text,
-                                password: passwordController.text,
-                              );
-
-                              resultProcessor(
-                                result: result,
-                                context: context,
-                                successMessage: 'Sign in successful',
-                              );
-                            }
-                          },
+                          onPressed: login,
                           child: const Text('Sign in'),
                         ),
                         const SizedBox(
@@ -210,5 +198,21 @@ class _LoginViewState extends State<LoginView> {
             ),
           )),
     );
+  }
+
+  login() async {
+    if (formKey.currentState!.validate()) {
+      TextInput.finishAutofillContext();
+      String result = await widget.authController.signIn(
+        email: emailController.text,
+        password: passwordController.text,
+      );
+
+      resultProcessor(
+        result: result,
+        context: context,
+        successMessage: 'Sign in successful',
+      );
+    }
   }
 }

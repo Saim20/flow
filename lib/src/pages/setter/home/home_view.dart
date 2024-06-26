@@ -1,57 +1,28 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:third_eye/src/pages/setter/home/project%20scheduler/project_scheduler_ev.dart';
-import 'package:third_eye/src/pages/setter/home/project%20scheduler/project_scheduler_mv.dart';
-import 'package:third_eye/src/pages/setter/home/reports/reports_view.dart';
-import 'package:third_eye/src/widgets/errors/error_detect.dart';
-import 'package:third_eye/src/widgets/home%20page/analysis/analysis_card.dart';
-import 'package:third_eye/src/widgets/home%20page/news%20and%20reminder/news.dart';
-import 'package:third_eye/src/widgets/home%20page/project%20scheduler/project_scheduler.dart';
+import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/widgets/scheduler.dart';
+import 'package:third_eye/src/samples.dart';
+import 'package:third_eye/src/widgets/error_detector.dart';
+import 'package:third_eye/src/widgets/news.dart';
 import 'package:third_eye/src/widgets/section_header.dart';
 
-import '../../../widgets/home page/dashboard/dashboard_card.dart';
-
-enum ViewType { employee, manager }
-
 class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+  const HomeView({super.key, required this.authController});
 
   static const String routeName = '/home';
+
+  final AuthController authController;
 
   @override
   State<HomeView> createState() => _HomeViewState();
 }
 
 class _HomeViewState extends State<HomeView> {
-  ViewType _viewType = ViewType.employee;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: ListView(
         children: [
-          // segmented button to choose viewtype
-          Padding(
-            padding: const EdgeInsets.all(20),
-            child: SegmentedButton(
-              segments: const [
-                ButtonSegment(
-                  label: Text('Employee'),
-                  value: ViewType.employee,
-                ),
-                ButtonSegment(
-                  label: Text('Manager'),
-                  value: ViewType.manager,
-                ),
-              ],
-              selected: {_viewType},
-              onSelectionChanged: (value) {
-                setState(() {
-                  _viewType = value.first;
-                });
-              },
-            ),
-          ),
           //Dashboard cards
           const Padding(
             padding: EdgeInsets.only(
@@ -69,54 +40,8 @@ class _HomeViewState extends State<HomeView> {
                 const SizedBox(
                   width: 40,
                 ),
-                DashboardCard(
-                  title: 'Sales',
-                  targetText: 'Monthly Target Achieved',
-                  amount: 325000,
-                  date: DateTime.now(),
-                  monthlyTarget: 5000000,
-                  monthlyReached: 620000,
-                ),
-                DashboardCard(
-                  title: 'Expense',
-                  targetText: 'Monthly Budget Exhausted',
-                  amount: 50000,
-                  date: DateTime.now(),
-                  monthlyTarget: 800000,
-                  monthlyReached: 300000,
-                ),
-                DashboardCard(
-                  title: 'Cash Collection',
-                  targetText: 'Monthly Cash Collected',
-                  amount: 40000,
-                  date: DateTime.now(),
-                  monthlyTarget: 5000000,
-                  monthlyReached: 4000000,
-                ),
-                DashboardCard(
-                  title: 'Due Accrued',
-                  targetText: 'Monthly Due Accrued',
-                  amount: 75000,
-                  date: DateTime.now(),
-                  monthlyTarget: 600000,
-                  monthlyReached: 80000,
-                ),
-                DashboardCard(
-                  title: 'RM Inventory Stock',
-                  targetText: 'Monthly RM Purchased',
-                  amount: 4000,
-                  date: DateTime.now(),
-                  monthlyTarget: 200000,
-                  monthlyReached: 12000,
-                ),
-                DashboardCard(
-                  title: 'FG Inventory Stock',
-                  targetText: 'Monthly FG Delivered',
-                  amount: 6000,
-                  date: DateTime.now(),
-                  monthlyTarget: 600000,
-                  monthlyReached: 25000,
-                ),
+                // TODO Replace with real data
+                ...sampleDashboardCards,
                 const SizedBox(
                   width: 20,
                 ),
@@ -139,24 +64,8 @@ class _HomeViewState extends State<HomeView> {
                 const SizedBox(
                   width: 40,
                 ),
-                AnalysisCard(
-                  title: "Liquidity",
-                  value: "1.27",
-                  type: AnalysisIndicatorType.good,
-                  dateTime: DateTime.now(),
-                ),
-                AnalysisCard(
-                  title: "Profitability",
-                  value: "15%",
-                  type: AnalysisIndicatorType.medium,
-                  dateTime: DateTime.now(),
-                ),
-                AnalysisCard(
-                  title: "Leverage",
-                  value: "50%",
-                  type: AnalysisIndicatorType.bad,
-                  dateTime: DateTime.now(),
-                ),
+                // TODO Replace with real data
+                ...sampleAnalysisCards,
               ],
             ),
           ),
@@ -168,11 +77,10 @@ class _HomeViewState extends State<HomeView> {
           const SizedBox(height: 10),
 
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40),
-            child: _viewType == ViewType.employee
-                ? const NewsAndRemindersEV()
-                : const NewsAndRemindersMV(),
-          ),
+              padding: const EdgeInsets.symmetric(horizontal: 40),
+              child: NewsAndRemindersSection(
+                authController: widget.authController,
+              )),
           //News & Reminder end
 
           // Project Scheduler
@@ -181,9 +89,7 @@ class _HomeViewState extends State<HomeView> {
             child: SectionHeader(title: 'Project Scheduler'),
           ),
           const SizedBox(height: 10),
-          _viewType == ViewType.employee
-              ? const ProjectSchedulerEmployeeView()
-              : const ProjectSchedulerManagerView(),
+          const Scheduler(),
           // Project Scheduler end
           // Error Log
           const Padding(
@@ -201,5 +107,3 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 }
-
-

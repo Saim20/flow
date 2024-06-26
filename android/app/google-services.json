@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1027958563093",
+    "project_id": "third-eye-6d147",
+    "storage_bucket": "third-eye-6d147.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1027958563093:android:324d1a301aa347c3d9c91c",
+        "android_client_info": {
+          "package_name": "com.upturn.third_eye"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuMhW_OYK5A38DyA1Gn_k9xI92m6-MdGE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

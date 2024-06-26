@@ -1,0 +1,4 @@
+enum Features{
+  projectManagement,
+  dataVisualiser,
+}

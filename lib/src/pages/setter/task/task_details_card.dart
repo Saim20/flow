@@ -1,10 +1,8 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/helpers/styles.dart';
-import 'package:third_eye/src/pages/setter/home/project%20scheduler/project_scheduler_ev.dart';
+import 'package:third_eye/src/pages/setter/task/task_details_view.dart';
 import 'package:third_eye/src/theme.dart';
 
 enum Status { notStarted, inProgress, completed }
@@ -74,7 +72,6 @@ class ProjectSchedulerCard extends StatelessWidget {
                               Text(dateTimeToFormattedString(date)),
                             ],
                           ),
-                          
                         ],
                       ),
                       const SizedBox(width: 20),
@@ -87,7 +84,10 @@ class ProjectSchedulerCard extends StatelessWidget {
                                 'Project: ',
                                 style: sectionTextStyle,
                               ),
-                              Text(projectName, maxLines: 3,),
+                              Text(
+                                projectName,
+                                maxLines: 3,
+                              ),
                             ],
                           ),
                           Row(
@@ -96,7 +96,10 @@ class ProjectSchedulerCard extends StatelessWidget {
                                 'Status: ',
                                 style: sectionTextStyle,
                               ),
-                              Text(status, maxLines: 3,),
+                              Text(
+                                status,
+                                maxLines: 3,
+                              ),
                             ],
                           ),
                         ],
@@ -137,16 +140,17 @@ class ProjectSchedulerCard extends StatelessWidget {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      GoRouter.of(context).push(ProjectSchedulerEmployeeViewPage.routeName, extra: taskName);
+                      GoRouter.of(context)
+                          .push(TaskViewPage.routeName, extra: taskName);
                     },
                     style: customElevatedButtonTheme.copyWith(
                       minimumSize:
-                          const MaterialStatePropertyAll(Size.fromHeight(60)),
-                      backgroundColor: MaterialStatePropertyAll(
+                          const WidgetStatePropertyAll(Size.fromHeight(60)),
+                      backgroundColor: WidgetStatePropertyAll(
                         Colors.grey.shade800,
                       ),
                       foregroundColor:
-                          const MaterialStatePropertyAll(Colors.white),
+                          const WidgetStatePropertyAll(Colors.white),
                     ),
                     child: const Text(
                       "Update Status",
@@ -156,17 +160,17 @@ class ProjectSchedulerCard extends StatelessWidget {
                   const SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: () {
-                      GoRouter.of(context).push(ProjectSchedulerEmployeeViewPage.routeName, extra: taskName);
-
+                      GoRouter.of(context)
+                          .push(TaskViewPage.routeName, extra: taskName);
                     },
                     style: customElevatedButtonTheme.copyWith(
                       minimumSize:
-                          const MaterialStatePropertyAll(Size.fromHeight(60)),
-                      backgroundColor: MaterialStatePropertyAll(
+                          const WidgetStatePropertyAll(Size.fromHeight(60)),
+                      backgroundColor: WidgetStatePropertyAll(
                         Colors.grey.shade600,
                       ),
                       foregroundColor:
-                          const MaterialStatePropertyAll(Colors.white),
+                          const WidgetStatePropertyAll(Colors.white),
                     ),
                     child: const Text(
                       "Raise Issue",
@@ -176,16 +180,17 @@ class ProjectSchedulerCard extends StatelessWidget {
                   const SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: () {
-                      GoRouter.of(context).push(ProjectSchedulerEmployeeViewPage.routeName, extra: taskName);
-                      },
+                      GoRouter.of(context)
+                          .push(TaskViewPage.routeName, extra: taskName);
+                    },
                     style: customElevatedButtonTheme.copyWith(
                       minimumSize:
-                          const MaterialStatePropertyAll(Size.fromHeight(60)),
-                      backgroundColor: MaterialStatePropertyAll(
+                          const WidgetStatePropertyAll(Size.fromHeight(60)),
+                      backgroundColor: WidgetStatePropertyAll(
                         Colors.grey.shade400,
                       ),
                       foregroundColor:
-                          const MaterialStatePropertyAll(Colors.white),
+                          const WidgetStatePropertyAll(Colors.white),
                     ),
                     child: const Text(
                       "Comment",
@@ -194,7 +199,6 @@ class ProjectSchedulerCard extends StatelessWidget {
                   ),
                 ]),
           ),
-
         ),
       ],
     );

@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/app.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/src/models/task.dart';
 import 'package:third_eye/src/pages/setter/Pro/pro.dart';
 import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
 import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
-import 'package:third_eye/src/pages/setter/home/project%20scheduler/project_scheduler_ev.dart';
 import 'package:third_eye/src/pages/setter/home/reports/reports_view.dart';
 import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
 import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
 import 'package:third_eye/src/pages/setter/login/signup/sign_up_view.dart';
+import 'package:third_eye/src/pages/setter/task/task_details_view.dart';
+import 'package:third_eye/src/widgets/nav.dart';
 
 import 'src/pages/setter/setter.dart';
 
@@ -42,19 +43,14 @@ class AppRouter {
                 ),
               ),
             ),
-
             GoRoute(
-                path: ProfileView.routeName,
-                pageBuilder: (context, state) => NoTransitionPage(
-                        child: ProfileView(
-                      authController: authController,
-                    ))),
-GoRoute(path: ProjectSchedulerEmployeeViewPage.routeName,
+              path: ProfileView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
-                child: ProjectSchedulerEmployeeViewPage(
-                  id: state.extra as String,
+                child: ProfileView(
+                  authController: authController,
                 ),
-              )),
+              ),
+            ),
             GoRoute(
               path: EntriesView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
@@ -97,6 +93,14 @@ GoRoute(path: ProjectSchedulerEmployeeViewPage.routeName,
                 child: AccountEntryView(
                     data: state.extra as Map<String, String>,
                     dataController: dataController),
+              ),
+            ),
+            GoRoute(
+              path: TaskViewPage.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: TaskViewPage(
+                  task: state.extra as Task,
+                ),
               ),
             ),
           ],

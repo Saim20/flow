@@ -49,7 +49,10 @@ class _SetterState extends State<Setter> {
     if (widget.authController.loggedIn == false) {
       return LoginView(authController: widget.authController);
     } else {
-      return const HomeView();
+      return HomeView(
+        authController: widget.authController,
+      );
     }
+    // return ProjectScheduler();
   }
 }

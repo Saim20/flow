@@ -21,57 +21,67 @@ class _ProfileViewState extends State<ProfileView> {
         listenable: widget.authController,
         builder: (context, child) {
           return Scaffold(
-            appBar: AppBar(
-              title: const Text('Profile'),
-            ),
             body: widget.authController.user == null
                 ? const Center(
                     child: CircularProgressIndicator(),
                   )
-                : ListView(
-                    children: [
-                      Column(
-                        children: [
-                          CircleAvatar(
-                            radius: 30,
-                            foregroundImage:
-                                widget.authController.user!.profilePicture,
-                          ),
-                          ListTile(
-                            title: Text(
-                              widget.authController.user!.fullname,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
-                              ),
+                : Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40),
+                    child: ListView(
+                      children: [
+                        Column(
+                          children: [
+                            CircleAvatar(
+                              radius: 30,
+                              foregroundImage:
+                                  widget.authController.user!.profilePicture,
                             ),
-                            dense: true,
-                          ),
-                          Text(
-                            widget.authController.user!.email,
-                            textAlign: TextAlign.center,
-                          )
-                        ],
-                      ),
-                      ListTile(
-                        title: const Text('Phone Number'),
-                        subtitle: Text(
-                            widget.authController.user!.phoneNumber ??
-                                'No phone number provided'),
-                      ),
-                      // ! LOGOUT
-                      ListTile(
-                        title: const Text(
-                          'Logout',
-                          style: TextStyle(color: Colors.red),
+                            ListTile(
+                              title: Text(
+                                widget.authController.user!.fullname,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 20,
+                                ),
+                              ),
+                              dense: true,
+                            ),
+                            Text(
+                              widget.authController.user!.email,
+                              textAlign: TextAlign.center,
+                            )
+                          ],
                         ),
-                        onTap: () {
-                          widget.authController.signOut();
-                          context.go(Setter.routeName);
-                        },
-                      ),
-                    ],
+                        ListTile(
+                          title: const Text('Phone Number'),
+                          subtitle: Text(
+                              widget.authController.user!.phoneNumber ??
+                                  'No phone number provided'),
+                        ),
+                        ListTile(
+                          title: const Text('Role'),
+                          subtitle: Text(widget.authController.user!.role),
+                        ),
+                        if (widget.authController.user!.company != null)
+                          ListTile(
+                            title: const Text('Company'),
+                            subtitle:
+                                Text(widget.authController.user!.company!),
+                          ),
+                        // ! LOGOUT
+                        ListTile(
+                          title: const Text(
+                            'Logout',
+                            style: TextStyle(color: Colors.red),
+                          ),
+                          onTap: () {
+                            widget.authController.signOut();
+                            context.go(Setter.routeName);
+                          },
+                        ),
+                      ],
+                    ),
                   ),
           );
         });

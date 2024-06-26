@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/theme.dart';
-import 'package:third_eye/src/widgets/logo.dart';
 import 'package:third_eye/src/widgets/responsive_card.dart';
 
 class AccountEntryView extends StatefulWidget {
@@ -18,7 +17,7 @@ class AccountEntryView extends StatefulWidget {
 }
 
 class _AccountEntryViewState extends State<AccountEntryView> {
-  TextEditingController _dateController = TextEditingController();
+  final TextEditingController _dateController = TextEditingController();
   DateTime? _selectedDate;
 
   Future<void> _selectDate(BuildContext context) async {

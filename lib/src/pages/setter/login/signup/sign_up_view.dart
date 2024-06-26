@@ -232,7 +232,7 @@ class _SignUpViewState extends State<SignUpView> {
                                   ),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
-                                      // TODO implement
+                                      // TODO implement terms and conditions
                                     },
                                 ),
                                 const TextSpan(text: 'and '),
@@ -244,7 +244,7 @@ class _SignUpViewState extends State<SignUpView> {
                                   ),
                                   recognizer: TapGestureRecognizer()
                                     ..onTap = () {
-                                      // TODO implement
+                                      // TODO implement privacy policy
                                     },
                                 ),
                               ],
@@ -278,15 +278,7 @@ class _SignUpViewState extends State<SignUpView> {
                           );
                           if (result == 'success') {
                             context.go(Setter.routeName);
-                          } else {
-                            ScaffoldMessenger.of(context)
-                                .removeCurrentSnackBar();
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(result),
-                              ),
-                            );
-                          }
+                          } 
                         }
                       },
                       child: const Text('Create Account'),
@@ -304,9 +296,8 @@ class _SignUpViewState extends State<SignUpView> {
                               onPressed: () {
                                 context.go(LoginView.routeName);
                               },
-                              // TODO convince to remove this shit
                               style: ButtonStyle(
-                                foregroundColor: MaterialStateProperty.all(
+                                foregroundColor: WidgetStateProperty.all(
                                   textButtonColor,
                                 ),
                               ),

@@ -1,15 +1,16 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/helpers/styles.dart';
+import 'package:third_eye/src/models/comment.dart';
+import 'package:third_eye/src/models/member.dart';
+import 'package:third_eye/src/models/task.dart';
+import 'package:third_eye/src/pages/setter/task/task_details_card.dart';
 import 'package:third_eye/src/theme.dart';
-import 'package:third_eye/src/widgets/home%20page/project%20scheduler/project_scheduler.dart';
 
 enum Status { notStarted, inProgress, completed }
 
-class ProjectSchedulerEmployeeView extends StatelessWidget {
-  const ProjectSchedulerEmployeeView({
+class TaskView extends StatelessWidget {
+  const TaskView({
     super.key,
   });
 
@@ -65,30 +66,16 @@ class ProjectSchedulerEmployeeView extends StatelessWidget {
     );
   }
 }
-class ProjectSchedulerEmployeeViewPage extends StatelessWidget {
-  ProjectSchedulerEmployeeViewPage({
+
+class TaskViewPage extends StatelessWidget {
+  const TaskViewPage({
     super.key,
-    required this.id,
+    required this.task,
   });
-  final String id;
 
-//TODO take task name, project name, dept, date, status, priority, assigned users from database
-  final String taskName = "Insert Task Name";
-  final String projectName = "Third-Eye Product Launch";
-  final String dept = "Marketing";
-  final DateTime date = DateTime(2024, 6, 11);
-  final String status = "Not Started";
-  final int priority = 1;
-  final List<String> assignedUsers = [
-    "Ashraful Islam",
-    "Zarif Alam",
-    "Rashid Hossain",
-    "Alamin Kabir",
-    "Shariful Islam"
-  ];
+  final Task task;
 
-  static const String routeName =
-      '/home/project_scheduler/task1'; //TODO deeplink diye jemne page neya lagbe nibe
+  static const String routeName = '/scheduler';
 
   @override
   Widget build(BuildContext context) {
@@ -125,25 +112,25 @@ class ProjectSchedulerEmployeeViewPage extends StatelessWidget {
                       ]),
                 ),
                 ProjectDetailsCard(
-                  taskName: taskName,
-                  dept: dept,
-                  date: date,
-                  status: status,
-                  priority: priority,
-                  projectName: projectName,
-                  assignedUsers: assignedUsers,
-                  description: 'Description of the task here',
+                  task: task,
                 ),
                 const SizedBox(height: 20),
-                const CommentCard(
-                    comment:
-                        "Sir, I think we would be needing some more time than this.",
-                    name: "Ashraful Islam",
-                    time: "2 hours ago"),
+                CommentCard(
+                  comment: Comment(
+                    commenter: Member(
+                        name: 'Ashraful Islam',
+                        email: 'saim.29@outlook.com',
+                        id: ''),
+                    comment: 'This is a comment',
+                    time: DateTime.now(),
+                    taskId: '',
+                    projectId: '',
+                  ),
+                ),
               ]),
             ),
           ),
-          const ProjectSchedulerEmployeeViewButtons()
+          const TaskViewButtons()
         ],
       ),
     ));
@@ -151,15 +138,8 @@ class ProjectSchedulerEmployeeViewPage extends StatelessWidget {
 }
 
 class CommentCard extends StatelessWidget {
-  const CommentCard({
-    super.key,
-    required this.name,
-    required this.time,
-    required this.comment,
-  });
-  final String name;
-  final String time; // TODO change to timestamp
-  final String comment;
+  const CommentCard({super.key, required this.comment});
+  final Comment comment;
 
   @override
   Widget build(BuildContext context) {
@@ -171,9 +151,9 @@ class CommentCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(children: [
-              UserHandle(name: name),
+              UserHandle(member: comment.commenter),
               const SizedBox(width: 10),
-              Text(time),
+              Text(dateTimeToFormattedString(comment.time)),
             ]),
             const SizedBox(height: 10),
             Container(
@@ -191,7 +171,7 @@ class CommentCard extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 child: SingleChildScrollView(
                   child: Text(
-                    comment,
+                    comment.comment,
                     textAlign: TextAlign.left,
                   ),
                 ),
@@ -205,24 +185,9 @@ class CommentCard extends StatelessWidget {
 }
 
 class ProjectDetailsCard extends StatelessWidget {
-  const ProjectDetailsCard(
-      {super.key,
-      required this.taskName,
-      required this.dept,
-      required this.date,
-      required this.status,
-      required this.priority,
-      required this.projectName,
-      required this.description,
-      required this.assignedUsers});
-  final String taskName;
-  final String projectName;
-  final String dept;
-  final DateTime date;
-  final String status;
-  final int priority;
-  final String description;
-  final List<String> assignedUsers; //TODO change to user model
+  const ProjectDetailsCard({super.key, required this.task});
+
+  final Task task;
 
   @override
   Widget build(BuildContext context) {
@@ -240,9 +205,9 @@ class ProjectDetailsCard extends StatelessWidget {
                   'Task: ',
                   style: sectionTextStyle,
                 ),
-                Text(taskName),
+                Text(task.name),
                 Expanded(child: Container()),
-                PriorityIndicator(priority: priority)
+                PriorityIndicator(priority: task.priority.index)
               ],
             ),
             Row(
@@ -253,19 +218,12 @@ class ProjectDetailsCard extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          'Department: ',
-                          style: sectionTextStyle,
-                        ),
-                        Text(dept),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Text(
                           'Deadline: ',
                           style: sectionTextStyle,
                         ),
-                        Text(dateTimeToFormattedString(date)),
+                        Text(
+                          dateTimeToFormattedString(task.deadline),
+                        ),
                       ],
                     ),
                   ],
@@ -277,24 +235,15 @@ class ProjectDetailsCard extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          'Project: ',
-                          style: sectionTextStyle,
-                        ),
-                        Text(
-                          projectName,
-                          maxLines: 3,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Text(
                           'Status: ',
                           style: sectionTextStyle,
                         ),
                         Text(
-                          status,
-                          maxLines: 3,
+                          task.completed ? 'Completed' : 'Not Completed',
+                          style: TextStyle(
+                              color: task.completed
+                                  ? Colors.green
+                                  : Colors.red.shade800),
                         ),
                       ],
                     ),
@@ -313,8 +262,10 @@ class ProjectDetailsCard extends StatelessWidget {
                 Expanded(
                   child: Wrap(
                     direction: Axis.horizontal,
-                    children: assignedUsers
-                        .map((user) => UserHandle(name: user))
+                    children: task.assignees
+                        .map(
+                          (user) => UserHandle(member: user),
+                        )
                         .toList(),
                   ),
                 ),
@@ -335,7 +286,7 @@ class ProjectDetailsCard extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 child: SingleChildScrollView(
                   child: Text(
-                    description,
+                    task.description,
                     textAlign: TextAlign.left,
                   ),
                 ),
@@ -348,8 +299,8 @@ class ProjectDetailsCard extends StatelessWidget {
   }
 }
 
-class ProjectSchedulerEmployeeViewButtons extends StatelessWidget {
-  const ProjectSchedulerEmployeeViewButtons({
+class TaskViewButtons extends StatelessWidget {
+  const TaskViewButtons({
     super.key,
   });
 
@@ -373,11 +324,11 @@ class ProjectSchedulerEmployeeViewButtons extends StatelessWidget {
               },
               style: customElevatedButtonTheme.copyWith(
                 minimumSize:
-                    const MaterialStatePropertyAll(Size.fromHeight(60)),
-                backgroundColor: MaterialStatePropertyAll(
+                    const WidgetStatePropertyAll(Size.fromHeight(60)),
+                backgroundColor: WidgetStatePropertyAll(
                   Colors.grey.shade800,
                 ),
-                foregroundColor: const MaterialStatePropertyAll(Colors.white),
+                foregroundColor: const WidgetStatePropertyAll(Colors.white),
               ),
               child: const Text(
                 "Update Status",
@@ -395,11 +346,11 @@ class ProjectSchedulerEmployeeViewButtons extends StatelessWidget {
               },
               style: customElevatedButtonTheme.copyWith(
                 minimumSize:
-                    const MaterialStatePropertyAll(Size.fromHeight(60)),
-                backgroundColor: MaterialStatePropertyAll(
+                    const WidgetStatePropertyAll(Size.fromHeight(60)),
+                backgroundColor: WidgetStatePropertyAll(
                   Colors.grey.shade600,
                 ),
-                foregroundColor: const MaterialStatePropertyAll(Colors.white),
+                foregroundColor: const WidgetStatePropertyAll(Colors.white),
               ),
               child: const Text(
                 "Raise Issue",
@@ -413,11 +364,11 @@ class ProjectSchedulerEmployeeViewButtons extends StatelessWidget {
               },
               style: customElevatedButtonTheme.copyWith(
                 minimumSize:
-                    const MaterialStatePropertyAll(Size.fromHeight(60)),
-                backgroundColor: MaterialStatePropertyAll(
+                    const WidgetStatePropertyAll(Size.fromHeight(60)),
+                backgroundColor: WidgetStatePropertyAll(
                   Colors.grey.shade400,
                 ),
-                foregroundColor: const MaterialStatePropertyAll(Colors.white),
+                foregroundColor: const WidgetStatePropertyAll(Colors.white),
               ),
               child: const Text(
                 "Comment",
@@ -458,8 +409,8 @@ class PriorityIndicator extends StatelessWidget {
 }
 
 class UserHandle extends StatelessWidget {
-  const UserHandle({super.key, required this.name});
-  final String name;
+  const UserHandle({super.key, required this.member});
+  final Member member;
 
   @override
   Widget build(BuildContext context) {
@@ -482,7 +433,7 @@ class UserHandle extends StatelessWidget {
             ),
             const SizedBox(width: 5),
             Text(
-              name,
+              member.name,
               style: TextStyle(color: textColor),
             ),
           ],
@@ -549,7 +500,6 @@ class _UpdateStatusCardState extends State<UpdateStatusCard> {
   @override
   Widget build(BuildContext context) {
     return Material(
-      
       color: Colors.transparent,
       child: Container(
         decoration: BoxDecoration(
@@ -560,7 +510,6 @@ class _UpdateStatusCardState extends State<UpdateStatusCard> {
           borderRadius: BorderRadius.circular(20),
         ),
         width: 300,
-
         height: 500,
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -575,57 +524,70 @@ class _UpdateStatusCardState extends State<UpdateStatusCard> {
                         color: Colors.white)),
                 const SizedBox(height: 20),
                 RadioListTile<int>(
-                      value: 0,
-                      groupValue: _selectedValue,
-                      onChanged: (int? value) {
-                        setState(() {
-                          _selectedValue = value;
-                        });
-                      },
-                      title: const Text('Not started yet', style: TextStyle(color: Colors.white),),
-                    ),
-                    RadioListTile<int>(
-                      value: 1,
-                      groupValue: _selectedValue,
-                      onChanged: (int? value) {
-                        setState(() {
-                          _selectedValue = value;
-                        });
-                      },
-                      title: const Text('Approx. 25%', style: TextStyle(color: Colors.white),),
-                    ),
-                    RadioListTile<int>(
-                      value: 2,
-                      groupValue: _selectedValue,
-                      onChanged: (int? value) {
-                        setState(() {
-                          _selectedValue = value;
-                        });
-                      },
-                      title: const Text('Approx. 50%',  style: TextStyle(color: Colors.white),),
-                    ),
-                    RadioListTile<int>(
-                      value: 3,
-                      groupValue: _selectedValue,
-                      onChanged: (int? value) {
-                        setState(() {
-                          _selectedValue = value;
-                        });
-                      },
-                      title: const Text('Approx. 75%',  style: TextStyle(color: Colors.white),),
-                    ),
-                    RadioListTile<int>(
-                      value: 4,
-                      groupValue: _selectedValue,
-                      onChanged: (int? value) {
-                        setState(() {
-                          _selectedValue = value;
-                        });
-                      },
-                      title: const Text('Done'  ,  style: TextStyle(color: Colors.white),),
-                    ),
-                  
-                    
+                  value: 0,
+                  groupValue: _selectedValue,
+                  onChanged: (int? value) {
+                    setState(() {
+                      _selectedValue = value;
+                    });
+                  },
+                  title: const Text(
+                    'Not started yet',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+                RadioListTile<int>(
+                  value: 1,
+                  groupValue: _selectedValue,
+                  onChanged: (int? value) {
+                    setState(() {
+                      _selectedValue = value;
+                    });
+                  },
+                  title: const Text(
+                    'Approx. 25%',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+                RadioListTile<int>(
+                  value: 2,
+                  groupValue: _selectedValue,
+                  onChanged: (int? value) {
+                    setState(() {
+                      _selectedValue = value;
+                    });
+                  },
+                  title: const Text(
+                    'Approx. 50%',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+                RadioListTile<int>(
+                  value: 3,
+                  groupValue: _selectedValue,
+                  onChanged: (int? value) {
+                    setState(() {
+                      _selectedValue = value;
+                    });
+                  },
+                  title: const Text(
+                    'Approx. 75%',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+                RadioListTile<int>(
+                  value: 4,
+                  groupValue: _selectedValue,
+                  onChanged: (int? value) {
+                    setState(() {
+                      _selectedValue = value;
+                    });
+                  },
+                  title: const Text(
+                    'Done',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
                 const SizedBox(height: 20),
                 ElevatedButton(
                     onPressed: () {

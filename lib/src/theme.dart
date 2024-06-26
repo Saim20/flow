@@ -39,15 +39,15 @@ InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
 
 ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
   style: ButtonStyle(
-    minimumSize: MaterialStateProperty.all(const Size.fromHeight(60)),
-    backgroundColor: MaterialStateProperty.all(buttonColor),
-    foregroundColor: MaterialStatePropertyAll(textColor),
+    minimumSize: WidgetStateProperty.all(const Size.fromHeight(60)),
+    backgroundColor: WidgetStateProperty.all(buttonColor),
+    foregroundColor: WidgetStatePropertyAll(textColor),
   ),
 );
 
 TextButtonThemeData textButtonTheme = TextButtonThemeData(
   style: ButtonStyle(
-    foregroundColor: MaterialStateProperty.all(textColor), //changed to blue
+    foregroundColor: WidgetStateProperty.all(textColor), //changed to blue
   ),
 );
 
