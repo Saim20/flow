@@ -4,7 +4,7 @@ import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/models/comment.dart';
 import 'package:third_eye/src/models/member.dart';
 import 'package:third_eye/src/models/task.dart';
-import 'package:third_eye/src/pages/setter/task/task_details_card.dart';
+import 'package:third_eye/src/widgets/task_details_card.dart';
 import 'package:third_eye/src/theme.dart';
 
 enum Status { notStarted, inProgress, completed }

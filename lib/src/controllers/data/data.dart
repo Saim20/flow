@@ -1,8 +1,8 @@
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
-import 'package:third_eye/src/pages/setter/home/reports/reports_view.dart';
-import 'package:third_eye/src/pages/setter/setter.dart';
+import 'package:third_eye/src/pages/entries_view.dart';
+import 'package:third_eye/src/pages/reports_view.dart';
+import 'package:third_eye/src/pages/setter.dart';
 
 List<Map<String, IconData>> destinationsData = [
   {

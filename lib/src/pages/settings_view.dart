@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../controllers/settings/settings_controller.dart';
+import '../controllers/settings/settings_controller.dart';
 
 /// Displays the various settings that can be customized by the user.
 ///

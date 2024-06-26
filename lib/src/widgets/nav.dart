@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
-import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
+import 'package:third_eye/src/pages/profile_view.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/custom_nav_drawer.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';

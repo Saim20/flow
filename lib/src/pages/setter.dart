@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
-import 'package:third_eye/src/pages/setter/home/home_view.dart';
-import 'package:third_eye/src/pages/setter/login/login_view.dart';
+import 'package:third_eye/src/pages/home_view.dart';
+import 'package:third_eye/src/pages/login_view.dart';
 import 'package:third_eye/src/widgets/loading_screen.dart';
 
 class Setter extends StatefulWidget {

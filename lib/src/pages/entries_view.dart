@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/styles.dart';
-import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
+import 'package:third_eye/src/pages/account_entry_view.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/section_header.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../../widgets/entry_button.dart';
+import '../widgets/entry_button.dart';
 
 class EntriesView extends StatefulWidget {
   const EntriesView({

@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/helpers/result_processor.dart';
 import 'package:third_eye/src/helpers/validators.dart';
-import 'package:third_eye/src/pages/setter/setter.dart';
+import 'package:third_eye/src/pages/setter.dart';
 import 'package:third_eye/src/widgets/loading_button.dart';
 import 'package:third_eye/src/widgets/logo.dart';
 

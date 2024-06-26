@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/helpers/styles.dart';
-import 'package:third_eye/src/pages/setter/task/task_details_view.dart';
+import 'package:third_eye/src/pages/task_details_view.dart';
 import 'package:third_eye/src/theme.dart';
 
 enum Status { notStarted, inProgress, completed }

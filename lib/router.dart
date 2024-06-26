@@ -3,17 +3,17 @@ import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/models/task.dart';
-import 'package:third_eye/src/pages/setter/Pro/pro.dart';
-import 'package:third_eye/src/pages/setter/home/entries/account_entry_view.dart';
-import 'package:third_eye/src/pages/setter/home/entries/entries_view.dart';
-import 'package:third_eye/src/pages/setter/home/reports/reports_view.dart';
-import 'package:third_eye/src/pages/setter/home/profile/profile_view.dart';
-import 'package:third_eye/src/pages/setter/login/forgot_password/forgot_password_view.dart';
-import 'package:third_eye/src/pages/setter/login/signup/sign_up_view.dart';
-import 'package:third_eye/src/pages/setter/task/task_details_view.dart';
+import 'package:third_eye/src/pages/pro.dart';
+import 'package:third_eye/src/pages/account_entry_view.dart';
+import 'package:third_eye/src/pages/entries_view.dart';
+import 'package:third_eye/src/pages/reports_view.dart';
+import 'package:third_eye/src/pages/profile_view.dart';
+import 'package:third_eye/src/pages/forgot_password_view.dart';
+import 'package:third_eye/src/pages/sign_up_view.dart';
+import 'package:third_eye/src/pages/task_details_view.dart';
 import 'package:third_eye/src/widgets/nav.dart';
 
-import 'src/pages/setter/setter.dart';
+import 'src/pages/setter.dart';
 
 final GlobalKey<NavigatorState> _rootNavigator = GlobalKey(debugLabel: 'root');
 final GlobalKey<NavigatorState> _shellNavigator =
