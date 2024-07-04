@@ -70,24 +70,35 @@ class AuthService {
       // Google sign in on Android will work without providing the Android
       // Client ID registered on Google Cloud.
 
-      final GoogleSignIn googleSignIn = GoogleSignIn(
-        clientId: iosClientId,
-        serverClientId: kIsWeb ? null : webClientId,
-        scopes: [
-          'email',
-          'https://www.googleapis.com/auth/user.phonenumbers.read',
-        ],
-      );
-      try {
-        final googleUser = await googleSignIn.signIn();
-        final googleAuth = await googleUser!.authentication;
-        final credential = GoogleAuthProvider.credential(
-          accessToken: googleAuth.accessToken,
-          idToken: googleAuth.idToken,
+      if (kIsWeb) {
+        // The `GoogleAuthProvider` can only be used while running on the web
+        GoogleAuthProvider authProvider = GoogleAuthProvider();
+
+        try {
+          await _auth.signInWithPopup(authProvider);
+        } catch (e) {
+          log(e.toString());
+        }
+      } else {
+        final GoogleSignIn googleSignIn = GoogleSignIn(
+          clientId: iosClientId,
+          serverClientId: kIsWeb ? null : webClientId,
+          scopes: [
+            'email',
+            'https://www.googleapis.com/auth/user.phonenumbers.read',
+          ],
         );
-        await _auth.signInWithCredential(credential);
-      } catch (e) {
-        log(e.toString());
+        try {
+          final googleUser = await googleSignIn.signIn();
+          final googleAuth = await googleUser!.authentication;
+          final credential = GoogleAuthProvider.credential(
+            accessToken: googleAuth.accessToken,
+            idToken: googleAuth.idToken,
+          );
+          await _auth.signInWithCredential(credential);
+        } catch (e) {
+          log(e.toString());
+        }
       }
 
       return _auth.currentUser!;
@@ -104,8 +115,10 @@ class AuthService {
     }
   }
 
-  Future<UpUser?> getUser(String email) async {
-    return await _dataController.getUser(email);
+  // User Stream listener
+
+  Future<UpUser?> listenToUser({required String id, required Function(UpUser user) listener}) async {
+    return await _dataController.listenToUser(id: id, listener: listener);
   }
 
   void sendPasswordResetEmail(String email) {

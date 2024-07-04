@@ -20,15 +20,15 @@ class AuthController with ChangeNotifier {
         if (user != null) {
           loggedIn = true;
           notifyListeners();
-          _authService.getUser(user.email!).then((upUser) {
-            this.user = upUser;
-            if (this.user!.company != null) {
-              _authService.companyPostLogin();
-            } else {
-              _authService.userPostLogin();
-            }
-            notifyListeners();
-          });
+          await _authService.listenToUser(
+            id: user.uid,
+            listener: (user) {
+              this.user = user;
+              notifyListeners();
+            },
+          );
+          postLoginRoutine();
+          notifyListeners();
         } else {
           loggedIn = false;
           this.user = null;
@@ -37,6 +37,15 @@ class AuthController with ChangeNotifier {
       });
       listenerRegistered = true;
     }
+  }
+
+  void postLoginRoutine() {
+    if (user!.company != null) {
+      _authService.companyPostLogin();
+    } else {
+      _authService.userPostLogin();
+    }
+    notifyListeners();  
   }
 
   Future<String> signUp({

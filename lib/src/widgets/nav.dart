@@ -92,77 +92,79 @@ class _NavState extends State<Nav> {
                   );
                 }
               }),
-            Expanded(
-              child: ClipRRect(
-                borderRadius: showLoading
-                    ? const BorderRadius.only(
-                        topLeft: Radius.circular(0),
-                        bottomLeft: Radius.circular(0),
-                      )
-                    : const BorderRadius.only(
-                        topLeft: Radius.circular(20),
-                        bottomLeft: Radius.circular(20),
-                      ),
-                child: Scaffold(
-                  //main app body
-                  body: SafeArea(
-                    child: Column(
-                      children: [
-                        authController.loggedIn && authController.user != null
-                            ? Padding(
-                                padding:
-                                    const EdgeInsets.fromLTRB(40, 30, 30, 10),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        'Greetings, ${authController.user!.fullname}!',
-                                        style: const TextStyle(
-                                          fontSize: 30,
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.black,
-                                        ),
-                                      ),
-                                    ),
-                                    Row(
-                                      children: [
-                                        IconButton(
-                                          icon: const Icon(
-                                            Icons.notifications,
-                                            size: 40,
-                                          ),
-                                          onPressed: () {
-                                            // TODO Notifications
-                                          },
-                                        ),
-                                        IconButton(
-                                          onPressed: () {
-                                            context.go(ProfileView.routeName);
-                                          },
-                                          icon: CircleAvatar(
-                                            radius: 20,
-                                            backgroundImage: authController
-                                                .user!.profilePicture,
-                                          ),
-                                        ),
-                                      ],
-                                    )
-                                  ],
-                                ),
-                              )
-                            : const SizedBox(),
-                        Expanded(
-                          child: widget.child,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            mainView(showLoading, context),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget mainView(bool showLoading, BuildContext context) {
+    return Expanded(
+      child: ClipRRect(
+        borderRadius: showLoading || !isWideScreen(context)
+            ? const BorderRadius.only(
+                topLeft: Radius.circular(0),
+                bottomLeft: Radius.circular(0),
+              )
+            : const BorderRadius.only(
+                topLeft: Radius.circular(20),
+                bottomLeft: Radius.circular(20),
+              ),
+        child: Scaffold(
+          //main app body
+          body: SafeArea(
+            child: Column(
+              children: [
+                authController.loggedIn && authController.user != null
+                    ? Padding(
+                        padding: const EdgeInsets.fromLTRB(40, 30, 30, 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'Greetings, ${authController.user!.fullname}!',
+                                style: const TextStyle(
+                                  fontSize: 30,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                            Row(
+                              children: [
+                                IconButton(
+                                  icon: const Icon(
+                                    Icons.notifications,
+                                    size: 40,
+                                  ),
+                                  onPressed: () {
+                                    // TODO Notifications
+                                  },
+                                ),
+                                IconButton(
+                                  onPressed: () {
+                                    context.go(ProfileView.routeName);
+                                  },
+                                  icon: CircleAvatar(
+                                    radius: 20,
+                                    backgroundImage:
+                                        authController.user!.profilePicture,
+                                  ),
+                                ),
+                              ],
+                            )
+                          ],
+                        ),
+                      )
+                    : const SizedBox(),
+                Expanded(
+                  child: widget.child,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

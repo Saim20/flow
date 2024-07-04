@@ -75,7 +75,7 @@ class TaskViewPage extends StatelessWidget {
 
   final Task task;
 
-  static const String routeName = '/scheduler';
+  static const String routeName = '/task_details';
 
   @override
   Widget build(BuildContext context) {

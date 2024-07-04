@@ -59,13 +59,15 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<UpUser?> getUser(String email) async {
+  listenToUser(
+      {required String id, required Function(UpUser user) listener}) async {
     try {
-      final doc = await _store.collection('users').doc(email).get();
-      if (doc.exists) {
-        Map<String, dynamic> user = doc.data()!;
-        return UpUser.fromMap(user);
-      }
+      _store.collection('users').doc(id).snapshots().listen((event) {
+        if (event.exists) {
+          Map<String, dynamic> user = event.data()!;
+          listener(UpUser.fromMap(user));
+        }
+      });
       return null;
     } catch (e) {
       log(e.toString());
