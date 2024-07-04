@@ -16,27 +16,6 @@ List<Map<String, IconData>> destinationsData = [
   },
 ];
 
-// Group Name: Page Name : Page route TODO Update the page names accordingly!
-// Map<String, Map<String, String>> pages = {
-//   'Home': {
-//     "Dashboard": Setter.routeName,
-//     "Analysis": "/analysis",
-//     "News and Reminder": "/news",
-//     "Project Scheduler": "/scheduler"
-//   },
-//   'Entry': {
-//     "Account Entry": EntriesView.routeName,
-//     "Upturn Forms": "/upturn_forms",
-//     "CSV Data Import": "/csv_import",
-//     "Data Table": "/data_table",
-//     "Daily Input": "/daily_input"
-//   },
-//   'Reports': {
-//     "Analyzed Tables": "/analyzed_tables",
-//     "Reports": ListsView.routeName
-//   },
-// };
-
 Map<String, Map<String, String>> pages = {
   'Home': {
     "Dashboard": Setter.routeName,

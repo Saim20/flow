@@ -9,11 +9,19 @@ class Member {
     required this.id,
   });
 
-  factory Member.fromMap(Map<String, dynamic> map) {
+  factory Member.fromMap(Map<String, dynamic> map,String id) {
     return Member(
       email: map['email'],
       name: map['full_name'],
-      id: map['id'],
+      id: id,
     );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'email': email,
+      'full_name': name,
+      'id': id,
+    };
   }
 }

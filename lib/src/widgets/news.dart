@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 
@@ -31,8 +33,7 @@ class _NewsAndRemindersSectionState extends State<NewsAndRemindersSection> {
                     width: 320,
                     child: SegmentedButton(
                         style: ButtonStyle(
-                          textStyle:
-                              WidgetStateProperty.resolveWith<TextStyle>(
+                          textStyle: WidgetStateProperty.resolveWith<TextStyle>(
                             (Set<WidgetState> states) {
                               if (states.contains(WidgetState.selected)) {
                                 return const TextStyle(
@@ -42,8 +43,8 @@ class _NewsAndRemindersSectionState extends State<NewsAndRemindersSection> {
                               return const TextStyle();
                             },
                           ),
-                          backgroundColor: const WidgetStatePropertyAll(
-                              Colors.transparent),
+                          backgroundColor:
+                              const WidgetStatePropertyAll(Colors.transparent),
                         ),
                         selected: {selection},
                         onSelectionChanged: (set) {
@@ -88,11 +89,12 @@ class _NewsAndRemindersSectionState extends State<NewsAndRemindersSection> {
             ),
           ),
         ),
-        if (widget.authController.user!.role == 'manager')
+        if (authController.user!.role == 'manager')
           const SizedBox(
             width: 20,
           ),
-        if (widget.authController.user!.role == 'manager') const NewsButtons()
+        if (authController.user!.role == 'manager' && isWideScreen(context))
+          const NewsButtons()
       ],
     );
   }
@@ -157,8 +159,7 @@ class NewsButtons extends StatelessWidget {
                 //TODO: Add News
               },
               style: customElevatedButtonTheme.copyWith(
-                minimumSize:
-                    const WidgetStatePropertyAll(Size.fromHeight(60)),
+                minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.blue.shade900,
                 ),
@@ -173,8 +174,7 @@ class NewsButtons extends StatelessWidget {
             ElevatedButton(
               onPressed: () {},
               style: customElevatedButtonTheme.copyWith(
-                minimumSize:
-                    const WidgetStatePropertyAll(Size.fromHeight(60)),
+                minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.blue.shade800,
                 ),
@@ -189,8 +189,7 @@ class NewsButtons extends StatelessWidget {
             ElevatedButton(
               onPressed: () {},
               style: customElevatedButtonTheme.copyWith(
-                minimumSize:
-                    const WidgetStatePropertyAll(Size.fromHeight(60)),
+                minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.blue.shade600,
                 ),

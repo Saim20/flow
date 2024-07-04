@@ -4,7 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/helpers/result_processor.dart';
 import 'package:third_eye/src/helpers/validators.dart';
@@ -19,12 +19,9 @@ import 'package:third_eye/src/widgets/responsive_card.dart';
 class SignUpView extends StatefulWidget {
   const SignUpView({
     super.key,
-    required this.authController,
   });
 
   static const routeName = '/signup';
-
-  final AuthController authController;
 
   @override
   State<SignUpView> createState() => _SignUpViewState();
@@ -265,7 +262,7 @@ class _SignUpViewState extends State<SignUpView> {
                     child: LoadingButton(
                       onPressed: () async {
                         if (formKey.currentState!.validate()) {
-                          String result = await widget.authController.signUp(
+                          String result = await authController.signUp(
                             email: emailController.text,
                             password: passwordController.text,
                             fullName: fullNameController.text,
@@ -278,7 +275,7 @@ class _SignUpViewState extends State<SignUpView> {
                           );
                           if (result == 'success') {
                             context.go(Setter.routeName);
-                          } 
+                          }
                         }
                       },
                       child: const Text('Create Account'),

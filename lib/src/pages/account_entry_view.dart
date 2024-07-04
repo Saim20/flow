@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/responsive_card.dart';
 
 class AccountEntryView extends StatefulWidget {
   const AccountEntryView(
-      {super.key, required this.data, required this.dataController});
+      {super.key, required this.data,});
   final Map<String, String> data;
-  final DataController dataController;
 
   static const String routeName = '/entry/sales';
 

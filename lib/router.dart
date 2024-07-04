@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/models/task.dart';
 import 'package:third_eye/src/pages/pro.dart';
 import 'package:third_eye/src/pages/account_entry_view.dart';
@@ -20,14 +18,9 @@ final GlobalKey<NavigatorState> _shellNavigator =
     GlobalKey(debugLabel: 'shell');
 
 class AppRouter {
-  final DataController dataController;
-  final AuthController authController;
   late GoRouter router;
 
-  AppRouter({
-    required this.dataController,
-    required this.authController,
-  }) {
+  AppRouter() {
     router = GoRouter(
       navigatorKey: _rootNavigator,
       routes: [
@@ -36,34 +29,29 @@ class AppRouter {
           routes: [
             GoRoute(
               path: Setter.routeName,
-              pageBuilder: (context, state) => NoTransitionPage(
+              pageBuilder: (context, state) => const NoTransitionPage(
                 child: Setter(
-                  authController: authController,
-                  dataController: dataController,
                 ),
               ),
             ),
             GoRoute(
               path: ProfileView.routeName,
-              pageBuilder: (context, state) => NoTransitionPage(
+              pageBuilder: (context, state) => const NoTransitionPage(
                 child: ProfileView(
-                  authController: authController,
                 ),
               ),
             ),
             GoRoute(
               path: EntriesView.routeName,
-              pageBuilder: (context, state) => NoTransitionPage(
+              pageBuilder: (context, state) => const NoTransitionPage(
                 child: EntriesView(
-                  dataController: dataController,
                 ),
               ),
             ),
             GoRoute(
               path: ReportsView.routeName,
-              pageBuilder: (context, state) => NoTransitionPage(
+              pageBuilder: (context, state) => const NoTransitionPage(
                 child: ReportsView(
-                  dataController: dataController,
                 ),
               ),
             ),
@@ -75,16 +63,15 @@ class AppRouter {
             ),
             GoRoute(
               path: SignUpView.routeName,
-              pageBuilder: (context, state) => NoTransitionPage(
+              pageBuilder: (context, state) => const NoTransitionPage(
                 child: SignUpView(
-                  authController: authController,
                 ),
               ),
             ),
             GoRoute(
               path: ForgotPasswordView.routeName,
-              pageBuilder: (context, state) => NoTransitionPage(
-                child: ForgotPasswordView(authController: authController),
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: ForgotPasswordView(),
               ),
             ),
             GoRoute(
@@ -92,7 +79,7 @@ class AppRouter {
               pageBuilder: (context, state) => NoTransitionPage(
                 child: AccountEntryView(
                     data: state.extra as Map<String, String>,
-                    dataController: dataController),
+                    ),
               ),
             ),
             GoRoute(
@@ -106,8 +93,6 @@ class AppRouter {
           ],
           builder: (context, state, child) {
             return Nav(
-              dataController: dataController,
-              authController: authController,
               child: child,
             );
           },

@@ -1,6 +1,8 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/main.dart';
+
 import 'package:third_eye/src/pages/home_view.dart';
 import 'package:third_eye/src/pages/login_view.dart';
 import 'package:third_eye/src/widgets/loading_screen.dart';
@@ -8,14 +10,9 @@ import 'package:third_eye/src/widgets/loading_screen.dart';
 class Setter extends StatefulWidget {
   const Setter({
     super.key,
-    required this.authController,
-    required this.dataController,
   });
 
   static const routeName = '/';
-
-  final AuthController authController;
-  final DataController dataController;
 
   @override
   State<Setter> createState() => _SetterState();
@@ -24,12 +21,7 @@ class Setter extends StatefulWidget {
 class _SetterState extends State<Setter> {
   @override
   void initState() {
-    widget.authController.addListener(() {
-      if (mounted) {
-        setState(() {});
-      }
-    });
-    widget.dataController.addListener(() {
+    authController.addListener(() {
       if (mounted) {
         setState(() {});
       }
@@ -37,22 +29,50 @@ class _SetterState extends State<Setter> {
     super.initState();
   }
 
+  bool retrieved = false;
+
   @override
   Widget build(BuildContext context) {
-    // * Wait for the database to initialize
-    if (widget.authController.loggedIn == true &&
-        widget.authController.user == null) {
+    // * Loading state
+    if (authController.loggedIn == true && authController.user == null) {
       return const LoadingScreen();
     }
 
     // * Check if user is logged in
-    if (widget.authController.loggedIn == false) {
-      return LoginView(authController: widget.authController);
+    if (authController.loggedIn == false) {
+      return LoginView(authController: authController);
     } else {
+      if (!retrieved) {
+        retrieveData();
+      }
       return HomeView(
-        authController: widget.authController,
+        authController: authController,
       );
     }
     // return ProjectScheduler();
+  }
+
+  void retrieveData() {
+    dataController.retrieveCompanyMembers().then((value) {
+      if (value == 'success') {
+        log('Members retrieved');
+        dataController.retrieveCompanyProjects().then((value) {
+          if (value == 'success') {
+            log('Projects retrieved');
+            dataController.retrieveCompanyProcesses().then((value) {
+              if (value == 'success') {
+                log('Processes retrieved');
+              } else {
+                log(value);
+              }
+            });
+          } else {
+            log(value);
+          }
+        });
+      } else {
+        log(value);
+      }
+    });
   }
 }

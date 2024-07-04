@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/pages/setter.dart';
 
 class ProfileView extends StatefulWidget {
-  const ProfileView({super.key, required this.authController});
+  const ProfileView({super.key});
 
   static const routeName = '/profile';
-
-  final AuthController authController;
 
   @override
   State<ProfileView> createState() => _ProfileViewState();
@@ -18,10 +16,10 @@ class _ProfileViewState extends State<ProfileView> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-        listenable: widget.authController,
+        listenable: authController,
         builder: (context, child) {
           return Scaffold(
-            body: widget.authController.user == null
+            body: authController.user == null
                 ? const Center(
                     child: CircularProgressIndicator(),
                   )
@@ -34,11 +32,11 @@ class _ProfileViewState extends State<ProfileView> {
                             CircleAvatar(
                               radius: 30,
                               foregroundImage:
-                                  widget.authController.user!.profilePicture,
+                                  authController.user!.profilePicture,
                             ),
                             ListTile(
                               title: Text(
-                                widget.authController.user!.fullname,
+                                authController.user!.fullname,
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
@@ -48,26 +46,24 @@ class _ProfileViewState extends State<ProfileView> {
                               dense: true,
                             ),
                             Text(
-                              widget.authController.user!.email,
+                              authController.user!.email,
                               textAlign: TextAlign.center,
                             )
                           ],
                         ),
                         ListTile(
                           title: const Text('Phone Number'),
-                          subtitle: Text(
-                              widget.authController.user!.phoneNumber ??
-                                  'No phone number provided'),
+                          subtitle: Text(authController.user!.phoneNumber ??
+                              'No phone number provided'),
                         ),
                         ListTile(
                           title: const Text('Role'),
-                          subtitle: Text(widget.authController.user!.role),
+                          subtitle: Text(authController.user!.role),
                         ),
-                        if (widget.authController.user!.company != null)
+                        if (authController.user!.company != null)
                           ListTile(
                             title: const Text('Company'),
-                            subtitle:
-                                Text(widget.authController.user!.company!),
+                            subtitle: Text(authController.user!.company!),
                           ),
                         // ! LOGOUT
                         ListTile(
@@ -76,7 +72,7 @@ class _ProfileViewState extends State<ProfileView> {
                             style: TextStyle(color: Colors.red),
                           ),
                           onTap: () {
-                            widget.authController.signOut();
+                            authController.signOut();
                             context.go(Setter.routeName);
                           },
                         ),

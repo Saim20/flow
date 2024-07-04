@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/section_header.dart';
@@ -9,12 +9,9 @@ import 'package:url_launcher/url_launcher.dart';
 class ReportsView extends StatefulWidget {
   const ReportsView({
     super.key,
-    required this.dataController,
   });
 
   static const String routeName = '/list';
-
-  final DataController dataController;
 
   @override
   State<ReportsView> createState() => _ReportsViewState();
@@ -163,7 +160,7 @@ class _ReportsViewState extends State<ReportsView> {
           padding: edgeInsets,
           child: ElevatedButton(
             onPressed: () async {
-              final url = await widget.dataController.getReportUrl(
+              final url = await dataController.getReportUrl(
                 selectedReport,
                 selectedMonth,
               );

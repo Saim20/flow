@@ -71,7 +71,7 @@ class AuthService {
       // Client ID registered on Google Cloud.
 
       final GoogleSignIn googleSignIn = GoogleSignIn(
-        clientId: webClientId,
+        clientId: iosClientId,
         serverClientId: kIsWeb ? null : webClientId,
         scopes: [
           'email',
@@ -128,7 +128,7 @@ class AuthService {
       email: email,
       fullName: fullName,
       phoneNumber: phoneNumber,
-      id: _auth.currentUser!.uid,
+      uid: _auth.currentUser!.uid,
       profilePictureUrl: profilePictureUrl,
     );
   }

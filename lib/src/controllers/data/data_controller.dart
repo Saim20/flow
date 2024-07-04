@@ -3,13 +3,11 @@ import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
-import 'package:third_eye/src/models/comment.dart';
 import 'package:third_eye/src/models/daily_account.dart';
 import 'package:third_eye/src/models/member.dart';
 import 'package:third_eye/src/models/name_link.dart';
 import 'package:third_eye/src/models/process.dart';
 import 'package:third_eye/src/models/project.dart';
-import 'package:third_eye/src/models/task.dart';
 import 'package:third_eye/src/models/up_user.dart';
 
 class DataController with ChangeNotifier {
@@ -19,8 +17,9 @@ class DataController with ChangeNotifier {
 
   AuthController? _authController;
 
-  Map<String,Member?> members = {};
-  Map<String,Project?> projects = {};
+  Map<String, Member> members = {};
+  Map<String, Project> projects = {};
+  Map<String, Process> processes = {};
 
   List<NameLink>? sheets;
   List<NameLink>? dataTables;
@@ -42,7 +41,7 @@ class DataController with ChangeNotifier {
     required String email,
     required String fullName,
     required String? phoneNumber,
-    required String id,
+    required String uid,
     String? profilePictureUrl,
   }) async {
     try {
@@ -52,7 +51,7 @@ class DataController with ChangeNotifier {
         'phone_number': phoneNumber,
         'profile_picture_url': profilePictureUrl,
       };
-      await _store.collection('users').doc(email).set(data);
+      await _store.collection('users').doc(uid).set(data);
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -153,12 +152,11 @@ class DataController with ChangeNotifier {
 
   Future<String> uploadProcess(Process process) async {
     try {
-      final processCollection = _store
+      await _store
           .collection(_authController!.user!.company!)
           .doc('data')
-          .collection('processes');
-
-      await processCollection.add(process.toMap());
+          .collection('processes')
+          .add(process.toMap());
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -168,6 +166,7 @@ class DataController with ChangeNotifier {
 
   Future<String> uploadProject(Project project) async {
     try {
+      log('uploading project ${project.name}');
       await _store
           .collection(_authController!.user!.company!)
           .doc('data')
@@ -180,14 +179,18 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> retrieveCompanyMembers()async{
+  Future<String> retrieveCompanyMembers() async {
     try {
-      final membersCollection = await _store.collection('users').where('company', isEqualTo: _authController!.user!.company!).get();
+      final membersCollection = await _store
+          .collection('users')
+          .where('company', isEqualTo: _authController!.user!.company!)
+          .get();
       if (membersCollection.docs.isNotEmpty) {
         for (var doc in membersCollection.docs) {
-          members[doc.id] = Member.fromMap(doc.data());
+          members[doc.id] = Member.fromMap(doc.data(), doc.id);
         }
       }
+      notifyListeners();
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -195,19 +198,64 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Member? getMember(String id) {
-    return members[id];
-  }
-
-  uploadComment(Comment comment, String projectId, String taskId) {
+  Future<String> retrieveCompanyProjects() async {
     try {
-      _store
+      final projectsCollection = await _store
           .collection(_authController!.user!.company!)
           .doc('data')
-          .collection('comments')
-          .add(comment.toMap());
+          .collection('projects')
+          .get();
+      if (projectsCollection.docs.isNotEmpty) {
+        for (var doc in projectsCollection.docs) {
+          projects[doc.id] = Project.fromMap(doc.data(), this, doc.id);
+        }
+      }
+      notifyListeners();
+      return 'success';
     } catch (e) {
       log(e.toString());
+      return 'Failed to retrieve projects';
     }
+  }
+
+  Future<String> retrieveCompanyProcesses() async {
+    try {
+      final processesCollection = await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('processes')
+          .get();
+      if (processesCollection.docs.isNotEmpty) {
+        for (var doc in processesCollection.docs) {
+          processes[doc.id] = Process.fromMap(doc.data(), doc.id);
+        }
+      }
+      processes.map((key, process) {
+        List<Stage> stages = [];
+        for (var stage in process.stages) {
+          Stage newStage = stage;
+          List<Project> newProjects = [];
+          for (var project in projects.values) {
+            if ((project.processId ?? '') == process.id &&
+                project.currentStage == stage.name) {
+              newProjects.add(project);
+            }
+          }
+          newStage.projects = newProjects;
+          stages.add(newStage);
+        }
+        processes[process.id]!.stages = stages;
+        return MapEntry(key, process);
+      });
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to retrieve processes';
+    }
+  }
+
+  Member? getMember(String id) {
+    return members[id];
   }
 }

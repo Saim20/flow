@@ -123,8 +123,6 @@ class TaskViewPage extends StatelessWidget {
                         id: ''),
                     comment: 'This is a comment',
                     time: DateTime.now(),
-                    taskId: '',
-                    projectId: '',
                   ),
                 ),
               ]),

@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:third_eye/router.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/theme.dart';
 
 import 'controllers/settings/settings_controller.dart';
@@ -24,14 +22,10 @@ class MyApp extends StatelessWidget {
   const MyApp({
     super.key,
     required this.settingsController,
-    required this.authController,
-    required this.dataController,
     required this.appRouter,
   });
 
   final SettingsController settingsController;
-  final AuthController authController;
-  final DataController dataController;
   final AppRouter appRouter;
   static const Color textColor = Color.fromARGB(255, 0x00, 0x25, 0x68);
 

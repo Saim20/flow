@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/pages/account_entry_view.dart';
 import 'package:third_eye/src/theme.dart';
@@ -12,12 +12,9 @@ import '../widgets/entry_button.dart';
 class EntriesView extends StatefulWidget {
   const EntriesView({
     super.key,
-    required this.dataController,
   });
 
   static const String routeName = '/entries';
-
-  final DataController dataController;
 
   @override
   State<EntriesView> createState() => _EntriesViewState();
@@ -37,7 +34,7 @@ class _EntriesViewState extends State<EntriesView> {
 
   @override
   void initState() {
-    widget.dataController.addListener(() {
+    dataController.addListener(() {
       if (mounted) setState(() {});
     });
     super.initState();
@@ -70,7 +67,7 @@ class _EntriesViewState extends State<EntriesView> {
               spacing: 40,
               runSpacing: 15,
               children: [
-                ...widget.dataController.sheets!.map(
+                ...dataController.sheets!.map(
                   (entry) => EntryButton(
                     title: entry.name,
                     onPressed: () {
@@ -152,7 +149,7 @@ class _EntriesViewState extends State<EntriesView> {
               spacing: 40,
               runSpacing: 15,
               children: [
-                ...widget.dataController.dataTables!.map(
+                ...dataController.dataTables!.map(
                   (entry) => EntryButton(
                     title: entry.name,
                     backgroundColor: textColor,

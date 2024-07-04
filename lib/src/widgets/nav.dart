@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/pages/profile_view.dart';
 import 'package:third_eye/src/theme.dart';
@@ -13,13 +12,9 @@ import 'package:third_eye/src/widgets/third_eye_logo.dart';
 class Nav extends StatefulWidget {
   const Nav({
     super.key,
-    required this.dataController,
-    required this.authController,
     required this.child,
   });
 
-  final DataController dataController;
-  final AuthController authController;
   final Widget child;
 
   @override
@@ -29,10 +24,7 @@ class Nav extends StatefulWidget {
 class _NavState extends State<Nav> {
   @override
   void initState() {
-    widget.dataController.addListener(() {
-      setState(() {});
-    });
-    widget.authController.addListener(() {
+    authController.addListener(() {
       setState(() {});
     });
 
@@ -41,30 +33,27 @@ class _NavState extends State<Nav> {
 
   @override
   Widget build(BuildContext context) {
-    var showLoading = (widget.authController.loggedIn == true &&
-        widget.authController.user == null);
+    var showLoading =
+        (authController.loggedIn == true && authController.user == null);
     return Scaffold(
-      body: Stack(
-        children: [
-          Container(
-            width: screenWidth(context),
-            height: screenHeight(context),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomLeft,
-                  colors: gradientColors),
-            ),
-          ),
-          Row(
-            children: [
+      body: Container(
+        width: screenWidth(context),
+        height: screenHeight(context),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomLeft,
+              colors: gradientColors),
+        ),
+        child: Row(
+          children: [
+            if (isWideScreen(context))
               Builder(builder: (context) {
                 if (showLoading) {
                   return const SizedBox();
                 }
-
                 // * Check if user is not logged in
-                if (!widget.authController.loggedIn) {
+                if (!authController.loggedIn) {
                   return SizedBox(
                     width: screenWidth(context) / 3,
                     child: Padding(
@@ -80,8 +69,7 @@ class _NavState extends State<Nav> {
                           const SizedBox(
                             height: 10,
                           ),
-                          SvgPicture.asset(
-                              'assets/images/supercharge.svg'),
+                          SvgPicture.asset('assets/images/supercharge.svg'),
                           const Text(
                             'your business growth with',
                             style: TextStyle(
@@ -100,27 +88,27 @@ class _NavState extends State<Nav> {
                   );
                 } else {
                   return CustomNavDrawer(
-                    authController: widget.authController,
+                    authController: authController,
                   );
                 }
               }),
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: showLoading
-                      ? const BorderRadius.only(
-                          topLeft: Radius.circular(0),
-                          bottomLeft: Radius.circular(0),
-                        )
-                      : const BorderRadius.only(
-                          topLeft: Radius.circular(20),
-                          bottomLeft: Radius.circular(20),
-                        ),
-                  child: Scaffold(
-                    //main app body
-                    body: Column(
+            Expanded(
+              child: ClipRRect(
+                borderRadius: showLoading
+                    ? const BorderRadius.only(
+                        topLeft: Radius.circular(0),
+                        bottomLeft: Radius.circular(0),
+                      )
+                    : const BorderRadius.only(
+                        topLeft: Radius.circular(20),
+                        bottomLeft: Radius.circular(20),
+                      ),
+                child: Scaffold(
+                  //main app body
+                  body: SafeArea(
+                    child: Column(
                       children: [
-                        widget.authController.loggedIn &&
-                                widget.authController.user != null
+                        authController.loggedIn && authController.user != null
                             ? Padding(
                                 padding:
                                     const EdgeInsets.fromLTRB(40, 30, 30, 10),
@@ -128,12 +116,14 @@ class _NavState extends State<Nav> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      'Greetings, ${widget.authController.user!.fullname}!',
-                                      style: const TextStyle(
-                                        fontSize: 30,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black,
+                                    Expanded(
+                                      child: Text(
+                                        'Greetings, ${authController.user!.fullname}!',
+                                        style: const TextStyle(
+                                          fontSize: 30,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.black,
+                                        ),
                                       ),
                                     ),
                                     Row(
@@ -153,10 +143,8 @@ class _NavState extends State<Nav> {
                                           },
                                           icon: CircleAvatar(
                                             radius: 20,
-                                            backgroundImage: widget
-                                                .authController
-                                                .user!
-                                                .profilePicture,
+                                            backgroundImage: authController
+                                                .user!.profilePicture,
                                           ),
                                         ),
                                       ],
@@ -173,9 +161,9 @@ class _NavState extends State<Nav> {
                   ),
                 ),
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,10 +1,13 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/models/process.dart';
+import 'package:third_eye/src/models/project.dart';
 import 'package:third_eye/src/models/task.dart';
 import 'package:third_eye/src/pages/task_details_view.dart';
-import 'package:third_eye/src/samples.dart';
 
 class Scheduler extends StatelessWidget {
   const Scheduler({super.key});
@@ -12,61 +15,127 @@ class Scheduler extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40.0, vertical: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ...(sampleProjects).map((project) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Project: ${project.name}',
-                    style: const TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Wrap(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8, top: 8),
-                        child: Chip(
-                          label: Text(project.lead.name),
-                          color: WidgetStatePropertyAll(
-                              Theme.of(context).colorScheme.primary),
-                          labelStyle: TextStyle(
-                              color: Theme.of(context).colorScheme.onPrimary),
-                        ),
-                      ),
-                      ...project.employees.map(
-                        (e) => Padding(
-                          padding: const EdgeInsets.only(right: 8, top: 8),
-                          child: Chip(
-                            label: Text(e.name),
-                            color: WidgetStatePropertyAll(
-                                Theme.of(context).colorScheme.secondary),
-                            labelStyle: TextStyle(
-                              color: Theme.of(context).colorScheme.onSecondary,
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: ListenableBuilder(
+          listenable: dataController,
+          builder: (context, child) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...(dataController.projects.values.where((project) {
+                  return project.processId == null;
+                }).toList())
+                    .map((project) {
+                  return ProjectsDetails(
+                    project: project,
+                  );
+                }),
+                const SizedBox(
+                  height: 20,
+                ),
+                ...dataController.processes.values.map(
+                  (process) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 40),
+                          child: Text(
+                            process.name,
+                            style: const TextStyle(
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: (project.tasks.length < 4
-                            ? project.tasks
-                            : project.tasks.sublist(0, 4))
-                        .map((task) => TaskCard(task: task))
-                        .toList(),
-                  )
-                ],
-              ),
+                        SizedBox(
+                          height: 400,
+                          child: ListView(
+                            scrollDirection: Axis.horizontal,
+                            children: [
+                              const SizedBox(
+                                width: 40,
+                              ),
+                              ...process.stages.map(
+                                (stage) => StageCard(
+                                  stage: stage,
+                                  projects: stage.projects,
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ],
             );
           }),
+    );
+  }
+}
+
+class ProjectsDetails extends StatelessWidget {
+  const ProjectsDetails({
+    super.key,
+    required this.project,
+  });
+
+  final Project project;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20, left: 40, right: 40),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Project: ${project.name}',
+            style: const TextStyle(
+              fontSize: 25,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(
+            height: 50,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),
+                  child: Chip(
+                    label: Text(project.lead.name),
+                    color: WidgetStatePropertyAll(
+                        Theme.of(context).colorScheme.primary),
+                    labelStyle: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary),
+                  ),
+                ),
+                ...project.employees.map(
+                  (e) => Padding(
+                    padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),
+                    child: Chip(
+                      label: Text(e.name),
+                      color: WidgetStatePropertyAll(
+                          Theme.of(context).colorScheme.secondary),
+                      labelStyle: TextStyle(
+                        color: Theme.of(context).colorScheme.onSecondary,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Column(
+            children: (project.tasks.length < 4
+                    ? project.tasks
+                    : project.tasks.sublist(0, 4))
+                .map((task) => TaskCard(task: task))
+                .toList(),
+          )
         ],
       ),
     );
@@ -128,11 +197,11 @@ class StageCard extends StatelessWidget {
   const StageCard({
     super.key,
     required this.stage,
-    required this.tasks,
+    required this.projects,
   });
 
   final Stage stage;
-  final List<Task> tasks;
+  final List<Project> projects;
 
   @override
   Widget build(BuildContext context) {
@@ -207,11 +276,11 @@ class StageCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ...tasks.map(
-                          (e) => Padding(
+                        ...projects.map(
+                          (project) => Padding(
                             padding: const EdgeInsets.all(8.0),
                             child: Text(
-                              ' • ${e.name}',
+                              ' • ${project.name}',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 15,

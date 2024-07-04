@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/helpers/result_processor.dart';
 import 'package:third_eye/src/helpers/validators.dart';
 import 'package:third_eye/src/pages/setter.dart';
@@ -13,12 +13,9 @@ import 'package:third_eye/src/widgets/logo.dart';
 class ForgotPasswordView extends StatefulWidget {
   const ForgotPasswordView({
     super.key,
-    required this.authController,
   });
 
   static const routeName = '/forgot-password';
-
-  final AuthController authController;
 
   @override
   State<ForgotPasswordView> createState() => _ForgotPasswordViewState();
@@ -78,8 +75,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                       onPressed: () async {
                         if (formKey.currentState!.validate()) {
                           TextInput.finishAutofillContext();
-                          String result = await widget.authController
-                              .sendPasswordResetEmail(
+                          String result =
+                              await authController.sendPasswordResetEmail(
                             email: emailController.text,
                           );
 

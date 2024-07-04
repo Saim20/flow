@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/helpers/image_error_builder.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
@@ -148,7 +149,7 @@ class _LoginViewState extends State<LoginView> {
                         // Google sign in
                         ElevatedButton.icon(
                           onPressed: () {
-                            widget.authController.signInWithGoogle();
+                            authController.signInWithGoogle();
                           },
                           style: const ButtonStyle(
                               backgroundColor:
@@ -203,7 +204,7 @@ class _LoginViewState extends State<LoginView> {
   login() async {
     if (formKey.currentState!.validate()) {
       TextInput.finishAutofillContext();
-      String result = await widget.authController.signIn(
+      String result = await authController.signIn(
         email: emailController.text,
         password: passwordController.text,
       );

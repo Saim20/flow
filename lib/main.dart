@@ -10,7 +10,13 @@ import 'src/controllers/data/data_controller.dart';
 import 'src/controllers/settings/settings_controller.dart';
 import 'src/controllers/settings/settings_service.dart';
 
+final dataController = DataController();
+final authController = AuthController(AuthService(
+  dataController,
+));
 void main() async {
+
+  WidgetsFlutterBinding.ensureInitialized();
   // // Supabase credentials
   // const supabaseUrl = 'https://jjgrrstgpxnuwzixllfu.supabase.co';
   // const supabaseAnonKey =
@@ -30,20 +36,12 @@ void main() async {
   // This prevents a sudden theme change when the app is first displayed.
   await settingsController.loadSettings();
 
-  final dataController = DataController();
-
-  final authController = AuthController(AuthService(
-    dataController,
-  ));
-
   dataController.setAuthController(authController);
 
   // * Add listener for user auth state changes
   authController.registerAuthListener();
 
   final appRouter = AppRouter(
-    dataController: dataController,
-    authController: authController,
   );
 
   // Run the app and pass in the SettingsController. The app listens to the
@@ -51,8 +49,6 @@ void main() async {
   // SettingsView.
   runApp(MyApp(
     settingsController: settingsController,
-    authController: authController,
-    dataController: dataController,
     appRouter: appRouter,
   ));
 }

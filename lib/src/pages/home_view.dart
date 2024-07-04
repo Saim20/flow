@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:third_eye/main.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/widgets/scheduler.dart';
 import 'package:third_eye/src/samples.dart';
@@ -18,6 +19,11 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  @override
+  void initState() {
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,7 +85,7 @@ class _HomeViewState extends State<HomeView> {
           Padding(
               padding: const EdgeInsets.symmetric(horizontal: 40),
               child: NewsAndRemindersSection(
-                authController: widget.authController,
+                authController: authController,
               )),
           //News & Reminder end
 
