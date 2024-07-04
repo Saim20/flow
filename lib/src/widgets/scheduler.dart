@@ -49,7 +49,7 @@ class Scheduler extends StatelessWidget {
                           ),
                         ),
                         SizedBox(
-                          height: 400,
+                          height: 350,
                           child: ListView(
                             scrollDirection: Axis.horizontal,
                             children: [
@@ -129,7 +129,7 @@ class ProjectsDetails extends StatelessWidget {
               ],
             ),
           ),
-          Column(
+          Wrap(
             children: (project.tasks.length < 4
                     ? project.tasks
                     : project.tasks.sublist(0, 4))
@@ -158,33 +158,31 @@ class TaskCard extends StatelessWidget {
       },
       child: SizedBox(
         width: 200,
-        child: Expanded(
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    task.name,
-                    style: const TextStyle(
-                      fontSize: 16,
-                    ),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  task.name,
+                  style: const TextStyle(
+                    fontSize: 16,
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Text(
-                        'Deadline: ${dateTimeToFormattedString(task.deadline)}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey,
-                        ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      'Deadline: ${dateTimeToFormattedString(task.deadline)}',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Colors.grey,
                       ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         ),
@@ -215,40 +213,38 @@ class StageCard extends StatelessWidget {
             SizedBox(
               width: 250,
               height: 70,
-              child: Expanded(
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 20),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Container(
-                          height: 30,
-                          width: 30,
-                          decoration: BoxDecoration(
-                            color: stage.color,
-                            borderRadius: BorderRadius.circular(50),
-                          ),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 20),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        height: 30,
+                        width: 30,
+                        decoration: BoxDecoration(
+                          color: stage.color,
+                          borderRadius: BorderRadius.circular(50),
                         ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              stage.name,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 19,
-                                fontWeight: FontWeight.bold,
-                              ),
+                      ),
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            stage.name,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 19,
+                              fontWeight: FontWeight.bold,
                             ),
-                          ],
-                        ),
-                      ],
-                    ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -259,39 +255,27 @@ class StageCard extends StatelessWidget {
             SizedBox(
               width: 250,
               height: 240,
-              child: Expanded(
-                child: Card(
-                  // shape: RoundedRectangleBorder(
-                  //   borderRadius: const BorderRadius.all(
-                  //     Radius.circular(15),
-                  //   ),
-                  //   side: BorderSide(
-                  //     color: Theme.of(context).colorScheme.primary,
-                  //     width: 0.7,
-                  //   ),
-                  // ),
-                  color: Theme.of(context).colorScheme.secondary,
-                  child: Padding(
-                    padding: const EdgeInsets.all(12.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ...projects.map(
-                          (project) => Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Text(
-                              ' • ${project.name}',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 15,
-                                color:
-                                    Theme.of(context).colorScheme.onSecondary,
-                              ),
+              child: Card(
+                color: Theme.of(context).colorScheme.secondary,
+                child: Padding(
+                  padding: const EdgeInsets.all(12.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ...projects.map(
+                        (project) => Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            ' • ${project.name}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 15,
+                              color: Theme.of(context).colorScheme.onSecondary,
                             ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),

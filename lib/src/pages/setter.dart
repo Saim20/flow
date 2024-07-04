@@ -29,8 +29,6 @@ class _SetterState extends State<Setter> {
     super.initState();
   }
 
-  bool retrieved = false;
-
   @override
   Widget build(BuildContext context) {
     // * Loading state
@@ -42,9 +40,6 @@ class _SetterState extends State<Setter> {
     if (authController.loggedIn == false) {
       return LoginView(authController: authController);
     } else {
-      if (!retrieved) {
-        retrieveData();
-      }
       return HomeView(
         authController: authController,
       );
@@ -52,27 +47,4 @@ class _SetterState extends State<Setter> {
     // return ProjectScheduler();
   }
 
-  void retrieveData() {
-    dataController.retrieveCompanyMembers().then((value) {
-      if (value == 'success') {
-        log('Members retrieved');
-        dataController.retrieveCompanyProjects().then((value) {
-          if (value == 'success') {
-            log('Projects retrieved');
-            dataController.retrieveCompanyProcesses().then((value) {
-              if (value == 'success') {
-                log('Processes retrieved');
-              } else {
-                log(value);
-              }
-            });
-          } else {
-            log(value);
-          }
-        });
-      } else {
-        log(value);
-      }
-    });
-  }
 }

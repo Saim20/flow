@@ -33,6 +33,27 @@ class DataController with ChangeNotifier {
         _store.collection(_authController!.user!.company!).doc('data');
     getSheets(companyDataPath);
     getTables(companyDataPath);
+    retrieveCompanyMembers().then((value) {
+      if (value == 'success') {
+        log('Members retrieved');
+        retrieveCompanyProjects().then((value) {
+          if (value == 'success') {
+            log('Projects retrieved');
+            retrieveCompanyProcesses().then((value) {
+              if (value == 'success') {
+                log('Processes retrieved');
+              } else {
+                log(value);
+              }
+            });
+          } else {
+            log(value);
+          }
+        });
+      } else {
+        log(value);
+      }
+    });
   }
 
   void userPostLogin() {}
@@ -44,6 +65,7 @@ class DataController with ChangeNotifier {
     required String uid,
     String? profilePictureUrl,
   }) async {
+    // * Create user if not exists
     try {
       final data = {
         'email': email,
@@ -51,7 +73,11 @@ class DataController with ChangeNotifier {
         'phone_number': phoneNumber,
         'profile_picture_url': profilePictureUrl,
       };
-      await _store.collection('users').doc(uid).set(data);
+      await _store.collection('users').doc(uid).get().then((value) {
+        if (!value.exists) {
+          _store.collection('users').doc(uid).set(data);
+        }
+      });
       return 'success';
     } catch (e) {
       log(e.toString());

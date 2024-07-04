@@ -136,7 +136,7 @@ class AuthService {
     required String id,
     String? profilePictureUrl,
   }) {
-    // * Create user in database
+    // * Create user in database if user does not exist
     _dataController.createUser(
       email: email,
       fullName: fullName,

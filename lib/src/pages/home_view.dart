@@ -82,11 +82,10 @@ class _HomeViewState extends State<HomeView> {
           ),
           const SizedBox(height: 10),
 
-          Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
-              child: NewsAndRemindersSection(
-                authController: authController,
-              )),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 40),
+            child: NewsAndRemindersSection(),
+          ),
           //News & Reminder end
 
           // Project Scheduler
@@ -97,6 +96,7 @@ class _HomeViewState extends State<HomeView> {
           const SizedBox(height: 10),
           const Scheduler(),
           // Project Scheduler end
+
           // Error Log
           const Padding(
             padding: EdgeInsets.only(top: 10),

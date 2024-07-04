@@ -6,9 +6,9 @@ import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 
 class NewsAndRemindersSection extends StatefulWidget {
-  const NewsAndRemindersSection({super.key, required this.authController});
-
-  final AuthController authController;
+  const NewsAndRemindersSection({
+    super.key,
+  });
 
   @override
   State<NewsAndRemindersSection> createState() =>

@@ -24,11 +24,10 @@ class AuthController with ChangeNotifier {
             id: user.uid,
             listener: (user) {
               this.user = user;
+              postLoginRoutine();
               notifyListeners();
             },
           );
-          postLoginRoutine();
-          notifyListeners();
         } else {
           loggedIn = false;
           this.user = null;
@@ -45,7 +44,7 @@ class AuthController with ChangeNotifier {
     } else {
       _authService.userPostLogin();
     }
-    notifyListeners();  
+    notifyListeners();
   }
 
   Future<String> signUp({
