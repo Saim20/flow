@@ -8,7 +8,10 @@ import 'package:third_eye/src/models/member.dart';
 import 'package:third_eye/src/models/name_link.dart';
 import 'package:third_eye/src/models/process.dart';
 import 'package:third_eye/src/models/project.dart';
+import 'package:third_eye/src/models/task.dart';
 import 'package:third_eye/src/models/up_user.dart';
+
+final dataController = DataController();
 
 class DataController with ChangeNotifier {
   final FirebaseFirestore _store = FirebaseFirestore.instance;
@@ -41,6 +44,7 @@ class DataController with ChangeNotifier {
             log('Projects retrieved');
             retrieveCompanyProcesses().then((value) {
               if (value == 'success') {
+                notifyListeners();
                 log('Processes retrieved');
               } else {
                 log(value);
@@ -207,6 +211,20 @@ class DataController with ChangeNotifier {
     }
   }
 
+  Future<String> uploadTask(Task task) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('tasks')
+          .add(task.toMap());
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to upload task';
+    }
+  }
+
   Future<String> retrieveCompanyMembers() async {
     try {
       final membersCollection = await _store
@@ -218,7 +236,6 @@ class DataController with ChangeNotifier {
           members[doc.id] = Member.fromMap(doc.data(), doc.id);
         }
       }
-      notifyListeners();
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -238,7 +255,6 @@ class DataController with ChangeNotifier {
           projects[doc.id] = Project.fromMap(doc.data(), this, doc.id);
         }
       }
-      notifyListeners();
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -275,7 +291,6 @@ class DataController with ChangeNotifier {
         processes[process.id]!.stages = stages;
         return MapEntry(key, process);
       });
-      notifyListeners();
       return 'success';
     } catch (e) {
       log(e.toString());

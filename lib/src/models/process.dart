@@ -3,8 +3,8 @@ import 'package:third_eye/src/helpers/colors.dart';
 import 'package:third_eye/src/models/project.dart';
 
 class Process {
+  String? id;
   String name;
-  String id;
   List<Stage> stages;
 
   Process({

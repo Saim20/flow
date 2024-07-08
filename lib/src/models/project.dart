@@ -3,15 +3,15 @@ import 'package:third_eye/src/models/member.dart';
 import 'package:third_eye/src/models/task.dart';
 
 class Project /* Client */ {
-  String id;
-  String name;
+  String? id;
   String? processId;
   String? currentStage;
+  String? department;
   String description;
+  String name;
   List<Task> tasks;
   Member lead;
   List<Member> employees;
-  String? department;
 
   Project({
     required this.id,

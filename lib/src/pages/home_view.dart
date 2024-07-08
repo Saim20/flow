@@ -84,7 +84,7 @@ class _HomeViewState extends State<HomeView> {
 
           Padding(
             padding: EdgeInsets.symmetric(horizontal: sp),
-            child: NewsAndRemindersSection(),
+            child: const NewsAndRemindersSection(),
           ),
           //News & Reminder end
 
@@ -105,7 +105,7 @@ class _HomeViewState extends State<HomeView> {
           const SizedBox(height: 10),
           Padding(
             padding: EdgeInsets.fromLTRB(sp, 0, sp, sp),
-            child: ErrorDetector(),
+            child: const ErrorDetector(),
           ),
           // Error Log end
         ],

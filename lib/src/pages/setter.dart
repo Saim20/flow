@@ -1,7 +1,6 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:third_eye/main.dart';
+import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 
 import 'package:third_eye/src/pages/home_view.dart';
 import 'package:third_eye/src/pages/login_view.dart';

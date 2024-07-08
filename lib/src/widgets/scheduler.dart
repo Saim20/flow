@@ -1,9 +1,8 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/main.dart';
 import 'package:third_eye/src/controllers/data/data.dart';
+import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/models/process.dart';
 import 'package:third_eye/src/models/project.dart';
@@ -23,6 +22,7 @@ class Scheduler extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // TODO add a button to add a project
                 ...(dataController.projects.values.where((project) {
                   return project.processId == null;
                 }).toList())
@@ -34,6 +34,7 @@ class Scheduler extends StatelessWidget {
                 const SizedBox(
                   height: 20,
                 ),
+                // TODO add a button to add a process
                 ...dataController.processes.values.map(
                   (process) {
                     return Column(
