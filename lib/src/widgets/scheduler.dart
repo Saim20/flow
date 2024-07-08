@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/main.dart';
+import 'package:third_eye/src/controllers/data/data.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/models/process.dart';
 import 'package:third_eye/src/models/project.dart';
@@ -39,7 +40,7 @@ class Scheduler extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 40),
+                          padding: EdgeInsets.symmetric(horizontal: sp),
                           child: Text(
                             process.name,
                             style: const TextStyle(
@@ -53,8 +54,8 @@ class Scheduler extends StatelessWidget {
                           child: ListView(
                             scrollDirection: Axis.horizontal,
                             children: [
-                              const SizedBox(
-                                width: 40,
+                              SizedBox(
+                                width: sp,
                               ),
                               ...process.stages.map(
                                 (stage) => StageCard(
@@ -87,7 +88,7 @@ class ProjectsDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20, left: 40, right: 40),
+      padding: const EdgeInsets.only(bottom: 20, left: 30, right: 30),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

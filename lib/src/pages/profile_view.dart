@@ -24,7 +24,7 @@ class _ProfileViewState extends State<ProfileView> {
                     child: CircularProgressIndicator(),
                   )
                 : Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 40),
+                    padding: const EdgeInsets.symmetric(horizontal: 30),
                     child: ListView(
                       children: [
                         Column(

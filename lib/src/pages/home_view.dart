@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/main.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/controllers/data/data.dart';
 import 'package:third_eye/src/widgets/scheduler.dart';
 import 'package:third_eye/src/samples.dart';
 import 'package:third_eye/src/widgets/error_detector.dart';
@@ -43,8 +43,8 @@ class _HomeViewState extends State<HomeView> {
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
               children: [
-                const SizedBox(
-                  width: 40,
+                SizedBox(
+                  width: sp,
                 ),
                 // TODO Replace with real data
                 ...sampleDashboardCards,
@@ -67,8 +67,8 @@ class _HomeViewState extends State<HomeView> {
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
               children: [
-                const SizedBox(
-                  width: 40,
+                SizedBox(
+                  width: sp,
                 ),
                 // TODO Replace with real data
                 ...sampleAnalysisCards,
@@ -82,8 +82,8 @@ class _HomeViewState extends State<HomeView> {
           ),
           const SizedBox(height: 10),
 
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 40),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: sp),
             child: NewsAndRemindersSection(),
           ),
           //News & Reminder end
@@ -103,8 +103,8 @@ class _HomeViewState extends State<HomeView> {
             child: SectionHeader(title: 'Error Detector'),
           ),
           const SizedBox(height: 10),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(40, 0, 40, 40),
+          Padding(
+            padding: EdgeInsets.fromLTRB(sp, 0, sp, sp),
             child: ErrorDetector(),
           ),
           // Error Log end

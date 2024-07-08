@@ -33,7 +33,7 @@ class Project /* Client */ {
       'members': employees.map((e) => e.id).toList(),
       'department': department,
       'tasks': tasks.map((e) => e.toMap()).toList(),
-      'processtd': processId,
+      'processId': processId,
       'currentStage': currentStage,
     };
   }

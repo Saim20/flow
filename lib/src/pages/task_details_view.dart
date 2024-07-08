@@ -4,68 +4,9 @@ import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/models/comment.dart';
 import 'package:third_eye/src/models/member.dart';
 import 'package:third_eye/src/models/task.dart';
-import 'package:third_eye/src/widgets/task_details_card.dart';
 import 'package:third_eye/src/theme.dart';
 
 enum Status { notStarted, inProgress, completed }
-
-class TaskView extends StatelessWidget {
-  const TaskView({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40),
-      child: Column(
-        children: [
-          ProjectSchedulerCard(
-            taskName: "Insert Task Name",
-            projectName: "Third-Eye Product Launch",
-            dept: "Marketing",
-            date: DateTime(2024, 6, 11),
-            status: "Not Started",
-            priority: 1,
-            assignedUsers: const [
-              "Ashraful Islam",
-              "Zarif Alam",
-              "Rashid Hossain",
-              "Alamin Kabir",
-              "Shariful Islam"
-            ],
-          ),
-          ProjectSchedulerCard(
-            taskName: "Insert Task Name",
-            projectName: "Business Development",
-            dept: "Sales",
-            date: DateTime(2024, 1, 1),
-            status: "Not Started",
-            priority: 2,
-            assignedUsers: const [
-              "Rashid Hossain",
-              "Alamin Kabir",
-              "Shariful Islam"
-            ],
-          ),
-          ProjectSchedulerCard(
-            taskName: "Insert Task Name",
-            projectName: "Analytics Integration",
-            dept: "Accounting",
-            date: DateTime(2024, 11, 1),
-            status: "Not Started",
-            priority: 3,
-            assignedUsers: const [
-              "Zarif Alam",
-              "Rashid Hossain",
-              "Alamin Kabir"
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 class TaskViewPage extends StatelessWidget {
   const TaskViewPage({
@@ -86,46 +27,60 @@ class TaskViewPage extends StatelessWidget {
         children: [
           Expanded(
             child: SingleChildScrollView(
-              child: Column(children: [
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Row(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('Task 1', //TODO eta kemne nibe jani na
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 20)),
+                        Text(
+                          task.name,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          ),
+                        ),
                         Row(
                           children: [
-                            const Text('Status: ',
-                                style: TextStyle(
-                                    fontWeight: FontWeight.bold, fontSize: 20)),
+                            const Text(
+                              'Status: ',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 20,
+                              ),
+                            ),
                             //red circle
                             Container(
                               width: 20,
                               height: 20,
                               decoration: const BoxDecoration(
-                                  shape: BoxShape.circle, color: Colors.red),
+                                shape: BoxShape.circle,
+                                color: Colors.red,
+                              ),
                             ),
                           ],
                         ),
-                      ]),
-                ),
-                ProjectDetailsCard(
-                  task: task,
-                ),
-                const SizedBox(height: 20),
-                CommentCard(
-                  comment: Comment(
-                    commenter: Member(
+                      ],
+                    ),
+                  ),
+                  TaskDetailsCard(
+                    task: task,
+                  ),
+                  const SizedBox(height: 20),
+                  CommentCard(
+                    comment: Comment(
+                      commenter: Member(
                         name: 'Ashraful Islam',
                         email: 'saim.29@outlook.com',
-                        id: ''),
-                    comment: 'This is a comment',
-                    time: DateTime.now(),
+                        id: '',
+                      ),
+                      comment: 'This is a comment',
+                      time: DateTime.now(),
+                    ),
                   ),
-                ),
-              ]),
+                ],
+              ),
             ),
           ),
           const TaskViewButtons()
@@ -182,16 +137,17 @@ class CommentCard extends StatelessWidget {
   }
 }
 
-class ProjectDetailsCard extends StatelessWidget {
-  const ProjectDetailsCard({super.key, required this.task});
+class TaskDetailsCard extends StatelessWidget {
+  const TaskDetailsCard({super.key, required this.task});
 
   final Task task;
 
   @override
   Widget build(BuildContext context) {
-    TextStyle sectionTextStyle = const TextStyle(fontWeight: FontWeight.bold);
+    TextStyle sectionTextStyle =
+        TextStyle(color: Theme.of(context).colorScheme.onPrimary);
     return Card(
-      color: const Color.fromARGB(255, 227, 243, 255),
+      color: vibrantBlue,
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -203,7 +159,10 @@ class ProjectDetailsCard extends StatelessWidget {
                   'Task: ',
                   style: sectionTextStyle,
                 ),
-                Text(task.name),
+                Text(
+                  task.name,
+                  style: sectionTextStyle,
+                ),
                 Expanded(child: Container()),
                 PriorityIndicator(priority: task.priority.index)
               ],
@@ -221,6 +180,7 @@ class ProjectDetailsCard extends StatelessWidget {
                         ),
                         Text(
                           dateTimeToFormattedString(task.deadline),
+                          style: sectionTextStyle,
                         ),
                       ],
                     ),
@@ -240,8 +200,8 @@ class ProjectDetailsCard extends StatelessWidget {
                           task.completed ? 'Completed' : 'Not Completed',
                           style: TextStyle(
                               color: task.completed
-                                  ? Colors.green
-                                  : Colors.red.shade800),
+                                  ? Colors.green.shade200
+                                  : Colors.red.shade200),
                         ),
                       ],
                     ),
@@ -274,11 +234,8 @@ class ProjectDetailsCard extends StatelessWidget {
               width: double.infinity,
               margin: const EdgeInsets.only(top: 10),
               decoration: BoxDecoration(
-                border: Border.all(
-                    color: Colors.grey.shade800,
-                    width: 2,
-                    style: BorderStyle.solid),
                 borderRadius: BorderRadius.circular(15),
+                color: Theme.of(context).cardColor,
               ), //a rounded rectangle border only
               child: Padding(
                 padding: const EdgeInsets.all(20),
@@ -321,8 +278,7 @@ class TaskViewButtons extends StatelessWidget {
                     });
               },
               style: customElevatedButtonTheme.copyWith(
-                minimumSize:
-                    const WidgetStatePropertyAll(Size.fromHeight(60)),
+                minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.grey.shade800,
                 ),
@@ -343,8 +299,7 @@ class TaskViewButtons extends StatelessWidget {
                     });
               },
               style: customElevatedButtonTheme.copyWith(
-                minimumSize:
-                    const WidgetStatePropertyAll(Size.fromHeight(60)),
+                minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.grey.shade600,
                 ),
@@ -361,8 +316,7 @@ class TaskViewButtons extends StatelessWidget {
                 //TODO add comment page
               },
               style: customElevatedButtonTheme.copyWith(
-                minimumSize:
-                    const WidgetStatePropertyAll(Size.fromHeight(60)),
+                minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.grey.shade400,
                 ),
@@ -414,28 +368,10 @@ class UserHandle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: ElevatedButton(
-        onPressed: () {
-          //TODO: go to user profile
-        },
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.white,
-          minimumSize: const Size(0, 0),
-        ), //TODO make button style
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.person,
-              color: Colors.blue.shade200,
-            ),
-            const SizedBox(width: 5),
-            Text(
-              member.name,
-              style: TextStyle(color: textColor),
-            ),
-          ],
-        ),
+      child: Chip(
+        label: Text(member.name),
+        color: WidgetStatePropertyAll(Theme.of(context).colorScheme.primary),
+        labelStyle: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
       ),
     );
   }

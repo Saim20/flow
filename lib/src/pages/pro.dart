@@ -11,7 +11,7 @@ class ProView extends StatelessWidget {
       children: [
         Center(
             child: Padding(
-          padding: const EdgeInsets.all(40),
+          padding: const EdgeInsets.all(30),
           child: Image.asset(
             'assets/images/pro_bg.png',
             fit: BoxFit.cover,

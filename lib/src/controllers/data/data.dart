@@ -4,6 +4,8 @@ import 'package:third_eye/src/pages/entries_view.dart';
 import 'package:third_eye/src/pages/reports_view.dart';
 import 'package:third_eye/src/pages/setter.dart';
 
+double sp = 30;
+
 List<Map<String, IconData>> destinationsData = [
   {
     'Home': Icons.home_outlined,
