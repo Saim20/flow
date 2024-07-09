@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_launcher_icons/main.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/controllers/data/data.dart';
+import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/widgets/scheduler.dart';
 import 'package:third_eye/src/samples.dart';
 import 'package:third_eye/src/widgets/error_detector.dart';
@@ -44,7 +46,7 @@ class _HomeViewState extends State<HomeView> {
               scrollDirection: Axis.horizontal,
               children: [
                 SizedBox(
-                  width: sp,
+                  width: defaultPadding30,
                 ),
                 // TODO Replace with real data
                 ...sampleDashboardCards,
@@ -68,30 +70,50 @@ class _HomeViewState extends State<HomeView> {
               scrollDirection: Axis.horizontal,
               children: [
                 SizedBox(
-                  width: sp,
+                  width: defaultPadding30,
                 ),
                 // TODO Replace with real data
                 ...sampleAnalysisCards,
               ],
             ),
           ),
+          const SizedBox(
+            height: 10,
+          ),
           //Analysis Cards end
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: SectionHeader(title: 'News & Reminders'),
+          Padding(
+            padding: EdgeInsets.only(right: defaultPadding30),
+            child: const Row(
+              children: [
+                SectionHeader(title: 'News & Reminders'),
+                Spacer(),
+                //TODO: Add News if manager
+                NewsEditButtons()
+              ],
+            ),
           ),
           const SizedBox(height: 10),
 
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: sp),
+            padding: EdgeInsets.symmetric(horizontal: defaultPadding30),
             child: const NewsAndRemindersSection(),
           ),
           //News & Reminder end
-
+          const SizedBox(height: 20),
           // Project Scheduler
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: SectionHeader(title: 'Project Scheduler'),
+          Padding(
+            padding: EdgeInsets.only(right: defaultPadding30),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const SectionHeader(title: 'Project Scheduler'),
+                ElevatedButton.icon(
+                  onPressed: () {},
+                  icon: const Icon(Icons.add),
+                  label: const Text('Add Process'),
+                )
+              ],
+            ),
           ),
           const SizedBox(height: 10),
           const Scheduler(),

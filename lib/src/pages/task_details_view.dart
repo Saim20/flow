@@ -277,7 +277,7 @@ class TaskViewButtons extends StatelessWidget {
                       return const Center(child: UpdateStatusCard());
                     });
               },
-              style: customElevatedButtonTheme.copyWith(
+              style: customElevatedButtonStyle.copyWith(
                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.grey.shade800,
@@ -298,7 +298,7 @@ class TaskViewButtons extends StatelessWidget {
                       return const Center(child: RaiseIssueCard());
                     });
               },
-              style: customElevatedButtonTheme.copyWith(
+              style: customElevatedButtonStyle.copyWith(
                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.grey.shade600,
@@ -315,7 +315,7 @@ class TaskViewButtons extends StatelessWidget {
               onPressed: () {
                 //TODO add comment page
               },
-              style: customElevatedButtonTheme.copyWith(
+              style: customElevatedButtonStyle.copyWith(
                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.grey.shade400,

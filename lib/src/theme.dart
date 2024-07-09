@@ -37,13 +37,13 @@ InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
 //   ),
 // );
 
-ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
-  style: ButtonStyle(
-    minimumSize: WidgetStateProperty.all(const Size.fromHeight(60)),
-    backgroundColor: WidgetStateProperty.all(buttonColor),
-    foregroundColor: WidgetStatePropertyAll(textColor),
-  ),
-);
+// ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
+//   style: ButtonStyle(
+//     minimumSize: WidgetStateProperty.all(const Size.fromHeight(60)),
+//     backgroundColor: WidgetStateProperty.all(buttonColor),
+//     foregroundColor: WidgetStatePropertyAll(textColor),
+//   ),
+// );
 
 TextButtonThemeData textButtonTheme = TextButtonThemeData(
   style: ButtonStyle(
@@ -80,7 +80,7 @@ ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
   fontFamily: 'Inter',
   inputDecorationTheme: inputDecorationTheme,
-  elevatedButtonTheme: elevatedButtonTheme,
+  //elevatedButtonTheme: elevatedButtonTheme,
   textButtonTheme: textButtonTheme,
   progressIndicatorTheme: progressIndicatorTheme,
   bottomNavigationBarTheme: bottomNavigationBarTheme,

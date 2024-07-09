@@ -4,6 +4,31 @@ import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 
+class NewsEditButtons extends StatelessWidget {
+  const NewsEditButtons({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.add_circle),
+        ),
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.edit),
+        ),
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.delete),
+        ),
+      ],
+    );
+  }
+}
 class NewsAndRemindersSection extends StatefulWidget {
   const NewsAndRemindersSection({
     super.key,
@@ -157,7 +182,7 @@ class NewsButtons extends StatelessWidget {
               onPressed: () {
                 //TODO: Add News
               },
-              style: customElevatedButtonTheme.copyWith(
+              style: customElevatedButtonStyle.copyWith(
                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.blue.shade900,
@@ -172,7 +197,7 @@ class NewsButtons extends StatelessWidget {
             const SizedBox(height: 10),
             ElevatedButton(
               onPressed: () {},
-              style: customElevatedButtonTheme.copyWith(
+              style: customElevatedButtonStyle.copyWith(
                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.blue.shade800,
@@ -187,7 +212,7 @@ class NewsButtons extends StatelessWidget {
             const SizedBox(height: 10),
             ElevatedButton(
               onPressed: () {},
-              style: customElevatedButtonTheme.copyWith(
+              style: customElevatedButtonStyle.copyWith(
                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
                 backgroundColor: WidgetStatePropertyAll(
                   Colors.blue.shade600,

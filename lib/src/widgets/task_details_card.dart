@@ -143,7 +143,7 @@ class ProjectSchedulerCard extends StatelessWidget {
                       GoRouter.of(context)
                           .push(TaskViewPage.routeName, extra: taskName);
                     },
-                    style: customElevatedButtonTheme.copyWith(
+                    style: customElevatedButtonStyle.copyWith(
                       minimumSize:
                           const WidgetStatePropertyAll(Size.fromHeight(60)),
                       backgroundColor: WidgetStatePropertyAll(
@@ -163,7 +163,7 @@ class ProjectSchedulerCard extends StatelessWidget {
                       GoRouter.of(context)
                           .push(TaskViewPage.routeName, extra: taskName);
                     },
-                    style: customElevatedButtonTheme.copyWith(
+                    style: customElevatedButtonStyle.copyWith(
                       minimumSize:
                           const WidgetStatePropertyAll(Size.fromHeight(60)),
                       backgroundColor: WidgetStatePropertyAll(
@@ -183,7 +183,7 @@ class ProjectSchedulerCard extends StatelessWidget {
                       GoRouter.of(context)
                           .push(TaskViewPage.routeName, extra: taskName);
                     },
-                    style: customElevatedButtonTheme.copyWith(
+                    style: customElevatedButtonStyle.copyWith(
                       minimumSize:
                           const WidgetStatePropertyAll(Size.fromHeight(60)),
                       backgroundColor: WidgetStatePropertyAll(

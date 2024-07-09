@@ -106,7 +106,7 @@ class _EntriesViewState extends State<EntriesView> {
                   flex: 3,
                   child: ElevatedButton(
                     onPressed: () {},
-                    style: customElevatedButtonTheme,
+                    style: customElevatedButtonStyle,
                     child: const Text('Submit'),
                   ),
                 ),

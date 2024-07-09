@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/src/controllers/data/data.dart';
@@ -23,18 +22,6 @@ class Scheduler extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // TODO add a button to add a project
-                ...(dataController.projects.values.where((project) {
-                  return project.processId == null;
-                }).toList())
-                    .map((project) {
-                  return ProjectsDetails(
-                    project: project,
-                  );
-                }),
-                const SizedBox(
-                  height: 20,
-                ),
-                // TODO add a button to add a process
                 ...dataController.processes.values.map(
                   (process) {
                     return Column(
@@ -42,18 +29,26 @@ class Scheduler extends StatelessWidget {
                       children: [
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: sp),
-                          child: Text(
-                            process.name,
-                            style: const TextStyle(
-                              fontSize: 25,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          child: Row(
+                            children: [
+                              Text(
+                                process.name,
+                                style: const TextStyle(
+                                  fontSize: 25,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              //TODO if manager
+                              const Spacer(),
+                              ProcessButtons(),
+                            ],
                           ),
                         ),
                         SizedBox(
                           height: 350,
                           child: ListView(
                             scrollDirection: Axis.horizontal,
+                            physics: const BouncingScrollPhysics(),
                             children: [
                               SizedBox(
                                 width: sp,
@@ -71,9 +66,47 @@ class Scheduler extends StatelessWidget {
                     );
                   },
                 ),
+                // TODO add a button to add a process
+                const SizedBox(
+                  height: 20,
+                ),
+                ...(dataController.projects.values.where((project) {
+                  return project.processId == null;
+                }).toList())
+                    .map((project) {
+                  return ProjectsDetails(
+                    project: project,
+                  );
+                }),
               ],
             );
           }),
+    );
+  }
+}
+
+class ProcessButtons extends StatelessWidget {
+  const ProcessButtons({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.add_circle),
+        ),
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.edit),
+        ),
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.delete),
+        ),
+      ],
     );
   }
 }

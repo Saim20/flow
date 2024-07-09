@@ -7,6 +7,7 @@ import 'package:third_eye/src/helpers/image_error_builder.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/helpers/result_processor.dart';
+import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/helpers/validators.dart';
 import 'package:third_eye/src/pages/forgot_password_view.dart';
 import 'package:third_eye/src/pages/sign_up_view.dart';
@@ -141,6 +142,7 @@ class _LoginViewState extends State<LoginView> {
                         LoadingButton(
                           onPressed: login,
                           child: const Text('Sign in'),
+                          style: defaultElevatedButtonStyle,
                         ),
                         const SizedBox(
                           height: 10,
@@ -150,9 +152,11 @@ class _LoginViewState extends State<LoginView> {
                           onPressed: () {
                             authController.signInWithGoogle();
                           },
-                          style: const ButtonStyle(
-                              backgroundColor:
-                                  MaterialStatePropertyAll(Colors.white)),
+                          style: defaultElevatedButtonStyle.copyWith(
+                            backgroundColor: MaterialStateProperty.all(
+                              Colors.white
+                            ),
+                          ),
                           icon: Image.asset(
                             'assets/images/google.png',
                             height: 35,
