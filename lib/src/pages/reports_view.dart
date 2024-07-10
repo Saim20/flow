@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/controllers/data/data_controller.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
+import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/section_header.dart';
 import 'package:third_eye/src/widgets/text_field_button.dart';
@@ -159,6 +160,7 @@ class _ReportsViewState extends State<ReportsView> {
         Padding(
           padding: edgeInsets,
           child: ElevatedButton(
+            style: defaultBlueElevatedButtonStyle,
             onPressed: () async {
               final url = await dataController.getReportUrl(
                 selectedReport,

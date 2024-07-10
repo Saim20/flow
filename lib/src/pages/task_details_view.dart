@@ -144,10 +144,9 @@ class TaskDetailsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    TextStyle sectionTextStyle =
-        TextStyle(color: Theme.of(context).colorScheme.onPrimary);
+   
     return Card(
-      color: vibrantBlue,
+      color: textFieldColor,
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -157,11 +156,10 @@ class TaskDetailsCard extends StatelessWidget {
               children: [
                 Text(
                   'Task: ',
-                  style: sectionTextStyle,
+                 
                 ),
                 Text(
                   task.name,
-                  style: sectionTextStyle,
                 ),
                 Expanded(child: Container()),
                 PriorityIndicator(priority: task.priority.index)
@@ -176,11 +174,9 @@ class TaskDetailsCard extends StatelessWidget {
                       children: [
                         Text(
                           'Deadline: ',
-                          style: sectionTextStyle,
                         ),
                         Text(
                           dateTimeToFormattedString(task.deadline),
-                          style: sectionTextStyle,
                         ),
                       ],
                     ),
@@ -194,7 +190,7 @@ class TaskDetailsCard extends StatelessWidget {
                       children: [
                         Text(
                           'Status: ',
-                          style: sectionTextStyle,
+                          
                         ),
                         Text(
                           task.completed ? 'Completed' : 'Not Completed',
@@ -215,7 +211,7 @@ class TaskDetailsCard extends StatelessWidget {
               children: [
                 Text(
                   'Assigned: ',
-                  style: sectionTextStyle,
+                  
                 ),
                 Expanded(
                   child: Wrap(
@@ -410,6 +406,7 @@ class RaiseIssueCard extends StatelessWidget {
                   style: TextStyle(fontSize: 18, color: Colors.white)),
               const SizedBox(height: 20),
               ElevatedButton(
+                  style: defaultElevatedButtonStyle,
                   onPressed: () {
                     Navigator.pop(context);
                   },
@@ -524,6 +521,7 @@ class _UpdateStatusCardState extends State<UpdateStatusCard> {
                 ),
                 const SizedBox(height: 20),
                 ElevatedButton(
+                    style: defaultElevatedButtonStyle,
                     onPressed: () {
                       Navigator.pop(context);
                     },

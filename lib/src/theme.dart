@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 //Color colorSchemeSeed = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
+Color darkBlue = const Color.fromARGB(255, 25, 45, 70);
 Color colorSchemeSeed = Colors.blue;
 Color buttonColor = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
 Color textButtonColor = const Color.fromARGB(255, 0xff, 0xab, 0x2c);
