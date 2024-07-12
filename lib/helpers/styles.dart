@@ -25,13 +25,13 @@ double defaultPadding30 = 30;
 double defaultPadding10 = 10;
 
 TextStyle defaultHeadingStyle = const TextStyle(
-  fontSize: 25,
+  fontSize: 20,
   color: Colors.black,
   fontWeight: FontWeight.bold,
 );
 
 TextStyle blueHeadingStyle = TextStyle(
-  fontSize: 25,
+  fontSize: 20,
   color: textColor,
   fontWeight: FontWeight.bold,
 );
