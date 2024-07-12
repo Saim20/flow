@@ -1,14 +1,8 @@
 
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/controllers/auth_controller.dart';
-import 'package:third_eye/src/models/member.dart';
-import 'package:third_eye/src/models/task.dart';
+import 'package:third_eye/controllers/auth_controller.dart';
 
-import 'package:third_eye/src/pages/home_view.dart';
-import 'package:third_eye/src/pages/login_view.dart';
 import 'package:third_eye/src/pages/process_view.dart';
-import 'package:third_eye/src/pages/task_details_view.dart';
-import 'package:third_eye/src/widgets/loading_screen.dart';
 
 class Setter extends StatefulWidget {
   const Setter({
@@ -47,7 +41,7 @@ class _SetterState extends State<Setter> {
     //     authController: authController,
     //   );
     // }
-    return ProcessView();
+    return const ProcessView();
   //  return TaskViewPage(task: Task(name: 'Task 1' , description: 'Task 1', id: '1' ,assignees: List<Member>.empty(), deadline: DateTime.now()),);
   }
 

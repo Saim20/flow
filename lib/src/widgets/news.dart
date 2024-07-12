@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/controllers/auth_controller.dart';
-import 'package:third_eye/src/helpers/responsiveness.dart';
+import 'package:third_eye/controllers/auth_controller.dart';
+import 'package:third_eye/helpers/responsiveness.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/theme.dart';
 

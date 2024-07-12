@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_launcher_icons/main.dart';
-import 'package:third_eye/src/controllers/auth_controller.dart';
-import 'package:third_eye/src/controllers/data.dart';
+import 'package:third_eye/controllers/auth_controller.dart';
+import 'package:third_eye/controllers/data.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/widgets/scheduler.dart';
 import 'package:third_eye/src/samples.dart';

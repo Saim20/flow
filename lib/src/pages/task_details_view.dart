@@ -5,7 +5,6 @@ import 'package:third_eye/src/models/comment.dart';
 import 'package:third_eye/src/models/member.dart';
 import 'package:third_eye/src/models/task.dart';
 import 'package:third_eye/src/theme.dart';
-import 'package:third_eye/src/widgets/scheduler.dart';
 
 enum Status { notStarted, inProgress, completed }
 
@@ -156,7 +155,7 @@ class TaskDetailsCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text(
+                const Text(
                   'Task: ',
                  
                 ),
@@ -174,7 +173,7 @@ class TaskDetailsCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
+                        const Text(
                           'Deadline: ',
                         ),
                         Text(
@@ -190,7 +189,7 @@ class TaskDetailsCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
+                        const Text(
                           'Status: ',
                           
                         ),
@@ -211,7 +210,7 @@ class TaskDetailsCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                const Text(
                   'Assigned: ',
                   
                 ),

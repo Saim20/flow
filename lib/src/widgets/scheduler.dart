@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/data.dart';
-import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/controllers/data.dart';
+import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
-import 'package:third_eye/src/models/process.dart';
+import 'package:third_eye/models/process.dart';
 import 'package:third_eye/src/models/project.dart';
-import 'package:third_eye/src/models/task.dart';
-import 'package:third_eye/src/pages/task_details_view.dart';
+import 'package:third_eye/models/task.dart';
+import 'package:third_eye/pages/task_details_view.dart';
 
 class Scheduler extends StatelessWidget {
   const Scheduler({super.key});
@@ -40,7 +40,7 @@ class Scheduler extends StatelessWidget {
                               ),
                               //TODO if manager
                               const Spacer(),
-                              ProcessButtons(),
+                              const ProcessButtons(),
                             ],
                           ),
                         ),

@@ -1,4 +1,4 @@
-import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/src/models/member.dart';
 
 class Comment {

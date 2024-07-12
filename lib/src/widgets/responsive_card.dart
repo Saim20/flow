@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/helpers/responsiveness.dart';
+import 'package:third_eye/helpers/responsiveness.dart';
 import 'package:third_eye/src/theme.dart';
 
 class ResponsiveCard extends StatelessWidget {

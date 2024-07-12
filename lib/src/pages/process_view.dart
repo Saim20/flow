@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/helpers/styles.dart';
-import 'package:third_eye/src/models/process.dart';
 import 'package:third_eye/src/theme.dart';
 
 class ProcessView extends StatefulWidget {
@@ -64,7 +63,7 @@ class _ProcessViewState extends State<ProcessView> {
             ],
           ),
           const SizedBox(height: 20),
-          ProjectFormCard(),
+          const ProjectFormCard(),
         ],
       ),
     );
@@ -88,7 +87,7 @@ class _ProjectFormCardState extends State<ProjectFormCard> {
     return Card(
       color: textFieldColor,
       child: Padding(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -96,9 +95,9 @@ class _ProjectFormCardState extends State<ProjectFormCard> {
               children: [
                 Text('Company Name:', style: boldTextStyle),
                 const SizedBox(width: 10),
-                Expanded(
+                const Expanded(
                   child: TextField(
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       hintText: 'Enter company name',
                     ),
                   ),
@@ -228,10 +227,10 @@ class _ProjectFormCardState extends State<ProjectFormCard> {
                         children: [
                           Text('Deadline:', style: boldTextStyle),
                           const SizedBox(width: 10),
-                          SizedBox(
+                          const SizedBox(
                             width: 180,
                             child: TextField(
-                              decoration: const InputDecoration(
+                              decoration: InputDecoration(
                                 hintText: 'Enter deadline',
                               ),
                             ),
@@ -244,7 +243,7 @@ class _ProjectFormCardState extends State<ProjectFormCard> {
               Text('Assignees:', style: boldTextStyle),
               const SizedBox(width: 10),
               ElevatedButton.icon(
-                  onPressed: () {}, icon: Icon(Icons.add), label: Text('Add')),
+                  onPressed: () {}, icon: const Icon(Icons.add), label: const Text('Add')),
             ]),
             const SizedBox(height: 10),
             Container(
@@ -256,7 +255,7 @@ class _ProjectFormCardState extends State<ProjectFormCard> {
                   width: 2.0, // specify the width of the stroke
                 ),
               ),
-              child: SizedBox(
+              child: const SizedBox(
                 height: 200,
                 child: Padding(
                   padding: EdgeInsets.all(10),

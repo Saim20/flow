@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
-import 'package:third_eye/src/helpers/number_formatter.dart';
+import 'package:third_eye/helpers/number_formatter.dart';
 
 class DashboardCard extends StatelessWidget {
   const DashboardCard({

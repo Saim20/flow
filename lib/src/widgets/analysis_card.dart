@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/src/helpers/date_time_helpers.dart';
+import 'package:third_eye/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/theme.dart';
 
 enum AnalysisIndicatorType { good, bad, medium }
