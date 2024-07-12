@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/models/task.dart';
+import 'package:third_eye/pages/create_process_view.dart';
 import 'package:third_eye/pages/pro.dart';
 import 'package:third_eye/pages/account_entry_view.dart';
 import 'package:third_eye/pages/entries_view.dart';
@@ -30,29 +31,25 @@ class AppRouter {
             GoRoute(
               path: Setter.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
-                child: Setter(
-                ),
+                child: Setter(),
               ),
             ),
             GoRoute(
               path: ProfileView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
-                child: ProfileView(
-                ),
+                child: ProfileView(),
               ),
             ),
             GoRoute(
               path: EntriesView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
-                child: EntriesView(
-                ),
+                child: EntriesView(),
               ),
             ),
             GoRoute(
               path: ReportsView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
-                child: ReportsView(
-                ),
+                child: ReportsView(),
               ),
             ),
             GoRoute(
@@ -64,8 +61,7 @@ class AppRouter {
             GoRoute(
               path: SignUpView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
-                child: SignUpView(
-                ),
+                child: SignUpView(),
               ),
             ),
             GoRoute(
@@ -78,8 +74,8 @@ class AppRouter {
               path: AccountEntryView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
                 child: AccountEntryView(
-                    data: state.extra as Map<String, String>,
-                    ),
+                  data: state.extra as Map<String, String>,
+                ),
               ),
             ),
             GoRoute(
@@ -88,6 +84,12 @@ class AppRouter {
                 child: TaskViewPage(
                   task: state.extra as Task,
                 ),
+              ),
+            ),
+            GoRoute(
+              path: CreateProcessView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: CreateProcessView(),
               ),
             ),
           ],

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/auth_controller.dart';
 import 'package:third_eye/controllers/data.dart';
 import 'package:third_eye/helpers/styles.dart';
+import 'package:third_eye/pages/create_process_view.dart';
 import 'package:third_eye/widgets/scheduler.dart';
 import 'package:third_eye/samples.dart';
 import 'package:third_eye/widgets/error_detector.dart';
@@ -107,7 +109,9 @@ class _HomeViewState extends State<HomeView> {
               children: [
                 const SectionHeader(title: 'Project Scheduler'),
                 ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.push(CreateProcessView.routeName);
+                  },
                   icon: const Icon(Icons.add),
                   label: const Text('Add Process'),
                 )

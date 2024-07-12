@@ -6,6 +6,8 @@ import 'package:third_eye/theme.dart';
 class CreateProcessView extends StatefulWidget {
   const CreateProcessView({super.key});
 
+  static const routeName = '/create_process';
+
   @override
   State<CreateProcessView> createState() => _CreateProcessViewState();
 }
@@ -149,6 +151,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
             ),
             const SizedBox(height: 20),
             ElevatedButton(
+              style: defaultBlueElevatedButtonStyle,
               onPressed: () {
                 if (formKey.currentState!.validate()) {
                   // Save process
