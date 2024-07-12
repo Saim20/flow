@@ -1,0 +1,178 @@
+import 'package:flutter/material.dart';
+import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/helpers/date_time_helpers.dart';
+import 'package:third_eye/helpers/styles.dart';
+import 'package:third_eye/theme.dart';
+import 'package:third_eye/widgets/section_header.dart';
+import 'package:third_eye/widgets/text_field_button.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class ReportsView extends StatefulWidget {
+  const ReportsView({
+    super.key,
+  });
+
+  static const String routeName = '/list';
+
+  @override
+  State<ReportsView> createState() => _ReportsViewState();
+}
+
+class _ReportsViewState extends State<ReportsView> {
+  String selectedMonth = monthName(getLastMonthNumber(DateTime.now().month));
+  String selectedReport = 'Income Statement';
+
+  List<String> analyzedTables = [
+    'Raw Materials Inventory',
+    'Finished Goods Inventory',
+    'Receivables Balance (Client-wise)',
+    'Client wise Sales',
+    'Region wise Sales',
+    'Product wise Sales',
+  ];
+
+  List<String> reports = [
+    'Income Statement',
+    'Cashflow Statement',
+    'Inventory Report',
+    'Suppliers Due Report',
+    'Receivables Report',
+  ];
+
+  List<String> months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    const edgeInsets = EdgeInsets.fromLTRB(40, 10, 40, 0);
+    return ListView(
+      children: [
+        Padding(
+          padding: edgeInsets,
+          child: Text(
+            'Let Data Maximize Your Profits!',
+            style: TextStyle(
+              fontSize: 30,
+              color: vibrantBlue,
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.only(top: 10),
+          child: SectionHeader(title: 'Analyzed Tables'),
+        ),
+        ...analyzedTables.map(
+          (e) => Padding(
+            padding: edgeInsets,
+            child: TextFieldButton(
+              label: e,
+            ),
+          ),
+        ),
+        const Padding(
+          padding: EdgeInsets.only(top: 10),
+          child: SectionHeader(title: 'Reports'),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 40),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(top: 10),
+                      child: Text(
+                        'Select your report',
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: DropdownButtonFormField<String>(
+                        items: [
+                          ...reports.map(
+                            (e) => DropdownMenuItem(
+                              value: e,
+                              child: Text(e),
+                            ),
+                          ),
+                        ],
+                        value: selectedReport,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedReport = value!;
+                          });
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 20),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(top: 10),
+                      child: Text(
+                        'Select the month & year',
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 10),
+                      child: DropdownButtonFormField<String>(
+                        items: [
+                          ...months.map(
+                            (e) => DropdownMenuItem(
+                              value: e,
+                              child: Text(e),
+                            ),
+                          ),
+                        ],
+                        value: selectedMonth,
+                        onChanged: (value) {
+                          setState(() {
+                            selectedMonth = value!;
+                          });
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: edgeInsets,
+          child: ElevatedButton(
+            style: defaultBlueElevatedButtonStyle,
+            onPressed: () async {
+              final url = await dataController.getReportUrl(
+                selectedReport,
+                selectedMonth,
+              );
+              await launchUrl(Uri.parse(url));
+            },
+            child: const Text('Download Report'),
+          ),
+        ),
+        const SizedBox(height: 10),
+      ],
+    );
+  }
+}
