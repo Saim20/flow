@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/models/comment.dart';
 import 'package:third_eye/src/models/daily_account.dart';
 import 'package:third_eye/src/models/member.dart';
 import 'package:third_eye/src/models/name_link.dart';
@@ -21,6 +22,7 @@ class DataController with ChangeNotifier {
   AuthController? _authController;
 
   Map<String, Member> members = {};
+  Map<String, Task> tasks = {};
   Map<String, Project> projects = {};
   Map<String, Process> processes = {};
 
@@ -204,6 +206,10 @@ class DataController with ChangeNotifier {
           .doc('data')
           .collection('projects')
           .add(project.toMap());
+      for (var task in project.tasks) {
+        task.projectId = project.id;
+        await uploadTask(task);
+      }
       return "success";
     } catch (e) {
       log(e.toString());
@@ -225,21 +231,78 @@ class DataController with ChangeNotifier {
     }
   }
 
+  Future<String> uploadComments(String taskId, Comment comment) async {
+    try {
+      _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('comments')
+          .add(comment.toMap());
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to upload comment';
+    }
+  }
+
   Future<String> retrieveCompanyMembers() async {
     try {
-      final membersCollection = await _store
+      _store
           .collection('users')
           .where('company', isEqualTo: _authController!.user!.company!)
+          .snapshots()
+          .listen((event) {
+        if (event.docs.isNotEmpty) {
+          for (var doc in event.docs) {
+            members[doc.id] = Member.fromMap(doc.data(), doc.id);
+          }
+        }
+      });
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to retrieve members';
+    }
+  }
+
+  Future<String> retrieveCompanyTasks() async {
+    try {
+      final tasksCollection = await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('tasks')
           .get();
-      if (membersCollection.docs.isNotEmpty) {
-        for (var doc in membersCollection.docs) {
-          members[doc.id] = Member.fromMap(doc.data(), doc.id);
+      if (tasksCollection.docs.isNotEmpty) {
+        for (var doc in tasksCollection.docs) {
+          tasks[doc.id] = Task.fromMap(doc.data(), this);
         }
       }
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to retrieve members';
+      return 'Failed to retrieve tasks';
+    }
+  }
+
+  Future<List<Comment>> getTaskComments(Task task) async {
+    try {
+      List<Comment> comments = [];
+      final commentsCollection = await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('comments')
+          .where('taskId', isEqualTo: task.id)
+          .get();
+      if (commentsCollection.docs.isNotEmpty) {
+        for (var doc in commentsCollection.docs) {
+          final comment = Comment.fromMap(doc.data(), this);
+          comments.add(comment);
+        }
+      }
+      return comments;
+    } catch (e) {
+      log(e.toString());
+      return [];
     }
   }
 
