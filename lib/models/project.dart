@@ -4,21 +4,21 @@ import 'package:third_eye/models/task.dart';
 
 class Project /* Client */ {
   String? id;
-  String? processId;
-  String? currentStage;
-  String? department;
+  String? processId; // process Dropdown
+  String? currentStage; // process Dropdown
+  String? department; // optional
   String description;
   String name;
   List<Task> tasks;
-  Member lead;
+  Member? lead; // can be empty
   List<Member> employees;
 
   Project({
-    required this.id,
     required this.name,
-    required this.lead,
     required this.employees,
     required this.description,
+    this.id,
+    this.lead,
     this.department,
     this.processId,
     this.currentStage,
@@ -29,7 +29,7 @@ class Project /* Client */ {
     return {
       'name': name,
       'description': description,
-      'lead': lead.id,
+      'lead': lead?.id,
       'members': employees.map((e) => e.id).toList(),
       'department': department,
       'processId': processId,
@@ -38,7 +38,7 @@ class Project /* Client */ {
   }
 
   factory Project.fromMap(
-      Map<String, dynamic> map, DataController dataController,String id) {
+      Map<String, dynamic> map, DataController dataController, String id) {
     return Project(
       id: id,
       name: map['name'],
@@ -50,30 +50,6 @@ class Project /* Client */ {
       department: map['department'],
       processId: map['processId'],
       currentStage: map['currentStage'],
-    );
-  }
-
-  Project copyWith({
-    String? id,
-    String? name,
-    String? processId,
-    String? currentStage,
-    String? description,
-    List<Task>? tasks,
-    Member? lead,
-    List<Member>? employees,
-    String? department,
-  }) {
-    return Project(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      processId: processId ?? this.processId,
-      currentStage: currentStage ?? this.currentStage,
-      description: description ?? this.description,
-      tasks: tasks ?? this.tasks,
-      lead: lead ?? this.lead,
-      employees: employees ?? this.employees,
-      department: department ?? this.department,
     );
   }
 }

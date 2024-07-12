@@ -6,14 +6,14 @@ enum Priority { low, medium, high }
 class Task {
   String name;
   String description;
-  String? projectId;
-  String? milestone;
-  String? department;
+  String? projectId; // project Dropdown
+  String? milestone; // project Text
+  String? department; // optional
   bool completed;
   List<Member> assignees;
   Priority priority;
   DateTime deadline;
-  DateTime? start;
+  DateTime? start; // if null > DateTime.now()
   String? id;
 
   Task({

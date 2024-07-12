@@ -186,15 +186,15 @@ class DataController with ChangeNotifier {
 
   Future<String> uploadProcess(Process process) async {
     try {
-      await _store
+      final doc = await _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('processes')
           .add(process.toMap());
-      return 'success';
+      return doc.id;
     } catch (e) {
       log(e.toString());
-      return 'Failed to upload process';
+      return 'failed';
     }
   }
 
@@ -363,5 +363,10 @@ class DataController with ChangeNotifier {
 
   Member? getMember(String id) {
     return members[id];
+  }
+
+  void addProcess(String result, Process process) {
+    processes[result] = process;
+    notifyListeners();
   }
 }

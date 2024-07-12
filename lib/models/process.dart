@@ -8,7 +8,7 @@ class Process {
   List<Stage> stages;
 
   Process({
-    required this.id,
+    this.id,
     required this.name,
     required this.stages,
   });

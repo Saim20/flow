@@ -138,16 +138,17 @@ class ProjectsDetails extends StatelessWidget {
             child: ListView(
               scrollDirection: Axis.horizontal,
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),
-                  child: Chip(
-                    label: Text(project.lead.name),
-                    color: WidgetStatePropertyAll(
-                        Theme.of(context).colorScheme.primary),
-                    labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.onPrimary),
+                if (project.lead != null)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),
+                    child: Chip(
+                      label: Text(project.lead!.name),
+                      color: WidgetStatePropertyAll(
+                          Theme.of(context).colorScheme.primary),
+                      labelStyle: TextStyle(
+                          color: Theme.of(context).colorScheme.onPrimary),
+                    ),
                   ),
-                ),
                 ...project.employees.map(
                   (e) => Padding(
                     padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),

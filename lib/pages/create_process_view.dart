@@ -1,7 +1,13 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/colors.dart';
 import 'package:third_eye/helpers/styles.dart';
+import 'package:third_eye/models/process.dart';
 import 'package:third_eye/theme.dart';
+import 'package:third_eye/widgets/loading_button.dart';
 
 class CreateProcessView extends StatefulWidget {
   const CreateProcessView({super.key});
@@ -150,19 +156,40 @@ class _CreateProcessViewState extends State<CreateProcessView> {
               ),
             ),
             const SizedBox(height: 20),
-            ElevatedButton(
+            LoadingButton(
               style: defaultBlueElevatedButtonStyle,
-              onPressed: () {
+              onPressed: () async {
                 if (formKey.currentState!.validate()) {
+                  // Create Stages
+                  List<Stage> stages = [];
+                  for (var i = 0; i < stageNameControllers.length; i++) {
+                    stages.add(Stage(
+                      name: stageNameControllers[i].text,
+                      color: stageColors[i],
+                    ));
+                  }
                   // Save process
-                  // Process process = Process(
-                  //   name: nameController.text,
-                  //   stages: stageNameControllers
-                  //       .map((controller) => Stage(name: controller.text))
-                  //       .toList(),
-                  // );
-                  // processController.addProcess(process);
-                  // Navigator.pop(context);
+                  Process process = Process(
+                    name: nameController.text,
+                    stages: stages,
+                  );
+                  String result = await dataController.uploadProcess(process);
+                  if (result == 'failed') {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Failed to create process'),
+                      ),
+                    );
+                  } else {
+                    process.id = result;
+                    dataController.addProcess(result,process);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Process created successfully'),
+                      ),
+                    );
+                    context.pop();
+                  }
                 }
               },
               child: const Text('Save'),
