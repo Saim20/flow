@@ -6,7 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:third_eye/router.dart';
 import 'package:third_eye/src/theme.dart';
 
-import 'controllers/settings/settings_controller.dart';
+import 'controllers/settings_controller.dart';
 
 class MyCustomScrollBehavior extends MaterialScrollBehavior {
   // Override behavior methods and getters like dragDevices

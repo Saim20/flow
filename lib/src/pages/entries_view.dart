@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
 import 'package:third_eye/src/helpers/styles.dart';
 import 'package:third_eye/src/pages/account_entry_view.dart';
 import 'package:third_eye/src/theme.dart';

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
 import 'package:third_eye/src/models/up_user.dart';
 
 class AuthService {

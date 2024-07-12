@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/data/data.dart';
-import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/src/controllers/data.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
 import 'package:third_eye/src/helpers/date_time_helpers.dart';
 import 'package:third_eye/src/models/process.dart';
 import 'package:third_eye/src/models/project.dart';

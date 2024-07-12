@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/controllers/auth_controller.dart';
 import 'package:third_eye/src/models/comment.dart';
 import 'package:third_eye/src/models/daily_account.dart';
 import 'package:third_eye/src/models/member.dart';

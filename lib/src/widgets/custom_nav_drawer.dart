@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/controllers/auth_controller.dart';
 import 'package:third_eye/src/helpers/responsiveness.dart';
 import 'package:third_eye/src/pages/pro.dart';
 import 'package:third_eye/src/theme.dart';
 import 'package:third_eye/src/widgets/logo_white.dart';
-import '../controllers/data/data.dart';
+import '../controllers/data.dart';
 import 'third_eye_logo.dart';
 
 class CustomNavDrawer extends StatefulWidget {

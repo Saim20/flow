@@ -1,4 +1,4 @@
-import 'package:third_eye/src/controllers/data/data_controller.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
 import 'package:third_eye/src/models/member.dart';
 import 'package:third_eye/src/models/task.dart';
 
@@ -32,7 +32,6 @@ class Project /* Client */ {
       'lead': lead.id,
       'members': employees.map((e) => e.id).toList(),
       'department': department,
-      'tasks': tasks.map((e) => e.toMap()).toList(),
       'processId': processId,
       'currentStage': currentStage,
     };
@@ -49,9 +48,6 @@ class Project /* Client */ {
           .map<Member>((e) => dataController.getMember(e)!)
           .toList(),
       department: map['department'],
-      tasks: map['tasks']
-          .map<Task>((e) => Task.fromMap(e, dataController))
-          .toList(),
       processId: map['processId'],
       currentStage: map['currentStage'],
     );

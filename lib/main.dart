@@ -2,12 +2,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:third_eye/firebase_options.dart';
 import 'package:third_eye/router.dart';
-import 'package:third_eye/src/controllers/auth/auth_controller.dart';
+import 'package:third_eye/src/controllers/auth_controller.dart';
+import 'package:third_eye/src/controllers/data_controller.dart';
+import 'package:third_eye/src/controllers/settings_service.dart';
 
 import 'src/app.dart';
-import 'src/controllers/data/data_controller.dart';
-import 'src/controllers/settings/settings_controller.dart';
-import 'src/controllers/settings/settings_service.dart';
+import 'src/controllers/settings_controller.dart';
 
 void main() async {
 
