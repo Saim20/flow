@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/models/task.dart';
 import 'package:third_eye/pages/create_process_view.dart';
+import 'package:third_eye/pages/create_project_view.dart';
+import 'package:third_eye/pages/create_task_view.dart';
 import 'package:third_eye/pages/pro.dart';
 import 'package:third_eye/pages/account_entry_view.dart';
 import 'package:third_eye/pages/entries_view.dart';
@@ -90,6 +92,18 @@ class AppRouter {
               path: CreateProcessView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
                 child: CreateProcessView(),
+              ),
+            ),
+            GoRoute(
+              path: CreateProjectView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: CreateProjectView(),
+              ),
+            ),
+            GoRoute(
+              path: CreateTaskView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: CreateTaskView(),
               ),
             ),
           ],

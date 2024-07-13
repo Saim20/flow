@@ -4,6 +4,7 @@ import 'package:third_eye/controllers/auth_controller.dart';
 import 'package:third_eye/controllers/data.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/pages/create_process_view.dart';
+import 'package:third_eye/pages/create_project_view.dart';
 import 'package:third_eye/widgets/scheduler.dart';
 import 'package:third_eye/samples.dart';
 import 'package:third_eye/widgets/error_detector.dart';
@@ -108,13 +109,25 @@ class _HomeViewState extends State<HomeView> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const SectionHeader(title: 'Project Scheduler'),
-                ElevatedButton.icon(
-                  onPressed: () {
-                    context.push(CreateProcessView.routeName);
-                  },
-                  icon: const Icon(Icons.add),
-                  label: const Text('Add Process'),
-                )
+                Row(
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        context.push(CreateProjectView.routeName);
+                      },
+                      icon: const Icon(Icons.add),
+                      label: const Text('Add Project'),
+                    ),
+                    const SizedBox(width: 10),
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        context.push(CreateProcessView.routeName);
+                      },
+                      icon: const Icon(Icons.add),
+                      label: const Text('Add Process'),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

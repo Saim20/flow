@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/data_controller.dart';
-import 'package:third_eye/helpers/colors.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/member.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/process.dart';
-import 'package:third_eye/theme.dart';
 import 'package:third_eye/widgets/loading_button.dart';
 
 class CreateProjectView extends StatefulWidget {
@@ -117,13 +115,23 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               },
             ),
             const SizedBox(height: 20),
+            MultiSelectChip(
+              dataController.members.values.toList(),
+              onSelectionChanged: (selectedList) {
+                setState(() {
+                  selectedEmployees = selectedList;
+                });
+              },
+              text: "Select Employees",
+            ),
+            const SizedBox(height: 20),
             DropdownButtonFormField<String>(
               value: selectedLead?.id,
               decoration: const InputDecoration(hintText: 'Project Lead'),
-              items: dataController.members.entries.map((entry) {
+              items: selectedEmployees.map((entry) {
                 return DropdownMenuItem(
-                  value: entry.key,
-                  child: Text(entry.value.name),
+                  value: entry.id,
+                  child: Text(entry.name),
                 );
               }).toList(),
               onChanged: (String? newValue) {
@@ -133,14 +141,6 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                       : null;
                 });
               },
-            ),
-            const SizedBox(height: 20),
-            MultiSelectChip(
-              dataController.members.values.toList(),
-              onSelectionChanged: (selectedList) {
-                selectedEmployees = selectedList;
-              },
-              text: "Select Employees",
             ),
             const SizedBox(height: 30),
             LoadingButton(
@@ -199,8 +199,7 @@ class MultiSelectChip extends StatefulWidget {
   final String text;
 
   const MultiSelectChip(this.memberList,
-      {Key? key, required this.onSelectionChanged, required this.text})
-      : super(key: key);
+      {super.key, required this.onSelectionChanged, required this.text});
 
   @override
   _MultiSelectChipState createState() => _MultiSelectChipState();
@@ -210,27 +209,46 @@ class _MultiSelectChipState extends State<MultiSelectChip> {
   List<Member> selectedChoices = [];
 
   _buildChoiceList() {
-    List<Widget> choices = [];
+    List<Widget> choicesNotTicked = [];
+    List<Widget> choicesTicked = [];
 
     for (var item in widget.memberList) {
-      choices.add(Container(
-        padding: const EdgeInsets.all(2.0),
-        child: ChoiceChip(
-          label: Text(item.name),
-          selected: selectedChoices.contains(item),
-          onSelected: (selected) {
-            setState(() {
-              selectedChoices.contains(item)
-                  ? selectedChoices.remove(item)
-                  : selectedChoices.add(item);
-              widget.onSelectionChanged(selectedChoices);
-            });
-          },
-        ),
-      ));
+      if (selectedChoices.contains(item)) {
+        choicesTicked.add(Container(
+          padding: const EdgeInsets.all(2.0),
+          child: ChoiceChip(
+            label: Text(item.name),
+            selected: selectedChoices.contains(item),
+            onSelected: (selected) {
+              setState(() {
+                selectedChoices.contains(item)
+                    ? selectedChoices.remove(item)
+                    : selectedChoices.add(item);
+                widget.onSelectionChanged(selectedChoices);
+              });
+            },
+          ),
+        ));
+      } else {
+        choicesNotTicked.add(Container(
+          padding: const EdgeInsets.all(2.0),
+          child: ChoiceChip(
+            label: Text(item.name),
+            selected: selectedChoices.contains(item),
+            onSelected: (selected) {
+              setState(() {
+                selectedChoices.contains(item)
+                    ? selectedChoices.remove(item)
+                    : selectedChoices.add(item);
+                widget.onSelectionChanged(selectedChoices);
+              });
+            },
+          ),
+        ));
+      }
     }
 
-    return choices;
+    return [...choicesTicked,...choicesNotTicked];
   }
 
   @override

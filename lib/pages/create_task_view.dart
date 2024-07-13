@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/data_controller.dart';
-import 'package:third_eye/helpers/colors.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/member.dart';
 import 'package:third_eye/models/task.dart';
-import 'package:third_eye/theme.dart';
 import 'package:third_eye/widgets/loading_button.dart';
 
 class CreateTaskView extends StatefulWidget {
@@ -22,7 +20,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController milestoneController = TextEditingController();
   String? selectedProject;
-  Priority selectedPriority = Priority.low;
+  Priority selectedPriority = Priority.medium;
   DateTime selectedDeadline = DateTime.now().add(const Duration(days: 7));
   DateTime? selectedStart;
   List<Member> selectedAssignees = [];
@@ -194,8 +192,7 @@ class MultiSelectChip extends StatefulWidget {
   final String text;
 
   const MultiSelectChip(this.memberList,
-      {Key? key, required this.onSelectionChanged, required this.text})
-      : super(key: key);
+      {super.key, required this.onSelectionChanged, required this.text});
 
   @override
   _MultiSelectChipState createState() => _MultiSelectChipState();

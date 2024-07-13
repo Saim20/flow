@@ -32,20 +32,19 @@ class _SetterState extends State<Setter> {
 
   @override
   Widget build(BuildContext context) {
-    return CreateTaskView();
+    // return const CreateTaskView();
     // * Loading state
-    // if (authController.loggedIn == true && authController.user == null) {
-    //   return const LoadingScreen();
-    // }
+    if (authController.loggedIn == true && authController.user == null) {
+      return const LoadingScreen();
+    }
 
-    // // * Check if user is logged in
-    // if (authController.loggedIn == false) {
-    //   return LoginView(authController: authController);
-    // } else {
-    //   return HomeView(
-    //     authController: authController,
-    //   );
-    // }
-    //  return TaskViewPage(task: Task(name: 'Task 1' , description: 'Task 1', id: '1' ,assignees: List<Member>.empty(), deadline: DateTime.now()),);
+    // * Check if user is logged in
+    if (authController.loggedIn == false) {
+      return LoginView(authController: authController);
+    } else {
+      return HomeView(
+        authController: authController,
+      );
+    }
   }
 }
