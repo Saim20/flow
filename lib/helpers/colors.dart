@@ -39,3 +39,31 @@ String colorName(Color color){
     return 'Custom';
   }
 }
+
+Color fromName(String name){
+  if(name == 'Red'){
+    return Colors.red;
+  }else if(name == 'Blue'){
+    return Colors.blue;
+  }else if(name == 'Green'){
+    return Colors.green;
+  }else if(name == 'Yellow'){
+    return Colors.yellow;
+  }else if(name == 'Purple'){
+    return Colors.purple;
+  }else if(name == 'Orange'){
+    return Colors.orange;
+  }else if(name == 'Pink'){
+    return Colors.pink;
+  }else if(name == 'Brown'){
+    return Colors.brown;
+  }else if(name == 'Grey'){
+    return Colors.grey;
+  }else if(name == 'Black'){
+    return Colors.black;
+  }else if(name == 'White'){
+    return Colors.white;
+  }else{
+    return Colors.black;
+  }
+}

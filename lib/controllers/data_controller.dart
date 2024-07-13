@@ -50,6 +50,7 @@ class DataController with ChangeNotifier {
                 retrieveCompanyProcesses().then((value) {
                   if (value == 'success') {
                     log('Processes retrieved');
+                    notifyListeners();
                   } else {
                     log(value);
                   }
@@ -261,7 +262,7 @@ class DataController with ChangeNotifier {
           .collection('tasks')
           .doc(task.id)
           .update(task.toMap());
-      tasks[task.id!] = task;
+      addTask(task.id!, task);
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -278,7 +279,7 @@ class DataController with ChangeNotifier {
           .collection('projects')
           .doc(project.id)
           .update(project.toMap());
-      projects[project.id!] = project;
+      addProject(project.id!, project);
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -295,7 +296,7 @@ class DataController with ChangeNotifier {
           .collection('processes')
           .doc(process.id)
           .update(process.toMap());
-      processes[process.id!] = process;
+      addProcess(process.id!, process);
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -439,8 +440,58 @@ class DataController with ChangeNotifier {
     return members[id];
   }
 
-  void addProcess(String result, Process process) {
-    processes[result] = process;
+  void addProcess(String id, Process process) {
+    processes[id] = process;
+    // ? Find all the projects that belong to this process
+    List<Project> processProjects = [];
+    for (var project in projects.values) {
+      if (project.processId == process.id) {
+        processProjects.add(project);
+      }
+    }
+    notifyListeners();
+  }
+
+  void addProject(String id, Project project) {
+    projects[id] = project;
+
+    // ? Find all the tasks that belong to this project
+    List<Task> projectTasks = [];
+    for (var task in tasks.values) {
+      if (task.projectId == project.id) {
+        projectTasks.add(task);
+      }
+    }
+
+    // ? Check if this belongs to a process
+    if (project.processId != null) {
+      // ? Remove old project from current stage
+      processes[project.processId!]!
+          .stages
+          .firstWhere((element) => element.name == project.currentStage)
+          .projects
+          .removeWhere((element) => element.id == project.id);
+      // ? Add new project to current stage
+      processes[project.processId!]!
+          .stages
+          .firstWhere((element) => element.name == project.currentStage)
+          .projects
+          .add(project);
+    }
+    notifyListeners();
+  }
+
+  void addTask(String id, Task task) {
+    tasks[id] = task;
+    // ? Check if this belongs to a project
+    if (task.projectId != null) {
+      // ? Remove old task from project
+      projects[task.projectId!]!
+          .tasks
+          .removeWhere((element) => element.id == id);
+      // ? Add new task to project
+      projects[task.projectId!]!.tasks.add(task);
+    }
     notifyListeners();
   }
 }

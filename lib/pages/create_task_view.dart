@@ -1,11 +1,15 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/member.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
 import 'package:third_eye/widgets/loading_button.dart';
+import 'package:third_eye/widgets/multi_select_chip.dart';
 
 class CreateTaskView extends StatefulWidget {
   const CreateTaskView({
@@ -37,8 +41,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
   @override
   void initState() {
     selectedMilestone = widget.project?.milestones.first;
-    super.initState();
-
     if (widget.task != null) {
       nameController.text = widget.task!.name;
       descriptionController.text = widget.task!.description;
@@ -48,12 +50,15 @@ class _CreateTaskViewState extends State<CreateTaskView> {
       selectedStart = widget.task!.start;
       selectedAssignees = widget.task!.assignees;
     }
+    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Create Task')),
+      appBar: AppBar(
+        title: Text(widget.task == null ? 'Create Task' : 'Update Task'),
+      ),
       body: Form(
         key: formKey,
         child: ListView(
@@ -82,7 +87,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
               },
             ),
             if (widget.project != null)
-            
               const Padding(
                 padding: EdgeInsets.fromLTRB(8, 20, 8, 8),
                 child: Text('Milestone', style: TextStyle(fontSize: 16)),
@@ -170,6 +174,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
               onSelectionChanged: (selectedList) {
                 selectedAssignees = selectedList;
               },
+              selectedChoices: selectedAssignees,
               text: "Select Assignees",
             ),
             const SizedBox(height: 30),
@@ -178,93 +183,50 @@ class _CreateTaskViewState extends State<CreateTaskView> {
               onPressed: () async {
                 if (formKey.currentState!.validate()) {
                   Task task = Task(
+                    id: widget.task?.id,
                     name: nameController.text,
                     description: descriptionController.text,
                     assignees: selectedAssignees,
                     deadline: selectedDeadline,
                     milestone: selectedMilestone,
-                    projectId: widget.project!.id,
+                    projectId: widget.project?.id,
                     priority: selectedPriority,
                     start: selectedStart,
                   );
 
-                  String result = await dataController.uploadTask(task);
-                  if (result == 'failed') {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Failed to create task')),
-                    );
+                  String result;
+                  if (widget.task == null) {
+                    result = await dataController.uploadTask(task);
+                    if (result == 'failed') {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Failed to create task')),
+                      );
+                    } else {
+                      task.id = result;
+                      dataController.addTask(task.id!, task);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                            content: Text('Task created successfully')),
+                      );
+                      context.pop();
+                    }
                   } else {
-                    task.id = result;
-                    dataController.tasks[result] = task;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                          content: Text('Task created successfully')),
+                    result = await dataController.updateTask(task);
+                    resultProcessor(
+                      result: result,
+                      successMessage: 'Successfully updated Task',
+                      context: context,
                     );
                     context.pop();
                   }
                 }
               },
-              child: const Text('Save Task'),
+              child: const Text('Confirm'),
             ),
+            const SizedBox(height: 20),
           ],
         ),
       ),
-    );
-  }
-}
-
-// Reuse the MultiSelectChip widget from the CreateProjectView
-class MultiSelectChip extends StatefulWidget {
-  final List<Member> memberList;
-  final Function(List<Member>) onSelectionChanged;
-  final String text;
-
-  const MultiSelectChip(this.memberList,
-      {super.key, required this.onSelectionChanged, required this.text});
-
-  @override
-  _MultiSelectChipState createState() => _MultiSelectChipState();
-}
-
-class _MultiSelectChipState extends State<MultiSelectChip> {
-  List<Member> selectedChoices = [];
-
-  _buildChoiceList() {
-    List<Widget> choices = [];
-
-    for (var item in widget.memberList) {
-      choices.add(Container(
-        padding: const EdgeInsets.all(2.0),
-        child: ChoiceChip(
-          label: Text(item.name),
-          selected: selectedChoices.contains(item),
-          onSelected: (selected) {
-            setState(() {
-              selectedChoices.contains(item)
-                  ? selectedChoices.remove(item)
-                  : selectedChoices.add(item);
-              widget.onSelectionChanged(selectedChoices);
-            });
-          },
-        ),
-      ));
-    }
-
-    return choices;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(widget.text,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 10),
-        Wrap(
-          children: _buildChoiceList(),
-        ),
-      ],
     );
   }
 }

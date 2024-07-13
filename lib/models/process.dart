@@ -47,13 +47,13 @@ class Stage {
   Map<String, dynamic> toMap() {
     return {
       'name': name,
-      'color': toHex(color),
+      'color': colorName(color),
     };
   }
 
   factory Stage.fromMap(Map<String, dynamic> map) {
     final name = map['name'];
-    final color = fromHex(map['color']);
+    final color = fromName(map['color']);
     return Stage(
       name: name,
       color: color,

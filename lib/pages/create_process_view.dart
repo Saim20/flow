@@ -4,15 +4,21 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/colors.dart';
+import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/theme.dart';
 import 'package:third_eye/widgets/loading_button.dart';
 
 class CreateProcessView extends StatefulWidget {
-  const CreateProcessView({super.key});
+  const CreateProcessView({
+    super.key,
+    required this.process,
+  });
 
   static const routeName = '/create_process';
+
+  final Process? process;
 
   @override
   State<CreateProcessView> createState() => _CreateProcessViewState();
@@ -25,7 +31,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  List<Color> selectColorFrom = [
+  final List<Color> selectColorFrom = [
     Colors.blue,
     Colors.red,
     Colors.green,
@@ -39,8 +45,25 @@ class _CreateProcessViewState extends State<CreateProcessView> {
   ];
 
   @override
+  void initState() {
+    if (widget.process != null) {
+      nameController.text = widget.process!.name;
+      for (var stage in widget.process!.stages) {
+        stageNameControllers.add(TextEditingController(text: stage.name));
+        stageColors.add(stage.color);
+      }
+    }
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          widget.process == null ? 'Create Process' : 'Update Process',
+        ),
+      ),
       body: Form(
         key: formKey,
         child: ListView(
@@ -82,7 +105,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
             ),
             const SizedBox(height: 10),
             SizedBox(
-              height: 230,
+              height: 270,
               child: ListView.builder(
                 shrinkWrap: true,
                 itemCount: stageNameControllers.length,
@@ -97,7 +120,22 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Stage ${index + 1}:', style: boldTextStyle),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text('Stage ${index + 1}:',
+                                    style: boldTextStyle),
+                                IconButton(
+                                  onPressed: () {
+                                    setState(() {
+                                      stageNameControllers.removeAt(index);
+                                      stageColors.removeAt(index);
+                                    });
+                                  },
+                                  icon: const Icon(Icons.delete),
+                                ),
+                              ],
+                            ),
                             const SizedBox(width: 10),
                             TextFormField(
                               controller: stageNameControllers[index],
@@ -170,29 +208,41 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                   }
                   // Save process
                   Process process = Process(
+                    id: widget.process?.id,
                     name: nameController.text,
                     stages: stages,
                   );
-                  String result = await dataController.uploadProcess(process);
-                  if (result == 'failed') {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Failed to create process'),
-                      ),
-                    );
+                  String result;
+                  if (widget.process == null) {
+                    result = await dataController.uploadProcess(process);
+                    if (result == 'failed') {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Failed to create process'),
+                        ),
+                      );
+                    } else {
+                      process.id = result;
+                      dataController.addProcess(process.id!, process);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Process created successfully'),
+                        ),
+                      );
+                      context.pop();
+                    }
                   } else {
-                    process.id = result;
-                    dataController.addProcess(result,process);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Process created successfully'),
-                      ),
+                    result = await dataController.updateProcess(process);
+                    resultProcessor(
+                      result: result,
+                      successMessage: 'Successfully updated Process',
+                      context: context,
                     );
                     context.pop();
                   }
                 }
               },
-              child: const Text('Save'),
+              child: const Text('Confirm'),
             ),
           ],
         ),

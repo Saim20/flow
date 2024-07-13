@@ -7,8 +7,8 @@ import 'package:third_eye/theme.dart';
 
 enum Status { notStarted, inProgress, completed }
 
-class ProjectSchedulerCard extends StatelessWidget {
-  const ProjectSchedulerCard(
+class TaskDetailsCard extends StatelessWidget {
+  const TaskDetailsCard(
       {super.key,
       required this.taskName,
       required this.dept,

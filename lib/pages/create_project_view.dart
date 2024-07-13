@@ -3,11 +3,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/member.dart';
 import 'package:third_eye/models/project.dart';
-import 'package:third_eye/models/process.dart';
 import 'package:third_eye/widgets/loading_button.dart';
+import 'package:third_eye/widgets/multi_select_chip.dart';
 
 class CreateProjectView extends StatefulWidget {
   const CreateProjectView({super.key, this.project});
@@ -34,9 +35,27 @@ class _CreateProjectViewState extends State<CreateProjectView> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
+  void initState() {
+    if (widget.project != null) {
+      nameController.text = widget.project!.name;
+      descriptionController.text = widget.project!.description;
+      selectedProcess = widget.project!.processId;
+      selectedStage = widget.project!.currentStage;
+      selectedDepartment = widget.project!.department;
+      selectedLead = widget.project!.lead;
+      selectedEmployees = widget.project!.employees;
+      milestones = widget.project!.milestones;
+    }
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Create Project')),
+      appBar: AppBar(
+        title:
+            Text(widget.project == null ? 'Create Project' : 'Update Project'),
+      ),
       body: Form(
         key: formKey,
         child: ListView(
@@ -65,48 +84,6 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               },
             ),
             const SizedBox(height: 20),
-            DropdownButtonFormField<String>(
-              value: selectedProcess,
-              decoration: const InputDecoration(hintText: 'Process'),
-              items: [
-                const DropdownMenuItem(
-                  value: null,
-                  child: Text('None'),
-                ),
-                ...dataController.processes.entries.map((entry) {
-                  return DropdownMenuItem(
-                    value: entry.key,
-                    child: Text(entry.value.name),
-                  );
-                }),
-              ],
-              onChanged: (String? newValue) {
-                setState(() {
-                  selectedProcess = newValue;
-                  selectedStage = null; // Reset stage when process changes
-                });
-              },
-            ),
-            const SizedBox(height: 20),
-            DropdownButtonFormField<String>(
-              value: selectedStage,
-              decoration: const InputDecoration(hintText: 'Current Stage'),
-              items: selectedProcess != null
-                  ? dataController.processes[selectedProcess]?.stages
-                      .map((Stage stage) {
-                      return DropdownMenuItem(
-                        value: stage.name,
-                        child: Text(stage.name),
-                      );
-                    }).toList()
-                  : [],
-              onChanged: (String? newValue) {
-                setState(() {
-                  selectedStage = newValue;
-                });
-              },
-            ),
-            const SizedBox(height: 20),
             TextFormField(
               decoration:
                   const InputDecoration(hintText: 'Department (Optional)'),
@@ -120,8 +97,12 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               onSelectionChanged: (selectedList) {
                 setState(() {
                   selectedEmployees = selectedList;
+                  if (!selectedEmployees.contains(selectedLead)) {
+                    selectedLead = null;
+                  }
                 });
               },
+              selectedChoices: selectedEmployees,
               text: "Select Employees",
             ),
             const SizedBox(height: 20),
@@ -149,6 +130,12 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                   child: TextFormField(
                     controller: milestoneController,
                     decoration: const InputDecoration(hintText: 'Milestone'),
+                    validator: (value) {
+                      if (milestones.isEmpty) {
+                        return 'Please enter at least one milestone';
+                      }
+                      return null;
+                    },
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -178,16 +165,17 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                   icon: const Icon(Icons.delete),
                 ),
               );
-            }).toList(),
+            }),
             const SizedBox(height: 30),
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
                 if (formKey.currentState!.validate()) {
-                  if(selectedLead != null){
+                  if (selectedLead != null) {
                     selectedEmployees.remove(selectedLead);
                   }
                   Project project = Project(
+                    id: widget.project?.id,
                     name: nameController.text,
                     description: descriptionController.text,
                     employees: selectedEmployees,
@@ -198,102 +186,40 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                     currentStage: selectedStage,
                   );
 
-                  String result = await dataController.uploadProject(project);
-                  if (result == 'failed') {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Failed to create project')),
-                    );
+                  String result;
+                  if (widget.project == null) {
+                    result = await dataController.uploadProject(project);
+                    if (result == 'failed') {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                            content: Text('Failed to create project')),
+                      );
+                    } else {
+                      project.id = result;
+                      dataController.addProject(project.id!, project);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                            content: Text('Project created successfully')),
+                      );
+                      context.pop();
+                    }
                   } else {
-                    project.id = result;
-                    dataController.projects[result] = project;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                          content: Text('Project created successfully')),
+                    result = await dataController.updateProject(project);
+                    resultProcessor(
+                      result: result,
+                      successMessage: 'Successfully updated Project',
+                      context: context,
                     );
                     context.pop();
                   }
                 }
               },
-              child: const Text('Create Project'),
+              child: const Text('Confirm'),
             ),
             const SizedBox(height: 20),
           ],
         ),
       ),
-    );
-  }
-}
-
-class MultiSelectChip extends StatefulWidget {
-  final List<Member> memberList;
-  final Function(List<Member>) onSelectionChanged;
-  final String text;
-
-  const MultiSelectChip(this.memberList,
-      {super.key, required this.onSelectionChanged, required this.text});
-
-  @override
-  _MultiSelectChipState createState() => _MultiSelectChipState();
-}
-
-class _MultiSelectChipState extends State<MultiSelectChip> {
-  List<Member> selectedChoices = [];
-
-  _buildChoiceList() {
-    List<Widget> choicesNotTicked = [];
-    List<Widget> choicesTicked = [];
-
-    for (var item in widget.memberList) {
-      if (selectedChoices.contains(item)) {
-        choicesTicked.add(Container(
-          padding: const EdgeInsets.all(2.0),
-          child: ChoiceChip(
-            label: Text(item.name),
-            selected: selectedChoices.contains(item),
-            onSelected: (selected) {
-              setState(() {
-                selectedChoices.contains(item)
-                    ? selectedChoices.remove(item)
-                    : selectedChoices.add(item);
-                widget.onSelectionChanged(selectedChoices);
-              });
-            },
-          ),
-        ));
-      } else {
-        choicesNotTicked.add(Container(
-          padding: const EdgeInsets.all(2.0),
-          child: ChoiceChip(
-            label: Text(item.name),
-            selected: selectedChoices.contains(item),
-            onSelected: (selected) {
-              setState(() {
-                selectedChoices.contains(item)
-                    ? selectedChoices.remove(item)
-                    : selectedChoices.add(item);
-                widget.onSelectionChanged(selectedChoices);
-              });
-            },
-          ),
-        ));
-      }
-    }
-
-    return [...choicesTicked, ...choicesNotTicked];
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(widget.text,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 10),
-        Wrap(
-          children: _buildChoiceList(),
-        ),
-      ],
     );
   }
 }

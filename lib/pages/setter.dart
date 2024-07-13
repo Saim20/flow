@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/controllers/auth_controller.dart';
-import 'package:third_eye/pages/create_project_view.dart';
-import 'package:third_eye/pages/create_task_view.dart';
 import 'package:third_eye/pages/home_view.dart';
 import 'package:third_eye/pages/login_view.dart';
 
-import 'package:third_eye/pages/create_process_view.dart';
 import 'package:third_eye/widgets/loading_screen.dart';
 
 class Setter extends StatefulWidget {

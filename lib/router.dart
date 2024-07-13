@@ -3,13 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
+import 'package:third_eye/pages/create_client_view.dart';
 import 'package:third_eye/pages/create_process_view.dart';
 import 'package:third_eye/pages/create_project_view.dart';
 import 'package:third_eye/pages/create_task_view.dart';
 import 'package:third_eye/pages/pro.dart';
 import 'package:third_eye/pages/account_entry_view.dart';
 import 'package:third_eye/pages/entries_view.dart';
-import 'package:third_eye/pages/process_view.dart';
+import 'package:third_eye/pages/stage_details_view.dart';
 import 'package:third_eye/pages/reports_view.dart';
 import 'package:third_eye/pages/profile_view.dart';
 import 'package:third_eye/pages/forgot_password_view.dart';
@@ -93,34 +94,48 @@ class AppRouter {
             ),
             GoRoute(
               path: CreateProcessView.routeName,
-              pageBuilder: (context, state) => const NoTransitionPage(
-                child: CreateProcessView(),
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: CreateProcessView(
+                  process: state.extra as Process?,
+                ),
               ),
             ),
             GoRoute(
               path: CreateProjectView.routeName,
-              pageBuilder: (context, state) => const NoTransitionPage(
-                child: CreateProjectView(),
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: CreateProjectView(
+                  project: (state.extra as Map<String, dynamic>)['project']
+                      as Project?,
+                ),
+              ),
+            ),
+            GoRoute(
+              path: CreateClientView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: CreateClientView(
+                  process: (state.extra as Map<String, dynamic>)['process']
+                      as Process,
+                  project: (state.extra as Map<String, dynamic>)['project']
+                      as Project?,
+                ),
               ),
             ),
             GoRoute(
               path: CreateTaskView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
                 child: CreateTaskView(
-                  project: (state.extra as Map<String, dynamic>)['p'] != null
-                      ? (state.extra as Map<String, dynamic>)['p'] as Project
-                      : null,
-                  task: (state.extra as Map<String, dynamic>)['t'] != null
-                      ? (state.extra as Map<String, dynamic>)['t'] as Task
-                      : null,
-                ),
+                    project:
+                        (state.extra as Map<String, dynamic>)['project'] as Project?,
+                    task: (state.extra as Map<String, dynamic>)['task'] as Task?),
               ),
             ),
             GoRoute(
-              path: ProcessView.routeName,
+              path: StageDetailsView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
-                child: ProcessView(
-                  process: state.extra as Process,
+                child: StageDetailsView(
+                  process:
+                      (state.extra as Map<String, dynamic>)['process'] as Process,
+                  stage: (state.extra as Map<String, dynamic>)['stage'] as Stage,
                 ),
               ),
             )

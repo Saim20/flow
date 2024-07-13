@@ -12,7 +12,7 @@ Color textFieldColor = const Color.fromARGB(255, 228, 243, 255);
 Color progressColor = const Color.fromARGB(255, 71, 75, 77);
 Color vibrantBlue = const Color.fromARGB(255, 0x1d, 0x65, 0xe9);
 Color cardColor = const Color.fromARGB(
-    255, 0xd9, 0xd9, 0xd9); // TODO : looks trash , use textFieldColor
+    255, 217, 217, 217); // TODO : looks trash , use textFieldColor
 List<Color> gradientColors = [
   const Color.fromARGB(255, 0x0b, 0x1d, 0x33),
   const Color.fromARGB(255, 0x00, 0x23, 0x66),
@@ -38,13 +38,13 @@ InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
 //   ),
 // );
 
-// ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
-//   style: ButtonStyle(
-//     minimumSize: WidgetStateProperty.all(const Size.fromHeight(60)),
-//     backgroundColor: WidgetStateProperty.all(buttonColor),
-//     foregroundColor: WidgetStatePropertyAll(textColor),
-//   ),
-// );
+ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
+  style: ButtonStyle(
+    backgroundColor: WidgetStateProperty.all(buttonColor),
+    foregroundColor: WidgetStatePropertyAll(textColor),
+    elevation: const WidgetStatePropertyAll(0),
+  ),
+);
 
 TextButtonThemeData textButtonTheme = TextButtonThemeData(
   style: ButtonStyle(
@@ -81,7 +81,7 @@ ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
   fontFamily: 'Inter',
   inputDecorationTheme: inputDecorationTheme,
-  //elevatedButtonTheme: elevatedButtonTheme,
+  elevatedButtonTheme: elevatedButtonTheme,
   textButtonTheme: textButtonTheme,
   progressIndicatorTheme: progressIndicatorTheme,
   bottomNavigationBarTheme: bottomNavigationBarTheme,
