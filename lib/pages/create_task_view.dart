@@ -81,10 +81,10 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                 return null;
               },
             ),
-            const SizedBox(height: 20),
             if (widget.project != null)
+            
               const Padding(
-                padding: EdgeInsets.all(8.0),
+                padding: EdgeInsets.fromLTRB(8, 20, 8, 8),
                 child: Text('Milestone', style: TextStyle(fontSize: 16)),
               ),
             if (widget.project != null)
