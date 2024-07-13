@@ -8,6 +8,7 @@ import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
 import 'package:third_eye/pages/create_task_view.dart';
 import 'package:third_eye/pages/task_details_view.dart';
+import 'package:third_eye/samples.dart';
 
 class Scheduler extends StatelessWidget {
   const Scheduler({super.key});
@@ -139,7 +140,8 @@ class ProjectsDetails extends StatelessWidget {
               ),
               ElevatedButton.icon(
                 onPressed: () {
-                  context.push(CreateTaskView.routeName, extra: {'p':project, 't':null});
+                  context.push(CreateTaskView.routeName,
+                      extra: {'p': project, 't': null});
                 },
                 icon: const Icon(Icons.add),
                 label: const Text('Add Task'),
@@ -179,11 +181,12 @@ class ProjectsDetails extends StatelessWidget {
             ),
           ),
           Wrap(
-            children: (project.tasks.length < 4
-                    ? project.tasks
-                    : project.tasks.sublist(0, 4))
-                .map((task) => TaskCard(task: task))
-                .toList(),
+            children: sampleTasks.map((task) => TaskCard(task: task)).toList(),
+            // (project.tasks.length < 4
+            //         ? project.tasks
+            //         : project.tasks.sublist(0, 4))
+            //     .map((task) => TaskCard(task: task))
+            //     .toList(),
           )
         ],
       ),
@@ -213,11 +216,19 @@ class TaskCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  task.name,
-                  style: const TextStyle(
-                    fontSize: 16,
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      task.name,
+                      style: const TextStyle(
+                        fontSize: 16,
+                      ),
+                    ),
+                    IconButton(onPressed: () {
+                      context.push(CreateTaskView.routeName, extra: {'t': task});
+                    }, icon: const Icon(Icons.edit)),
+                  ],
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
