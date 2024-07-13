@@ -8,7 +8,6 @@ import 'package:third_eye/pages/create_project_view.dart';
 import 'package:third_eye/widgets/project_details.dart';
 import 'package:third_eye/widgets/stage_card.dart';
 
-
 class Scheduler extends StatelessWidget {
   const Scheduler({super.key});
 
@@ -22,7 +21,7 @@ class Scheduler extends StatelessWidget {
             children: [
               Padding(
                 padding: EdgeInsets.symmetric(
-                    horizontal: defaultPadding30, vertical: 10),
+                    horizontal: defaultPadding, vertical: 10),
                 child: Row(
                   children: [
                     ElevatedButton.icon(

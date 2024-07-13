@@ -22,70 +22,63 @@ class TaskViewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         body: Padding(
-      padding: const EdgeInsets.fromLTRB(40, 30, 30, 10),
-      child: Row(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
+      padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          task.name,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20,
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            const Text(
-                              'Status: ',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
-                              ),
-                            ),
-                            //red circle
-                            Container(
-                              width: 20,
-                              height: 20,
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Colors.red,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                  Text(
+                    task.name,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
                     ),
                   ),
-                  TaskDetailsCard(
-                    task: task,
-                  ),
-                  const SizedBox(height: 20),
-                  CommentCard(
-                    comment: Comment(
-                      commenter: Member(
-                        name: 'Ashraful Islam',
-                        email: 'saim.29@outlook.com',
-                        id: '',
+                  Row(
+                    children: [
+                      const Text(
+                        'Status: ',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 20,
+                        ),
                       ),
-                      taskId: '',
-                      comment: 'This is a comment',
-                      time: DateTime.now(),
-                    ),
+                      //red circle
+                      Container(
+                        width: 20,
+                        height: 20,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: task.completed ? Colors.green : Colors.red,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
-          ),
-          const TaskViewButtons()
-        ],
+            TaskDetailsCard(
+              task: task,
+            ),
+            const SizedBox(height: 20),
+            CommentCard(
+              comment: Comment(
+                commenter: Member(
+                  name: 'Ashraful Islam',
+                  email: 'saim.29@outlook.com',
+                  id: '',
+                ),
+                taskId: '',
+                comment: 'This is a comment',
+                time: DateTime.now(),
+              ),
+            ),
+          ],
+        ),
       ),
     ));
   }
@@ -145,7 +138,6 @@ class TaskDetailsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-   
     return Card(
       color: textFieldColor,
       child: Padding(
@@ -156,75 +148,52 @@ class TaskDetailsCard extends StatelessWidget {
             Row(
               children: [
                 const Text(
-                  'Task: ',
-                 
-                ),
-                Text(
-                  task.name,
-                ),
-                Expanded(child: Container()),
-                PriorityIndicator(priority: task.priority.index)
-              ],
-            ),
-            Row(
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Text(
-                          'Deadline: ',
-                        ),
-                        Text(
-                          dateTimeToFormattedString(task.deadline),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(width: 20),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const Text(
-                          'Status: ',
-                          
-                        ),
-                        Text(
-                          task.completed ? 'Completed' : 'Not Completed',
-                          style: TextStyle(
-                              color: task.completed
-                                  ? Colors.green.shade200
-                                  : Colors.red.shade200),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Assigned: ',
-                  
-                ),
-                Expanded(
-                  child: Wrap(
-                    direction: Axis.horizontal,
-                    children: task.assignees
-                        .map(
-                          (user) => UserHandle(member: user),
-                        )
-                        .toList(),
+                  'Deadline: ',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
+                Text(
+                  dateTimeToFormattedString(task.deadline),
+                ),
               ],
+            ),
+            const SizedBox(width: 20),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Text(
+                      'Status: ',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      task.completed ? 'Completed' : 'Not Completed',
+                      style: TextStyle(
+                          color: task.completed
+                              ? Colors.green.shade200
+                              : Colors.red.shade200),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const Text(
+              'Assigned: ',
+            ),
+            SizedBox(
+              height: 50,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                children: task.assignees
+                    .map(
+                      (user) => UserHandle(member: user),
+                    )
+                    .toList(),
+              ),
             ),
             Container(
               height: 200,
@@ -251,85 +220,85 @@ class TaskDetailsCard extends StatelessWidget {
   }
 }
 
-class TaskViewButtons extends StatelessWidget {
-  const TaskViewButtons({
-    super.key,
-  });
+// class TaskViewButtons extends StatelessWidget {
+//   const TaskViewButtons({
+//     super.key,
+//   });
 
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(10),
-      child: SizedBox(
-        width: 115,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                showDialog(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return const Center(child: UpdateStatusCard());
-                    });
-              },
-              style: customElevatedButtonStyle.copyWith(
-                minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
-                backgroundColor: WidgetStatePropertyAll(
-                  Colors.grey.shade800,
-                ),
-                foregroundColor: const WidgetStatePropertyAll(Colors.white),
-              ),
-              child: const Text(
-                "Update Status",
-                textAlign: TextAlign.center,
-              ),
-            ),
-            const SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                showDialog(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return const Center(child: RaiseIssueCard());
-                    });
-              },
-              style: customElevatedButtonStyle.copyWith(
-                minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
-                backgroundColor: WidgetStatePropertyAll(
-                  Colors.grey.shade600,
-                ),
-                foregroundColor: const WidgetStatePropertyAll(Colors.white),
-              ),
-              child: const Text(
-                "Raise Issue",
-                textAlign: TextAlign.center,
-              ),
-            ),
-            const SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                //TODO add comment page
-              },
-              style: customElevatedButtonStyle.copyWith(
-                minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
-                backgroundColor: WidgetStatePropertyAll(
-                  Colors.grey.shade400,
-                ),
-                foregroundColor: const WidgetStatePropertyAll(Colors.white),
-              ),
-              child: const Text(
-                "Comment",
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: const EdgeInsets.all(10),
+//       child: SizedBox(
+//         width: 115,
+//         child: Column(
+//           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//           mainAxisSize: MainAxisSize.min,
+//           children: [
+//             ElevatedButton(
+//               onPressed: () {
+//                 showDialog(
+//                     context: context,
+//                     builder: (BuildContext context) {
+//                       return const Center(child: UpdateStatusCard());
+//                     });
+//               },
+//               style: customElevatedButtonStyle.copyWith(
+//                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
+//                 backgroundColor: WidgetStatePropertyAll(
+//                   Colors.grey.shade800,
+//                 ),
+//                 foregroundColor: const WidgetStatePropertyAll(Colors.white),
+//               ),
+//               child: const Text(
+//                 "Update Status",
+//                 textAlign: TextAlign.center,
+//               ),
+//             ),
+//             const SizedBox(height: 10),
+//             ElevatedButton(
+//               onPressed: () {
+//                 showDialog(
+//                     context: context,
+//                     builder: (BuildContext context) {
+//                       return const Center(child: RaiseIssueCard());
+//                     });
+//               },
+//               style: customElevatedButtonStyle.copyWith(
+//                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
+//                 backgroundColor: WidgetStatePropertyAll(
+//                   Colors.grey.shade600,
+//                 ),
+//                 foregroundColor: const WidgetStatePropertyAll(Colors.white),
+//               ),
+//               child: const Text(
+//                 "Raise Issue",
+//                 textAlign: TextAlign.center,
+//               ),
+//             ),
+//             const SizedBox(height: 10),
+//             ElevatedButton(
+//               onPressed: () {
+//                 //TODO add comment page
+//               },
+//               style: customElevatedButtonStyle.copyWith(
+//                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
+//                 backgroundColor: WidgetStatePropertyAll(
+//                   Colors.grey.shade400,
+//                 ),
+//                 foregroundColor: const WidgetStatePropertyAll(Colors.white),
+//               ),
+//               child: const Text(
+//                 "Comment",
+//                 textAlign: TextAlign.center,
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 class PriorityIndicator extends StatelessWidget {
   const PriorityIndicator({super.key, required this.priority});
@@ -364,11 +333,13 @@ class UserHandle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(4),
       child: Chip(
         label: Text(member.name),
-        color: WidgetStatePropertyAll(Theme.of(context).colorScheme.primary),
-        labelStyle: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+        color: WidgetStatePropertyAll(Theme.of(context).colorScheme.secondary),
+        labelStyle: TextStyle(
+          color: Theme.of(context).colorScheme.onSecondary,
+        ),
       ),
     );
   }

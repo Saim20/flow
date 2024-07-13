@@ -45,7 +45,7 @@ class _HomeViewState extends State<HomeView> {
               scrollDirection: Axis.horizontal,
               children: [
                 SizedBox(
-                  width: defaultPadding30,
+                  width: defaultPadding,
                 ),
                 // TODO Replace with real data
                 ...sampleDashboardCards,
@@ -69,7 +69,7 @@ class _HomeViewState extends State<HomeView> {
               scrollDirection: Axis.horizontal,
               children: [
                 SizedBox(
-                  width: defaultPadding30,
+                  width: defaultPadding,
                 ),
                 // TODO Replace with real data
                 ...sampleAnalysisCards,
@@ -81,29 +81,26 @@ class _HomeViewState extends State<HomeView> {
           ),
           //Analysis Cards end
           Padding(
-            padding: EdgeInsets.only(right: defaultPadding30),
+            padding: EdgeInsets.only(right: defaultPadding),
             child: const Row(
               children: [
                 SectionHeader(title: 'News & Reminders'),
                 Spacer(),
                 //TODO: Add News if manager
-                NewsEditButtons()
+                // NewsEditButtons()
               ],
             ),
           ),
           const SizedBox(height: 10),
 
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: defaultPadding30),
+            padding: EdgeInsets.symmetric(horizontal: defaultPadding),
             child: const NewsAndRemindersSection(),
           ),
           //News & Reminder end
           const SizedBox(height: 20),
           // Project Scheduler
-          Padding(
-            padding: EdgeInsets.only(right: defaultPadding30),
-            child: const SectionHeader(title: 'Project Scheduler'),
-          ),
+          const SectionHeader(title: 'Project Scheduler'),
           const SizedBox(height: 10),
           const Scheduler(),
           // Project Scheduler end

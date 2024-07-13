@@ -59,7 +59,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
       body: Form(
         key: formKey,
         child: ListView(
-          padding: EdgeInsets.symmetric(horizontal: defaultPadding30),
+          padding: EdgeInsets.symmetric(horizontal: defaultPadding),
           children: [
             TextFormField(
               controller: nameController,

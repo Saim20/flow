@@ -21,7 +21,7 @@ ButtonStyle defaultBlueElevatedButtonStyle = ButtonStyle(
   foregroundColor: const WidgetStatePropertyAll(Colors.white),
 );
 
-double defaultPadding30 = 30;
+double defaultPadding = 20;
 double defaultPadding10 = 10;
 
 TextStyle defaultHeadingStyle = const TextStyle(

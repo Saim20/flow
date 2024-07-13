@@ -67,7 +67,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
       body: Form(
         key: formKey,
         child: ListView(
-          padding: EdgeInsets.symmetric(horizontal: defaultPadding30),
+          padding: EdgeInsets.symmetric(horizontal: defaultPadding),
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
