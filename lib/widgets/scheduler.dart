@@ -139,7 +139,7 @@ class ProjectsDetails extends StatelessWidget {
               ),
               ElevatedButton.icon(
                 onPressed: () {
-                  context.push(CreateTaskView.routeName, extra: project);
+                  context.push(CreateTaskView.routeName, extra: {'p':project, 't':null});
                 },
                 icon: const Icon(Icons.add),
                 label: const Text('Add Task'),

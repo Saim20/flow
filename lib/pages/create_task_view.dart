@@ -11,11 +11,13 @@ class CreateTaskView extends StatefulWidget {
   const CreateTaskView({
     super.key,
     this.project,
+    this.task,
   });
 
   static const routeName = '/create_task';
 
   final Project? project;
+  final Task? task;
 
   @override
   State<CreateTaskView> createState() => _CreateTaskViewState();
@@ -36,6 +38,16 @@ class _CreateTaskViewState extends State<CreateTaskView> {
   void initState() {
     selectedMilestone = widget.project?.milestones.first;
     super.initState();
+
+    if (widget.task != null) {
+      nameController.text = widget.task!.name;
+      descriptionController.text = widget.task!.description;
+      selectedMilestone = widget.task!.milestone;
+      selectedPriority = widget.task!.priority;
+      selectedDeadline = widget.task!.deadline;
+      selectedStart = widget.task!.start;
+      selectedAssignees = widget.task!.assignees;
+    }
   }
 
   @override
@@ -192,7 +204,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                   }
                 }
               },
-              child: const Text('Create Task'),
+              child: const Text('Save Task'),
             ),
           ],
         ),

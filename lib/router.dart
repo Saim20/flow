@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
 import 'package:third_eye/pages/create_process_view.dart';
 import 'package:third_eye/pages/create_project_view.dart';
@@ -102,8 +103,15 @@ class AppRouter {
             ),
             GoRoute(
               path: CreateTaskView.routeName,
-              pageBuilder: (context, state) => const NoTransitionPage(
-                child: CreateTaskView(),
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: CreateTaskView(
+                  project: (state.extra as Map<String, dynamic>)['p'] != null
+                      ? (state.extra as Map<String, dynamic>)['p'] as Project
+                      : null,
+                  task: (state.extra as Map<String, dynamic>)['t'] != null
+                      ? (state.extra as Map<String, dynamic>)['t'] as Task
+                      : null,
+                ),
               ),
             ),
           ],
