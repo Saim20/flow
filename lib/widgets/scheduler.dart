@@ -6,6 +6,7 @@ import 'package:third_eye/helpers/date_time_helpers.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
+import 'package:third_eye/pages/create_task_view.dart';
 import 'package:third_eye/pages/task_details_view.dart';
 
 class Scheduler extends StatelessWidget {
@@ -126,12 +127,24 @@ class ProjectsDetails extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Project: ${project.name}',
-            style: const TextStyle(
-              fontSize: 25,
-              fontWeight: FontWeight.bold,
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Project: ${project.name}',
+                style: const TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              ElevatedButton.icon(
+                onPressed: () {
+                  context.push(CreateTaskView.routeName, extra: project);
+                },
+                icon: const Icon(Icons.add),
+                label: const Text('Add Task'),
+              ),
+            ],
           ),
           SizedBox(
             height: 50,

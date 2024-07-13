@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/member.dart';
+import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
 import 'package:third_eye/widgets/loading_button.dart';
 
@@ -20,8 +21,7 @@ class CreateTaskView extends StatefulWidget {
 class _CreateTaskViewState extends State<CreateTaskView> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
-  final TextEditingController milestoneController = TextEditingController();
-  String? selectedProject;
+  String? selectedMilestone;
   Priority selectedPriority = Priority.medium;
   DateTime selectedDeadline = DateTime.now().add(const Duration(days: 7));
   DateTime? selectedStart;
@@ -37,7 +37,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
     if (widget.task != null) {
       nameController.text = widget.task!.name;
       descriptionController.text = widget.task!.description;
-      selectedProject = widget.task!.projectId;
       selectedPriority = widget.task!.priority;
       selectedDeadline = widget.task!.deadline;
       selectedStart = widget.task!.start;
@@ -77,27 +76,32 @@ class _CreateTaskViewState extends State<CreateTaskView> {
               },
             ),
             const SizedBox(height: 20),
-            DropdownButtonFormField<String>(
-              value: selectedProject,
-              decoration: const InputDecoration(hintText: 'Project'),
-              items: dataController.projects.entries.map((entry) {
-                return DropdownMenuItem(
-                  value: entry.key,
-                  child: Text(entry.value.name),
-                );
-              }).toList(),
-              onChanged: (String? newValue) {
-                setState(() {
-                  selectedProject = newValue;
-                });
-              },
-            ),
+            if (widget.project != null)
+              const Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Text('Milestone', style: TextStyle(fontSize: 16)),
+              ),
+            if (widget.project != null)
+              DropdownButtonFormField<String>(
+                value: selectedMilestone,
+                decoration: const InputDecoration(hintText: 'Milestone'),
+                items: widget.project!.milestones.map((milestone) {
+                  return DropdownMenuItem(
+                    value: milestone,
+                    child: Text(milestone),
+                  );
+                }).toList(),
+                onChanged: (newValue) {
+                  setState(() {
+                    selectedMilestone = newValue;
+                  });
+                },
+              ),
             const SizedBox(height: 20),
-            TextFormField(
-              controller: milestoneController,
-              decoration: const InputDecoration(hintText: 'Milestone'),
+            const Padding(
+              padding: EdgeInsets.all(8.0),
+              child: Text('Priority', style: TextStyle(fontSize: 16)),
             ),
-            const SizedBox(height: 20),
             DropdownButtonFormField<Priority>(
               value: selectedPriority,
               decoration: const InputDecoration(hintText: 'Priority'),
@@ -172,8 +176,8 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     description: descriptionController.text,
                     assignees: selectedAssignees,
                     deadline: selectedDeadline,
-                    milestone: milestoneController.text,
-                    projectId: selectedProject,
+                    milestone: selectedMilestone,
+                    projectId: widget.project!.id,
                     priority: selectedPriority,
                     start: selectedStart,
                   );

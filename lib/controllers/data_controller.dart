@@ -215,15 +215,15 @@ class DataController with ChangeNotifier {
 
   Future<String> uploadTask(Task task) async {
     try {
-      await _store
+      final doc = await _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('tasks')
           .add(task.toMap());
-      return 'success';
+      return doc.id;
     } catch (e) {
       log(e.toString());
-      return 'Failed to upload task';
+      return 'failed';
     }
   }
 
