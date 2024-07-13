@@ -25,7 +25,6 @@ class Scheduler extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // TODO add a button to add a project
                 ...dataController.processes.values.map(
                   (process) {
                     return Column(
@@ -42,7 +41,6 @@ class Scheduler extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              //TODO if manager
                               const Spacer(),
                               const ProcessButtons(),
                             ],
@@ -71,7 +69,6 @@ class Scheduler extends StatelessWidget {
                     );
                   },
                 ),
-                // TODO add a button to add a process
                 const SizedBox(
                   height: 20,
                 ),

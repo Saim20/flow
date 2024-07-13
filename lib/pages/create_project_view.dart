@@ -184,6 +184,9 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
                 if (formKey.currentState!.validate()) {
+                  if(selectedLead != null){
+                    selectedEmployees.remove(selectedLead);
+                  }
                   Project project = Project(
                     name: nameController.text,
                     description: descriptionController.text,

@@ -41,13 +41,19 @@ class DataController with ChangeNotifier {
     retrieveCompanyMembers().then((value) {
       if (value == 'success') {
         log('Members retrieved');
-        retrieveCompanyProjects().then((value) {
+        retrieveCompanyTasks().then((value) {
           if (value == 'success') {
-            log('Projects retrieved');
-            retrieveCompanyProcesses().then((value) {
+            log('Tasks retrieved');
+            retrieveCompanyProjects().then((value) {
               if (value == 'success') {
-                notifyListeners();
-                log('Processes retrieved');
+                log('Projects retrieved');
+                retrieveCompanyProcesses().then((value) {
+                  if (value == 'success') {
+                    log('Processes retrieved');
+                  } else {
+                    log(value);
+                  }
+                });
               } else {
                 log(value);
               }
@@ -191,6 +197,8 @@ class DataController with ChangeNotifier {
           .doc('data')
           .collection('processes')
           .add(process.toMap());
+      processes[doc.id] = process;
+      notifyListeners();
       return doc.id;
     } catch (e) {
       log(e.toString());
@@ -206,6 +214,8 @@ class DataController with ChangeNotifier {
           .doc('data')
           .collection('projects')
           .add(project.toMap());
+      projects[doc.id] = project;
+      notifyListeners();
       return doc.id;
     } catch (e) {
       log(e.toString());
@@ -220,6 +230,8 @@ class DataController with ChangeNotifier {
           .doc('data')
           .collection('tasks')
           .add(task.toMap());
+      tasks[doc.id] = task;
+      notifyListeners();
       return doc.id;
     } catch (e) {
       log(e.toString());
@@ -241,6 +253,57 @@ class DataController with ChangeNotifier {
     }
   }
 
+  Future<String> updateTask(Task task) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('tasks')
+          .doc(task.id)
+          .update(task.toMap());
+      tasks[task.id!] = task;
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update task';
+    }
+  }
+
+  Future<String> updateProject(Project project) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('projects')
+          .doc(project.id)
+          .update(project.toMap());
+      projects[project.id!] = project;
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update project';
+    }
+  }
+
+  Future<String> updateProcess(Process process) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('processes')
+          .doc(process.id)
+          .update(process.toMap());
+      processes[process.id!] = process;
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update process';
+    }
+  }
+
   Future<String> retrieveCompanyMembers() async {
     try {
       _store
@@ -258,25 +321,6 @@ class DataController with ChangeNotifier {
     } catch (e) {
       log(e.toString());
       return 'Failed to retrieve members';
-    }
-  }
-
-  Future<String> retrieveCompanyTasks() async {
-    try {
-      final tasksCollection = await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('tasks')
-          .get();
-      if (tasksCollection.docs.isNotEmpty) {
-        for (var doc in tasksCollection.docs) {
-          tasks[doc.id] = Task.fromMap(doc.data(), this);
-        }
-      }
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to retrieve tasks';
     }
   }
 
@@ -302,6 +346,25 @@ class DataController with ChangeNotifier {
     }
   }
 
+  Future<String> retrieveCompanyTasks() async {
+    try {
+      final tasksCollection = await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('tasks')
+          .get();
+      if (tasksCollection.docs.isNotEmpty) {
+        for (var doc in tasksCollection.docs) {
+          tasks[doc.id] = Task.fromMap(doc.data(), this, doc.id);
+        }
+      }
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to retrieve tasks';
+    }
+  }
+
   Future<String> retrieveCompanyProjects() async {
     try {
       final projectsCollection = await _store
@@ -314,6 +377,18 @@ class DataController with ChangeNotifier {
           projects[doc.id] = Project.fromMap(doc.data(), this, doc.id);
         }
       }
+
+      // ? Link Tasks to Projects
+      projects.map((key, project) {
+        List<Task> tasks = [];
+        for (var task in this.tasks.values) {
+          if (task.projectId == project.id) {
+            tasks.add(task);
+          }
+        }
+        projects[project.id]!.tasks = tasks;
+        return MapEntry(key, project);
+      });
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -333,6 +408,8 @@ class DataController with ChangeNotifier {
           processes[doc.id] = Process.fromMap(doc.data(), doc.id);
         }
       }
+
+      // ? Link Projects to Processes
       processes.map((key, process) {
         List<Stage> stages = [];
         for (var stage in process.stages) {
@@ -350,6 +427,7 @@ class DataController with ChangeNotifier {
         processes[process.id]!.stages = stages;
         return MapEntry(key, process);
       });
+
       return 'success';
     } catch (e) {
       log(e.toString());
