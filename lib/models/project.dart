@@ -10,6 +10,7 @@ class Project /* Client */ {
   String description;
   String name;
   List<Task> tasks;
+  List<String> milestones;
   Member? lead; // can be empty
   List<Member> employees;
 
@@ -17,6 +18,7 @@ class Project /* Client */ {
     required this.name,
     required this.employees,
     required this.description,
+    required this.milestones,
     this.id,
     this.lead,
     this.department,
@@ -34,6 +36,7 @@ class Project /* Client */ {
       'department': department,
       'processId': processId,
       'currentStage': currentStage,
+      'milestones': milestones,
     };
   }
 
@@ -50,6 +53,7 @@ class Project /* Client */ {
       department: map['department'],
       processId: map['processId'],
       currentStage: map['currentStage'],
+      milestones: map['milestones'] as List<String>,
     );
   }
 }

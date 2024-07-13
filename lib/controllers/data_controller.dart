@@ -201,19 +201,15 @@ class DataController with ChangeNotifier {
   Future<String> uploadProject(Project project) async {
     try {
       log('uploading project ${project.name}');
-      await _store
+      final doc = await _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('projects')
           .add(project.toMap());
-      for (var task in project.tasks) {
-        task.projectId = project.id;
-        await uploadTask(task);
-      }
-      return "success";
+      return doc.id;
     } catch (e) {
       log(e.toString());
-      return "Failed to upload project";
+      return "failed";
     }
   }
 

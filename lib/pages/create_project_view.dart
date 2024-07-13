@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/data_controller.dart';
@@ -19,11 +21,13 @@ class CreateProjectView extends StatefulWidget {
 class _CreateProjectViewState extends State<CreateProjectView> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController milestoneController = TextEditingController();
   String? selectedProcess;
   String? selectedStage;
   String? selectedDepartment;
   Member? selectedLead;
   List<Member> selectedEmployees = [];
+  List<String> milestones = [];
   bool isLoading = false;
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
@@ -142,50 +146,78 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                 });
               },
             ),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    controller: milestoneController,
+                    decoration: const InputDecoration(hintText: 'Milestone'),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                IconButton.filled(
+                  color: Colors.white,
+                  onPressed: () {
+                    setState(() {
+                      milestones.add(milestoneController.text);
+                      milestoneController.clear();
+                    });
+                  },
+                  icon: const Icon(Icons.add),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            // List tiles for milestones
+            ...milestones.map((milestone) {
+              return ListTile(
+                title: Text(milestone),
+                trailing: IconButton(
+                  onPressed: () {
+                    setState(() {
+                      milestones.remove(milestone);
+                    });
+                  },
+                  icon: const Icon(Icons.delete),
+                ),
+              );
+            }).toList(),
             const SizedBox(height: 30),
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
-              onPressed: isLoading
-                  ? null
-                  : () async {
-                      setState(() {
-                        isLoading = true;
-                      });
-                      if (formKey.currentState!.validate()) {
-                        Project project = Project(
-                          name: nameController.text,
-                          description: descriptionController.text,
-                          employees: selectedEmployees,
-                          lead: selectedLead,
-                          department: selectedDepartment,
-                          processId: selectedProcess,
-                          currentStage: selectedStage,
-                        );
+              onPressed: () async {
+                if (formKey.currentState!.validate()) {
+                  Project project = Project(
+                    name: nameController.text,
+                    description: descriptionController.text,
+                    employees: selectedEmployees,
+                    lead: selectedLead,
+                    milestones: milestones,
+                    department: selectedDepartment,
+                    processId: selectedProcess,
+                    currentStage: selectedStage,
+                  );
 
-                        String result =
-                            await dataController.uploadProject(project);
-                        if (result == 'failed') {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text('Failed to create project')),
-                          );
-                        } else {
-                          project.id = result;
-                          dataController.projects[result] = project;
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text('Project created successfully')),
-                          );
-                          context.pop();
-                        }
-                      }
-
-                      setState(() {
-                        isLoading = false;
-                      });
-                    },
+                  String result = await dataController.uploadProject(project);
+                  if (result == 'failed') {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Failed to create project')),
+                    );
+                  } else {
+                    project.id = result;
+                    dataController.projects[result] = project;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                          content: Text('Project created successfully')),
+                    );
+                    context.pop();
+                  }
+                }
+              },
               child: const Text('Create Project'),
             ),
+            const SizedBox(height: 20),
           ],
         ),
       ),
@@ -248,7 +280,7 @@ class _MultiSelectChipState extends State<MultiSelectChip> {
       }
     }
 
-    return [...choicesTicked,...choicesNotTicked];
+    return [...choicesTicked, ...choicesNotTicked];
   }
 
   @override
