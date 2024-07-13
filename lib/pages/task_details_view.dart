@@ -21,66 +21,69 @@ class TaskViewPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+        appBar: AppBar(
+          title: const Text('Task Details'),
+        ),
         body: Padding(
-      padding: EdgeInsets.symmetric(horizontal: defaultPadding),
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    task.name,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
-                    ),
-                  ),
-                  Row(
+          padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Status: ',
-                        style: TextStyle(
+                      Text(
+                        task.name,
+                        style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 20,
                         ),
                       ),
-                      //red circle
-                      Container(
-                        width: 20,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: task.completed ? Colors.green : Colors.red,
-                        ),
+                      Row(
+                        children: [
+                          const Text(
+                            'Status: ',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20,
+                            ),
+                          ),
+                          //red circle
+                          Container(
+                            width: 20,
+                            height: 20,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: task.completed ? Colors.green : Colors.red,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
-            ),
-            TaskDetailsCard(
-              task: task,
-            ),
-            const SizedBox(height: 20),
-            CommentCard(
-              comment: Comment(
-                commenter: Member(
-                  name: 'Ashraful Islam',
-                  email: 'saim.29@outlook.com',
-                  id: '',
                 ),
-                taskId: '',
-                comment: 'This is a comment',
-                time: DateTime.now(),
-              ),
+                TaskDetailsCard(
+                  task: task,
+                ),
+                const SizedBox(height: 20),
+                CommentCard(
+                  comment: Comment(
+                    commenter: Member(
+                      name: 'Ashraful Islam',
+                      email: 'saim.29@outlook.com',
+                      id: '',
+                    ),
+                    taskId: '',
+                    comment: 'This is a comment',
+                    time: DateTime.now(),
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
-    ));
+          ),
+        ));
   }
 }
 
@@ -183,6 +186,9 @@ class TaskDetailsCard extends StatelessWidget {
             ),
             const Text(
               'Assigned: ',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
             ),
             SizedBox(
               height: 50,
