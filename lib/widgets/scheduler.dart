@@ -184,12 +184,12 @@ class ProjectsDetails extends StatelessWidget {
             ),
           ),
           Wrap(
-            children: sampleTasks.map((task) => TaskCard(task: task)).toList(),
-            // (project.tasks.length < 4
-            //         ? project.tasks
-            //         : project.tasks.sublist(0, 4))
-            //     .map((task) => TaskCard(task: task))
-            //     .toList(),
+            children: //sampleTasks.map((task) => TaskCard(task: task)).toList(),
+            (project.tasks.length < 4
+                    ? project.tasks
+                    : project.tasks.sublist(0, 4))
+                .map((task) => TaskCard(task: task))
+                .toList(),
           )
         ],
       ),
