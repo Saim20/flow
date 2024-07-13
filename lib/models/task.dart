@@ -47,7 +47,7 @@ class Task {
   }
 
   factory Task.fromMap(
-      Map<String, dynamic> map, DataController dataController) {
+      Map<String, dynamic> map, DataController dataController,String id) {
     return Task(
       name: map['name'],
       completed: map['completed'],
@@ -58,7 +58,7 @@ class Task {
       description: map['description'],
       priority: Priority.values[map['priority']],
       projectId: map['projectId'],
-      id: map['id'],
+      id: id,
       start: map['start']?.toDate(),
     );
   }
