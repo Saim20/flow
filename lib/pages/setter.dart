@@ -32,7 +32,7 @@ class _SetterState extends State<Setter> {
 
   @override
   Widget build(BuildContext context) {
-    return CreateProjectView();
+    return CreateTaskView();
     // * Loading state
     // if (authController.loggedIn == true && authController.user == null) {
     //   return const LoadingScreen();
