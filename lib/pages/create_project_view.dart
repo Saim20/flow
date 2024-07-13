@@ -84,12 +84,6 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                   selectedStage = null; // Reset stage when process changes
                 });
               },
-              validator: (value) {
-                if (value == null) {
-                  return 'Please select a process';
-                }
-                return null;
-              },
             ),
             const SizedBox(height: 20),
             DropdownButtonFormField<String>(
@@ -108,12 +102,6 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                 setState(() {
                   selectedStage = newValue;
                 });
-              },
-              validator: (value) {
-                if (value == null) {
-                  return 'Please select a stage';
-                }
-                return null;
               },
             ),
             const SizedBox(height: 20),

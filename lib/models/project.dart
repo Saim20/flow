@@ -42,18 +42,20 @@ class Project /* Client */ {
 
   factory Project.fromMap(
       Map<String, dynamic> map, DataController dataController, String id) {
+    List<String> milestones =
+        map['milestones'] == null ? [] : List<String>.from(map['milestones']);
     return Project(
       id: id,
       name: map['name'],
       description: map['description'],
-      lead: dataController.getMember(map['lead'])!,
+      lead: map['lead'] == null ? null : dataController.getMember(map['lead']),
       employees: map['members']
           .map<Member>((e) => dataController.getMember(e)!)
           .toList(),
       department: map['department'],
       processId: map['processId'],
       currentStage: map['currentStage'],
-      milestones: map['milestones'] as List<String>,
+      milestones: milestones,
     );
   }
 }
