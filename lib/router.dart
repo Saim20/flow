@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/models/process.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
 import 'package:third_eye/pages/create_process_view.dart';
@@ -8,6 +9,7 @@ import 'package:third_eye/pages/create_task_view.dart';
 import 'package:third_eye/pages/pro.dart';
 import 'package:third_eye/pages/account_entry_view.dart';
 import 'package:third_eye/pages/entries_view.dart';
+import 'package:third_eye/pages/process_view.dart';
 import 'package:third_eye/pages/reports_view.dart';
 import 'package:third_eye/pages/profile_view.dart';
 import 'package:third_eye/pages/forgot_password_view.dart';
@@ -114,6 +116,14 @@ class AppRouter {
                 ),
               ),
             ),
+            GoRoute(
+              path: ProcessView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: ProcessView(
+                  process: state.extra as Process,
+                ),
+              ),
+            )
           ],
           builder: (context, state, child) {
             return Nav(

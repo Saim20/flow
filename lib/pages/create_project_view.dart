@@ -10,9 +10,11 @@ import 'package:third_eye/models/process.dart';
 import 'package:third_eye/widgets/loading_button.dart';
 
 class CreateProjectView extends StatefulWidget {
-  const CreateProjectView({super.key});
+  const CreateProjectView({super.key, this.project});
 
   static const routeName = '/create_project';
+
+  final Project? project;
 
   @override
   State<CreateProjectView> createState() => _CreateProjectViewState();

@@ -39,6 +39,7 @@ class Project /* Client */ {
       'milestones': milestones,
     };
   }
+  
 
   factory Project.fromMap(
       Map<String, dynamic> map, DataController dataController, String id) {

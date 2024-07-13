@@ -10,6 +10,8 @@ import 'package:third_eye/pages/create_task_view.dart';
 import 'package:third_eye/pages/task_details_view.dart';
 import 'package:third_eye/samples.dart';
 
+import '../pages/process_view.dart';
+
 class Scheduler extends StatelessWidget {
   const Scheduler({super.key});
 
@@ -59,6 +61,7 @@ class Scheduler extends StatelessWidget {
                                 (stage) => StageCard(
                                   stage: stage,
                                   projects: stage.projects,
+                                  process: process,
                                 ),
                               )
                             ],
@@ -256,8 +259,10 @@ class StageCard extends StatelessWidget {
     super.key,
     required this.stage,
     required this.projects,
+    required this.process
   });
 
+  final Process process;
   final Stage stage;
   final List<Project> projects;
 
@@ -317,25 +322,30 @@ class StageCard extends StatelessWidget {
               height: 240,
               child: Card(
                 color: Theme.of(context).colorScheme.secondary,
-                child: Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ...projects.map(
-                        (project) => Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            ' • ${project.name}',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                              color: Theme.of(context).colorScheme.onSecondary,
+                child: InkWell(
+                  onTap: () {
+                    context.push(ProcessView.routeName, extra: process);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(12.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ...projects.map(
+                          (project) => Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Text(
+                              ' • ${project.name}',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                                color: Theme.of(context).colorScheme.onSecondary,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
