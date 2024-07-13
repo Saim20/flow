@@ -66,12 +66,18 @@ class _CreateProjectViewState extends State<CreateProjectView> {
             DropdownButtonFormField<String>(
               value: selectedProcess,
               decoration: const InputDecoration(hintText: 'Process'),
-              items: dataController.processes.entries.map((entry) {
-                return DropdownMenuItem(
-                  value: entry.key,
-                  child: Text(entry.value.name),
-                );
-              }).toList(),
+              items: [
+                const DropdownMenuItem(
+                  value: null,
+                  child: Text('None'),
+                ),
+                ...dataController.processes.entries.map((entry) {
+                  return DropdownMenuItem(
+                    value: entry.key,
+                    child: Text(entry.value.name),
+                  );
+                }),
+              ],
               onChanged: (String? newValue) {
                 setState(() {
                   selectedProcess = newValue;
