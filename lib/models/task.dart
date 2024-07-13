@@ -27,6 +27,7 @@ class Task {
     this.completed = false,
     this.start,
     this.id,
+    this.department,
   });
 
   Map<String, dynamic> toMap() {

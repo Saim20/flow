@@ -7,9 +7,11 @@ import 'package:third_eye/models/task.dart';
 import 'package:third_eye/widgets/loading_button.dart';
 
 class CreateTaskView extends StatefulWidget {
-  const CreateTaskView({super.key});
+  const CreateTaskView({super.key, this.task});
 
   static const routeName = '/create_task';
+
+  final Task? task;
 
   @override
   State<CreateTaskView> createState() => _CreateTaskViewState();
@@ -26,6 +28,22 @@ class _CreateTaskViewState extends State<CreateTaskView> {
   List<Member> selectedAssignees = [];
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    if (widget.task != null) {
+      nameController.text = widget.task!.name;
+      descriptionController.text = widget.task!.description;
+      selectedProject = widget.task!.projectId;
+      selectedPriority = widget.task!.priority;
+      selectedDeadline = widget.task!.deadline;
+      selectedStart = widget.task!.start;
+      selectedAssignees = widget.task!.assignees;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
