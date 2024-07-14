@@ -23,8 +23,11 @@ class DataController with ChangeNotifier {
 
   Map<String, Member> members = {};
   Map<String, Task> tasks = {};
+  bool initialTasksLoaded = false;
   Map<String, Project> projects = {};
+  bool initialProjectsLoaded = false;
   Map<String, Process> processes = {};
+  bool initialProcessesLoaded = false;
 
   List<NameLink>? sheets;
   List<NameLink>? dataTables;
@@ -38,35 +41,7 @@ class DataController with ChangeNotifier {
         _store.collection(_authController!.user!.company!).doc('data');
     getSheets(companyDataPath);
     getTables(companyDataPath);
-    retrieveCompanyMembers().then((value) {
-      if (value == 'success') {
-        log('Members retrieved');
-        retrieveCompanyTasks().then((value) {
-          if (value == 'success') {
-            log('Tasks retrieved');
-            retrieveCompanyProjects().then((value) {
-              if (value == 'success') {
-                log('Projects retrieved');
-                retrieveCompanyProcesses().then((value) {
-                  if (value == 'success') {
-                    log('Processes retrieved');
-                    notifyListeners();
-                  } else {
-                    log(value);
-                  }
-                });
-              } else {
-                log(value);
-              }
-            });
-          } else {
-            log(value);
-          }
-        });
-      } else {
-        log(value);
-      }
-    });
+    initializeCompanyData();
   }
 
   void userPostLogin() {}
@@ -257,7 +232,7 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> retrieveCompanyMembers() async {
+  Future<String> initializeCompanyData() async {
     try {
       _store
           .collection('users')
@@ -267,6 +242,11 @@ class DataController with ChangeNotifier {
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
             members[doc.id] = Member.fromMap(doc.data(), doc.id);
+          }
+          notifyListeners();
+          if (!initialTasksLoaded) {
+            retrieveCompanyTasks();
+            initialTasksLoaded = true;
           }
         }
       });
@@ -301,16 +281,23 @@ class DataController with ChangeNotifier {
 
   Future<String> retrieveCompanyTasks() async {
     try {
-      final tasksCollection = await _store
+      final tasksStream = await _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('tasks')
-          .get();
-      if (tasksCollection.docs.isNotEmpty) {
-        for (var doc in tasksCollection.docs) {
-          tasks[doc.id] = Task.fromMap(doc.data(), this, doc.id);
+          .snapshots();
+      tasksStream.listen((event) {
+        if (event.docs.isNotEmpty) {
+          for (var doc in event.docs) {
+            addTask(doc.id, Task.fromMap(doc.data(), this, doc.id));
+          }
+          notifyListeners();
+          if (!initialProjectsLoaded) {
+            retrieveCompanyProjects();
+            initialProjectsLoaded = true;
+          }
         }
-      }
+      });
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -320,27 +307,22 @@ class DataController with ChangeNotifier {
 
   Future<String> retrieveCompanyProjects() async {
     try {
-      final projectsCollection = await _store
+      final projectsStream = _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('projects')
-          .get();
-      if (projectsCollection.docs.isNotEmpty) {
-        for (var doc in projectsCollection.docs) {
-          projects[doc.id] = Project.fromMap(doc.data(), this, doc.id);
-        }
-      }
-
-      // ? Link Tasks to Projects
-      projects.map((key, project) {
-        List<Task> tasks = [];
-        for (var task in this.tasks.values) {
-          if (task.projectId == project.id) {
-            tasks.add(task);
+          .snapshots();
+      projectsStream.listen((event) {
+        if (event.docs.isNotEmpty) {
+          for (var doc in event.docs) {
+            addProject(doc.id, Project.fromMap(doc.data(), this, doc.id));
           }
+          notifyListeners();
         }
-        projects[project.id]!.tasks = tasks;
-        return MapEntry(key, project);
+        if (!initialProcessesLoaded) {
+          retrieveCompanyProcesses();
+          initialProcessesLoaded = true;
+        }
       });
       return 'success';
     } catch (e) {
@@ -351,36 +333,21 @@ class DataController with ChangeNotifier {
 
   Future<String> retrieveCompanyProcesses() async {
     try {
-      final processesCollection = await _store
+      final processesStream = _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('processes')
-          .get();
-      if (processesCollection.docs.isNotEmpty) {
-        for (var doc in processesCollection.docs) {
-          processes[doc.id] = Process.fromMap(doc.data(), doc.id);
-        }
-      }
-
-      // ? Link Projects to Processes
-      processes.map((key, process) {
-        List<Stage> stages = [];
-        for (var stage in process.stages) {
-          Stage newStage = stage;
-          List<Project> newProjects = [];
-          for (var project in projects.values) {
-            if ((project.processId ?? '') == process.id &&
-                project.currentStage == stage.name) {
-              newProjects.add(project);
+          .snapshots();
+      processesStream.listen(
+        (event) {
+          if (event.docs.isNotEmpty) {
+            for (var doc in event.docs) {
+              addProcess(doc.id, Process.fromMap(doc.data(), doc.id));
             }
+            notifyListeners();
           }
-          newStage.projects = newProjects;
-          stages.add(newStage);
-        }
-        processes[process.id]!.stages = stages;
-        return MapEntry(key, process);
-      });
-
+        },
+      );
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -423,20 +390,19 @@ class DataController with ChangeNotifier {
     projects[id]!.tasks = projectTasks;
 
     // ? Check if this belongs to a process
-    if (project.processId != null) {
+    if (project.processId != null && processes[project.processId!] != null) {
       List<Project> stageProjects = processes[project.processId!]!
           .stages
           .firstWhere((element) => element.name == project.currentStage)
           .projects
           .toList();
       // ? Remove old project from current stage
-      stageProjects
-          .removeWhere((element) => element.id == project.id);
+      stageProjects.removeWhere((element) => element.id == project.id);
       // ? Add new project to current stage
-      stageProjects
-          .add(project);
+      stageProjects.add(project);
 
-      processes[project.processId!]!.stages
+      processes[project.processId!]!
+          .stages
           .firstWhere((element) => element.name == project.currentStage)
           .projects = stageProjects;
     }
@@ -446,7 +412,7 @@ class DataController with ChangeNotifier {
   void addTask(String id, Task task) {
     tasks[id] = task;
     // ? Check if this belongs to a project
-    if (task.projectId != null) {
+    if (task.projectId != null && projects[task.projectId!] != null) {
       List<Task> tasks = projects[task.projectId!]!.tasks.toList();
       // ? Remove old task from project
       tasks.removeWhere((element) => element.id == id);
@@ -466,7 +432,6 @@ class DataController with ChangeNotifier {
           .collection('tasks')
           .doc(task.id)
           .update(task.toMap());
-      addTask(task.id!, task);
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -483,7 +448,6 @@ class DataController with ChangeNotifier {
           .collection('projects')
           .doc(project.id)
           .update(project.toMap());
-      addProject(project.id!, project);
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -500,7 +464,6 @@ class DataController with ChangeNotifier {
           .collection('processes')
           .doc(process.id)
           .update(process.toMap());
-      addProcess(process.id!, process);
       notifyListeners();
       return 'success';
     } catch (e) {

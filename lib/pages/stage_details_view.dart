@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/pages/create_client_view.dart';
 import 'package:third_eye/widgets/project_details.dart';
@@ -22,16 +23,21 @@ class StageDetailsView extends StatelessWidget {
         title: Text(process.name),
       ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ElevatedButton.icon(
-            onPressed: () {
-              context.push(CreateClientView.routeName, extra: {
-                'process': process,
-                'stage': stage,
-              });
-            },
-            label: const Text('Add Client'),
-            icon: const Icon(Icons.add),
+          Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: defaultPadding, vertical: defaultPadding10),
+            child: ElevatedButton.icon(
+              onPressed: () {
+                context.push(CreateClientView.routeName, extra: {
+                  'process': process,
+                  'stage': stage,
+                });
+              },
+              label: const Text('Add Client'),
+              icon: const Icon(Icons.add),
+            ),
           ),
           Expanded(
             child: ListView.builder(

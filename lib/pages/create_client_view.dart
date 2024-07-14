@@ -156,7 +156,7 @@ class _CreateClientViewState extends State<CreateClientView> {
                     if (result == 'failed') {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Failed to create project'),
+                          content: Text('Failed to create client'),
                         ),
                       );
                     } else {
@@ -164,7 +164,7 @@ class _CreateClientViewState extends State<CreateClientView> {
                       dataController.addProject(project.id!, project);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Project created successfully'),
+                          content: Text('Client created successfully'),
                         ),
                       );
                       context.pop();
@@ -174,7 +174,7 @@ class _CreateClientViewState extends State<CreateClientView> {
                     resultProcessor(
                       result: result,
                       context: context,
-                      successMessage: 'Project updated successfully',
+                      successMessage: 'Client updated successfully',
                     );
                     context.pop();
                   }

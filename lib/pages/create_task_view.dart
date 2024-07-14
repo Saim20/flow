@@ -44,7 +44,11 @@ class _CreateTaskViewState extends State<CreateTaskView> {
   @override
   void initState() {
     super.initState();
-    selectedMilestone = widget.project?.milestones.first;
+    if (widget.project != null) {
+      if (widget.project!.milestones.isNotEmpty) {
+        selectedMilestone = widget.project!.milestones.first;
+      }
+    }
     if (widget.task != null) {
       nameController.text = widget.task!.name;
       descriptionController.text = widget.task!.description;
@@ -54,7 +58,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
       selectedStart = widget.task!.start;
       selectedAssignees = widget.task!.assignees;
     }
-    
   }
 
   @override
@@ -95,7 +98,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                 padding: EdgeInsets.fromLTRB(8, 20, 8, 8),
                 child: Text('Milestone', style: TextStyle(fontSize: 16)),
               ),
-            if (widget.project != null)
+            if (widget.project != null && widget.project!.milestones.isNotEmpty)
               DropdownButtonFormField<String>(
                 value: selectedMilestone,
                 decoration: const InputDecoration(hintText: 'Milestone'),
