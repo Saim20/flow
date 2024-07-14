@@ -60,6 +60,36 @@ class ProjectDetails extends StatelessWidget {
                                       extra: {'project': project});
                             },
                             icon: const Icon(Icons.edit),
+                          ),
+                          const SizedBox( width: 10),
+                          IconButton.filled(
+                            color: Colors.white,
+                            onPressed: () {
+                              showDialog(context: context, builder: (context) {
+                                return AlertDialog(
+                                  title: const Text('Delete Project'),
+                                  content: const Text('This will delete the project and all of its tasks. Are you sure?'),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () {
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text('Cancel'),
+                                    ),
+                                    TextButton(
+                                      onPressed: () {
+                                        //TODO dataController.deleteProject(project);
+                                        print('${project.name} project deleted');
+                                        Navigator.pop(context);
+                                        context.pop();
+                                      },
+                                      child: const Text('Delete'),
+                                    ),
+                                  ],
+                                );
+                              });
+                            },
+                            icon: const Icon(Icons.delete),
                           )
                         ],
                       ),
@@ -129,8 +159,29 @@ class ProjectDetails extends StatelessWidget {
                         project.tasks
                             .map((task) => TaskCard(task: task))
                             .toList(),
+
+                    // project.milestones.map((milestone) {
+                    //   return Column(
+                    //     crossAxisAlignment: CrossAxisAlignment.start,
+                    //     children:
+                    //     [
+                    //       Text(
+                    //         'Milestone: $milestone',
+                    //         style: TextStyle(fontWeight: FontWeight.bold),
+                    //       ),
+                    //       SizedBox(height: 10),
+                    //       ...project.tasks.where((task) {
+                    //         print(task.milestone);
+                    //         print(milestone);
+                    //         print(task.milestone == milestone);
+
+                    //         return task.milestone == milestone;
+                    //       }).map((task) => TaskCard(task: task))
+                    //     ],
+                    //   );
+                    // }).toList(),
                   ),
-                )
+                ),
               ],
             ),
           );

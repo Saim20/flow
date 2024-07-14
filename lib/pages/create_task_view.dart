@@ -34,6 +34,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
   final TextEditingController descriptionController = TextEditingController();
   String? selectedMilestone;
   Priority selectedPriority = Priority.medium;
+  String? selectedDepartment;
   DateTime selectedDeadline = DateTime.now().add(const Duration(days: 7));
   DateTime? selectedStart;
   List<Member> selectedAssignees = [];
@@ -42,6 +43,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
 
   @override
   void initState() {
+    super.initState();
     selectedMilestone = widget.project?.milestones.first;
     if (widget.task != null) {
       nameController.text = widget.task!.name;
@@ -52,7 +54,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
       selectedStart = widget.task!.start;
       selectedAssignees = widget.task!.assignees;
     }
-    super.initState();
+    
   }
 
   @override
@@ -109,6 +111,27 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                   });
                 },
               ),
+            const SizedBox(height: 20),
+            //add departments
+            const Padding(
+              padding: EdgeInsets.fromLTRB(8, 20, 8, 8),
+              child: Text('Department', style: TextStyle(fontSize: 16)),
+            ),
+            // DropdownButtonFormField<String>(
+            //   value: selectedDepartment,
+            //   decoration: const InputDecoration(hintText: 'Department'),
+            //   items: widget.project.department.map((department) {
+            //     return DropdownMenuItem(
+            //       value: department,
+            //       child: Text(department),
+            //     );
+            //   }).toList(),
+            //   onChanged: (newValue) {
+            //     setState(() {
+            //       selectedDepartment = newValue;
+            //     });
+            //   },
+            // ),
             const SizedBox(height: 20),
             const Padding(
               padding: EdgeInsets.all(8.0),
