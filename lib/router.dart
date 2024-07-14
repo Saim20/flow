@@ -104,7 +104,7 @@ class AppRouter {
               path: CreateProjectView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
                 child: CreateProjectView(
-                  project: (state.extra as Map<String, dynamic>)['project']
+                  project: (state.extra as Map<String, dynamic>?)?['project']
                       as Project?,
                 ),
               ),
@@ -113,9 +113,9 @@ class AppRouter {
               path: CreateClientView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
                 child: CreateClientView(
-                  process: (state.extra as Map<String, dynamic>)['process']
+                  process: (state.extra as Map<String, dynamic>?)?['process']
                       as Process,
-                  project: (state.extra as Map<String, dynamic>)['project']
+                  project: (state.extra as Map<String, dynamic>?)?['project']
                       as Project?,
                 ),
               ),
@@ -125,8 +125,8 @@ class AppRouter {
               pageBuilder: (context, state) => NoTransitionPage(
                 child: CreateTaskView(
                     project:
-                        (state.extra as Map<String, dynamic>)['project'] as Project?,
-                    task: (state.extra as Map<String, dynamic>)['task'] as Task?),
+                        (state.extra as Map<String, dynamic>?)?['project'] as Project?,
+                    task: (state.extra as Map<String, dynamic>?)?['task'] as Task?),
               ),
             ),
             GoRoute(
@@ -134,8 +134,8 @@ class AppRouter {
               pageBuilder: (context, state) => NoTransitionPage(
                 child: StageDetailsView(
                   process:
-                      (state.extra as Map<String, dynamic>)['process'] as Process,
-                  stage: (state.extra as Map<String, dynamic>)['stage'] as Stage,
+                      (state.extra as Map<String, dynamic>?)?['process'] as Process,
+                  stage: (state.extra as Map<String, dynamic>?)?['stage'] as Stage,
                 ),
               ),
             )

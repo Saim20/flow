@@ -126,9 +126,7 @@ class ProjectDetails extends StatelessWidget {
                   child: Wrap(
                     children:
                         // sampleTasks.map((task) => TaskCard(task: task)).toList(),
-                        (project.tasks.length < 4
-                                ? project.tasks
-                                : project.tasks.sublist(0, 4))
+                        project.tasks
                             .map((task) => TaskCard(task: task))
                             .toList(),
                   ),

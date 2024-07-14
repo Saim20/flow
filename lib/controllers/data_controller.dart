@@ -198,7 +198,8 @@ class DataController with ChangeNotifier {
           .doc('data')
           .collection('processes')
           .add(process.toMap());
-      processes[doc.id] = process;
+      process.id = doc.id;
+      addProcess(doc.id, process);
       notifyListeners();
       return doc.id;
     } catch (e) {
@@ -215,7 +216,8 @@ class DataController with ChangeNotifier {
           .doc('data')
           .collection('projects')
           .add(project.toMap());
-      projects[doc.id] = project;
+      project.id = doc.id;
+      addProject(doc.id, project);
       notifyListeners();
       return doc.id;
     } catch (e) {
@@ -231,7 +233,8 @@ class DataController with ChangeNotifier {
           .doc('data')
           .collection('tasks')
           .add(task.toMap());
-      tasks[doc.id] = task;
+      task.id = doc.id;
+      addTask(doc.id, task);
       notifyListeners();
       return doc.id;
     } catch (e) {
@@ -251,57 +254,6 @@ class DataController with ChangeNotifier {
     } catch (e) {
       log(e.toString());
       return 'Failed to upload comment';
-    }
-  }
-
-  Future<String> updateTask(Task task) async {
-    try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('tasks')
-          .doc(task.id)
-          .update(task.toMap());
-      addTask(task.id!, task);
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to update task';
-    }
-  }
-
-  Future<String> updateProject(Project project) async {
-    try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('projects')
-          .doc(project.id)
-          .update(project.toMap());
-      addProject(project.id!, project);
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to update project';
-    }
-  }
-
-  Future<String> updateProcess(Process process) async {
-    try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('processes')
-          .doc(process.id)
-          .update(process.toMap());
-      addProcess(process.id!, process);
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to update process';
     }
   }
 
@@ -443,10 +395,16 @@ class DataController with ChangeNotifier {
   void addProcess(String id, Process process) {
     processes[id] = process;
     // ? Find all the projects that belong to this process
-    List<Project> processProjects = [];
     for (var project in projects.values) {
       if (project.processId == process.id) {
-        processProjects.add(project);
+        List<Project> stageProjects = process.stages
+            .firstWhere((element) => element.name == project.currentStage)
+            .projects
+            .toList();
+        stageProjects.add(project);
+        process.stages
+            .firstWhere((element) => element.name == project.currentStage)
+            .projects = stageProjects;
       }
     }
     notifyListeners();
@@ -462,21 +420,25 @@ class DataController with ChangeNotifier {
         projectTasks.add(task);
       }
     }
+    projects[id]!.tasks = projectTasks;
 
     // ? Check if this belongs to a process
     if (project.processId != null) {
-      // ? Remove old project from current stage
-      processes[project.processId!]!
+      List<Project> stageProjects = processes[project.processId!]!
           .stages
           .firstWhere((element) => element.name == project.currentStage)
           .projects
+          .toList();
+      // ? Remove old project from current stage
+      stageProjects
           .removeWhere((element) => element.id == project.id);
       // ? Add new project to current stage
-      processes[project.processId!]!
-          .stages
-          .firstWhere((element) => element.name == project.currentStage)
-          .projects
+      stageProjects
           .add(project);
+
+      processes[project.processId!]!.stages
+          .firstWhere((element) => element.name == project.currentStage)
+          .projects = stageProjects;
     }
     notifyListeners();
   }
@@ -485,13 +447,65 @@ class DataController with ChangeNotifier {
     tasks[id] = task;
     // ? Check if this belongs to a project
     if (task.projectId != null) {
+      List<Task> tasks = projects[task.projectId!]!.tasks.toList();
       // ? Remove old task from project
-      projects[task.projectId!]!
-          .tasks
-          .removeWhere((element) => element.id == id);
+      tasks.removeWhere((element) => element.id == id);
       // ? Add new task to project
-      projects[task.projectId!]!.tasks.add(task);
+      tasks.add(task);
+
+      projects[task.projectId!]!.tasks = tasks;
     }
     notifyListeners();
+  }
+
+  Future<String> updateTask(Task task) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('tasks')
+          .doc(task.id)
+          .update(task.toMap());
+      addTask(task.id!, task);
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update task';
+    }
+  }
+
+  Future<String> updateProject(Project project) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('projects')
+          .doc(project.id)
+          .update(project.toMap());
+      addProject(project.id!, project);
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update project';
+    }
+  }
+
+  Future<String> updateProcess(Process process) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('processes')
+          .doc(process.id)
+          .update(process.toMap());
+      addProcess(process.id!, process);
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update process';
+    }
   }
 }

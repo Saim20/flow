@@ -48,6 +48,7 @@ class _CreateClientViewState extends State<CreateClientView> {
       selectedDepartment = widget.project!.department;
       selectedLead = widget.project!.lead;
       selectedEmployees = widget.project!.employees;
+      selectedEmployees.add(selectedLead!);
       milestones = widget.project!.milestones;
     }
     super.initState();

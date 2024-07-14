@@ -1,5 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/data_controller.dart';
@@ -181,6 +183,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
+                log(widget.project!.id.toString());
                 if (formKey.currentState!.validate()) {
                   Task task = Task(
                     id: widget.task?.id,

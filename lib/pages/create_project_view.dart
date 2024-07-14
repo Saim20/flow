@@ -44,6 +44,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
       selectedDepartment = widget.project!.department;
       selectedLead = widget.project!.lead;
       selectedEmployees = widget.project!.employees;
+      selectedEmployees.add(selectedLead!);
       milestones = widget.project!.milestones;
     }
     super.initState();
@@ -109,10 +110,10 @@ class _CreateProjectViewState extends State<CreateProjectView> {
             DropdownButtonFormField<String>(
               value: selectedLead?.id,
               decoration: const InputDecoration(hintText: 'Project Lead'),
-              items: selectedEmployees.map((entry) {
+              items: (selectedEmployees).map((member) {
                 return DropdownMenuItem(
-                  value: entry.id,
-                  child: Text(entry.name),
+                  value: member.id,
+                  child: Text(member.name),
                 );
               }).toList(),
               onChanged: (String? newValue) {
