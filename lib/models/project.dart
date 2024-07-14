@@ -18,7 +18,7 @@ class Project /* Client */ {
     required this.name,
     required this.employees,
     required this.description,
-    required this.milestones,
+    this.milestones = const [],
     this.id,
     this.lead,
     this.department,

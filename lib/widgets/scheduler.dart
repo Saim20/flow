@@ -23,24 +23,12 @@ class Scheduler extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.symmetric(
                     horizontal: defaultPadding, vertical: 10),
-                child: Row(
-                  children: [
-                    ElevatedButton.icon(
-                      onPressed: () {
-                        context.push(CreateProjectView.routeName);
-                      },
-                      icon: const Icon(Icons.add),
-                      label: const Text('Add Project'),
-                    ),
-                    const SizedBox(width: 10),
-                    ElevatedButton.icon(
-                      onPressed: () {
-                        context.push(CreateProcessView.routeName);
-                      },
-                      icon: const Icon(Icons.add),
-                      label: const Text('Add Process'),
-                    ),
-                  ],
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    context.push(CreateProcessView.routeName);
+                  },
+                  icon: const Icon(Icons.add),
+                  label: const Text('Add Process'),
                 ),
               ),
               ...dataController.processes.values.map(
@@ -107,7 +95,9 @@ class Scheduler extends StatelessWidget {
                                 showDialog(
                                   context: context,
                                   builder: (BuildContext context) {
-                                    return ProjectFilterAlert(process: process,);
+                                    return ProjectFilterAlert(
+                                      process: process,
+                                    );
                                   },
                                 );
                               },
@@ -124,7 +114,7 @@ class Scheduler extends StatelessWidget {
                           physics: const BouncingScrollPhysics(),
                           children: [
                             SizedBox(
-                              width: sp,
+                              width: defaultPadding,
                             ),
                             ...process.stages.map(
                               (stage) => StageCard(
@@ -138,6 +128,21 @@ class Scheduler extends StatelessWidget {
                     ],
                   );
                 },
+              ),
+              const Divider(
+                height: 15,
+                thickness: 4,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(
+                    horizontal: defaultPadding, vertical: 10),
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    context.push(CreateProjectView.routeName);
+                  },
+                  icon: const Icon(Icons.add),
+                  label: const Text('Add Project'),
+                ),
               ),
               ...(dataController.projects.values.where((project) {
                 return project.processId == null;
@@ -176,40 +181,39 @@ class _ProjectFilterAlertState extends State<ProjectFilterAlert> {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          
-      //     DropdownButton<String>(
-      //       value: selectedProjectMilestone,
-      //       onChanged: (String? newValue) {
-      //         setState(() {
-      //           selectedProjectMilestone = newValue;
-      //         });
-      //       },
-      //       items: widget.process.milestones
-      //           .map((milestone) {
-      //             return DropdownMenuItem<String>(
-      //               value: milestone,
-      //               child: Text(milestone),
-      //             );
-      //           })
-      //           .toList(),
-      //     ),
-      //     // Example dropdown for department
-      //     DropdownButton<String>(
-      //       value: selectedDepartment,
-      //       onChanged: (String? newValue) {
-      //         setState(() {
-      //           selectedDepartment = newValue;
-      //         });
-      //       },
-      //       items: widget.process.departments
-      //           .map((department) {
-      //             return DropdownMenuItem<String>(
-      //               value: department,
-      //               child: Text(department),
-      //             );
-      //           })
-      //           .toList(),
-      //     ),
+          //     DropdownButton<String>(
+          //       value: selectedProjectMilestone,
+          //       onChanged: (String? newValue) {
+          //         setState(() {
+          //           selectedProjectMilestone = newValue;
+          //         });
+          //       },
+          //       items: widget.process.milestones
+          //           .map((milestone) {
+          //             return DropdownMenuItem<String>(
+          //               value: milestone,
+          //               child: Text(milestone),
+          //             );
+          //           })
+          //           .toList(),
+          //     ),
+          //     // Example dropdown for department
+          //     DropdownButton<String>(
+          //       value: selectedDepartment,
+          //       onChanged: (String? newValue) {
+          //         setState(() {
+          //           selectedDepartment = newValue;
+          //         });
+          //       },
+          //       items: widget.process.departments
+          //           .map((department) {
+          //             return DropdownMenuItem<String>(
+          //               value: department,
+          //               child: Text(department),
+          //             );
+          //           })
+          //           .toList(),
+          //     ),
         ],
       ),
       actions: [

@@ -61,33 +61,37 @@ class ProjectDetails extends StatelessWidget {
                             },
                             icon: const Icon(Icons.edit),
                           ),
-                          const SizedBox( width: 10),
+                          const SizedBox(width: 10),
                           IconButton.filled(
                             color: Colors.white,
                             onPressed: () {
-                              showDialog(context: context, builder: (context) {
-                                return AlertDialog(
-                                  title: const Text('Delete Project'),
-                                  content: const Text('This will delete the project and all of its tasks. Are you sure?'),
-                                  actions: [
-                                    TextButton(
-                                      onPressed: () {
-                                        Navigator.pop(context);
-                                      },
-                                      child: const Text('Cancel'),
-                                    ),
-                                    TextButton(
-                                      onPressed: () {
-                                        //TODO dataController.deleteProject(project);
-                                        print('${project.name} project deleted');
-                                        Navigator.pop(context);
-                                        context.pop();
-                                      },
-                                      child: const Text('Delete'),
-                                    ),
-                                  ],
-                                );
-                              });
+                              showDialog(
+                                  context: context,
+                                  builder: (context) {
+                                    return AlertDialog(
+                                      title: const Text('Delete Project'),
+                                      content: const Text(
+                                          'This will delete the project and all of its tasks. Are you sure?'),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.pop(context);
+                                          },
+                                          child: const Text('Cancel'),
+                                        ),
+                                        TextButton(
+                                          onPressed: () {
+                                            //TODO dataController.deleteProject(project);
+                                            print(
+                                                '${project.name} project deleted');
+                                            Navigator.pop(context);
+                                            context.pop();
+                                          },
+                                          child: const Text('Delete'),
+                                        ),
+                                      ],
+                                    );
+                                  });
                             },
                             icon: const Icon(Icons.delete),
                           )
@@ -102,6 +106,14 @@ class ProjectDetails extends StatelessWidget {
                                 context.push(CreateTaskView.routeName,
                                     extra: {'project': project, 'task': null});
                               },
+                              style: ButtonStyle(
+                                backgroundColor: WidgetStatePropertyAll(
+                                  Theme.of(context).colorScheme.tertiary,
+                                ),
+                                foregroundColor: WidgetStatePropertyAll(
+                                  Theme.of(context).colorScheme.onTertiary,
+                                ),
+                              ),
                               icon: const Icon(Icons.add),
                               label: const Text('Add Task'),
                             ),

@@ -30,12 +30,9 @@ class CreateClientView extends StatefulWidget {
 class _CreateClientViewState extends State<CreateClientView> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
-  final TextEditingController milestoneController = TextEditingController();
   String? selectedStage;
-  String? selectedDepartment;
   Member? selectedLead;
   List<Member> selectedEmployees = [];
-  List<String> milestones = [];
   bool isLoading = false;
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
@@ -45,11 +42,11 @@ class _CreateClientViewState extends State<CreateClientView> {
       nameController.text = widget.project!.name;
       descriptionController.text = widget.project!.description;
       selectedStage = widget.project!.currentStage;
-      selectedDepartment = widget.project!.department;
       selectedLead = widget.project!.lead;
       selectedEmployees = widget.project!.employees;
       selectedEmployees.add(selectedLead!);
-      milestones = widget.project!.milestones;
+    }else{
+      selectedStage = widget.process.stages.first.name;
     }
     super.initState();
   }
@@ -104,14 +101,6 @@ class _CreateClientViewState extends State<CreateClientView> {
               },
             ),
             const SizedBox(height: 20),
-            TextFormField(
-              decoration:
-                  const InputDecoration(hintText: 'Department (Optional)'),
-              onChanged: (value) {
-                selectedDepartment = value;
-              },
-            ),
-            const SizedBox(height: 20),
             MultiSelectChip(
               dataController.members.values.toList(),
               onSelectionChanged: (selectedList) {
@@ -144,49 +133,6 @@ class _CreateClientViewState extends State<CreateClientView> {
               },
             ),
             const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: milestoneController,
-                    decoration: const InputDecoration(hintText: 'Milestone'),
-                    validator: (value) {
-                      if (milestones.isEmpty) {
-                        return 'Please enter at least one milestone';
-                      }
-                      return null;
-                    },
-                  ),
-                ),
-                const SizedBox(width: 10),
-                IconButton.filled(
-                  color: Colors.white,
-                  onPressed: () {
-                    setState(() {
-                      milestones.add(milestoneController.text);
-                      milestoneController.clear();
-                    });
-                  },
-                  icon: const Icon(Icons.add),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            // List tiles for milestones
-            ...milestones.map((milestone) {
-              return ListTile(
-                title: Text(milestone),
-                trailing: IconButton(
-                  onPressed: () {
-                    setState(() {
-                      milestones.remove(milestone);
-                    });
-                  },
-                  icon: const Icon(Icons.delete),
-                ),
-              );
-            }),
-            const SizedBox(height: 30),
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
@@ -200,8 +146,6 @@ class _CreateClientViewState extends State<CreateClientView> {
                     description: descriptionController.text,
                     employees: selectedEmployees,
                     lead: selectedLead,
-                    milestones: milestones,
-                    department: selectedDepartment,
                     processId: widget.process.id!,
                     currentStage: selectedStage,
                   );
