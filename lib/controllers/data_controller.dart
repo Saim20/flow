@@ -29,6 +29,8 @@ class DataController with ChangeNotifier {
   Map<String, Process> processes = {};
   bool initialProcessesLoaded = false;
 
+  List<String> departments = [];
+
   List<NameLink>? sheets;
   List<NameLink>? dataTables;
 
@@ -41,7 +43,7 @@ class DataController with ChangeNotifier {
         _store.collection(_authController!.user!.company!).doc('data');
     getSheets(companyDataPath);
     getTables(companyDataPath);
-    initializeCompanyData();
+    initializeSchedulerData();
   }
 
   void userPostLogin() {}
@@ -232,7 +234,7 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> initializeCompanyData() async {
+  Future<String> initializeSchedulerData() async {
     try {
       _store
           .collection('users')
@@ -245,6 +247,17 @@ class DataController with ChangeNotifier {
           }
           notifyListeners();
           if (!initialTasksLoaded) {
+            // ? Fetch company data with all the tasks
+            _store
+                .collection(_authController!.user!.company!)
+                .doc('data')
+                .get()
+                .then((value) {
+              if (value.exists) {
+                final data = value.data()!;
+                departments = List.from(data['departments']);
+              }
+            });
             retrieveCompanyTasks();
             initialTasksLoaded = true;
           }
@@ -281,7 +294,7 @@ class DataController with ChangeNotifier {
 
   Future<String> retrieveCompanyTasks() async {
     try {
-      final tasksStream = await _store
+      final tasksStream = _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('tasks')
@@ -469,6 +482,46 @@ class DataController with ChangeNotifier {
     } catch (e) {
       log(e.toString());
       return 'Failed to update process';
+    }
+  }
+
+  Future<String> deleteProject(Project project) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('projects')
+          .doc(project.id)
+          .delete();
+      projects.remove(project.id);
+      // ? Remove all tasks that belong to this project
+      for (var task in tasks.values) {
+        if (task.projectId == project.id) {
+          deleteTask(task);
+        }
+      }
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to delete project';
+    }
+  }
+
+  Future<String> deleteTask(Task task) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('tasks')
+          .doc(task.id)
+          .delete();
+      tasks.remove(task.id);
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to delete task';
     }
   }
 }

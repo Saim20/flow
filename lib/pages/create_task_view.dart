@@ -48,8 +48,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
       if (widget.project!.milestones.isNotEmpty) {
         selectedMilestone = widget.project!.milestones.first;
       }
-    }
-    if (widget.task != null) {
+    } else if (widget.task != null) {
       nameController.text = widget.task!.name;
       descriptionController.text = widget.task!.description;
       selectedMilestone = widget.task!.milestone;
@@ -57,6 +56,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
       selectedDeadline = widget.task!.deadline;
       selectedStart = widget.task!.start;
       selectedAssignees = widget.task!.assignees;
+      selectedDepartment = widget.task!.department;
     }
   }
 
@@ -93,7 +93,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                 return null;
               },
             ),
-            if (widget.project != null)
+            if (widget.project != null && widget.project!.milestones.isNotEmpty)
               const Padding(
                 padding: EdgeInsets.fromLTRB(8, 20, 8, 8),
                 child: Text('Milestone', style: TextStyle(fontSize: 16)),
@@ -114,28 +114,34 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                   });
                 },
               ),
-            const SizedBox(height: 20),
             //add departments
-            const Padding(
-              padding: EdgeInsets.fromLTRB(8, 20, 8, 8),
-              child: Text('Department', style: TextStyle(fontSize: 16)),
-            ),
-            // DropdownButtonFormField<String>(
-            //   value: selectedDepartment,
-            //   decoration: const InputDecoration(hintText: 'Department'),
-            //   items: widget.project.department.map((department) {
-            //     return DropdownMenuItem(
-            //       value: department,
-            //       child: Text(department),
-            //     );
-            //   }).toList(),
-            //   onChanged: (newValue) {
-            //     setState(() {
-            //       selectedDepartment = newValue;
-            //     });
-            //   },
-            // ),
-            const SizedBox(height: 20),
+            if (widget.project == null && widget.task == null)
+              const Padding(
+                padding: EdgeInsets.fromLTRB(8, 8, 8, 8),
+                child: Text('Department', style: TextStyle(fontSize: 16)),
+              ),
+            if (widget.project == null && widget.task == null)
+              DropdownButtonFormField<String>(
+                value: selectedDepartment,
+                decoration: const InputDecoration(hintText: 'Department'),
+                validator: (value) {
+                  if (value == null) {
+                    return 'Please select a department';
+                  }
+                  return null;
+                },
+                items: dataController.departments.map((department) {
+                  return DropdownMenuItem(
+                    value: department,
+                    child: Text(department),
+                  );
+                }).toList(),
+                onChanged: (newValue) {
+                  setState(() {
+                    selectedDepartment = newValue;
+                  });
+                },
+              ),
             const Padding(
               padding: EdgeInsets.all(8.0),
               child: Text('Priority', style: TextStyle(fontSize: 16)),
@@ -221,6 +227,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     projectId: widget.project?.id,
                     priority: selectedPriority,
                     start: selectedStart,
+                    department: selectedDepartment,
                   );
 
                   String result;

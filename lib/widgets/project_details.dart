@@ -4,6 +4,7 @@ import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/models/project.dart';
+import 'package:third_eye/models/task.dart';
 import 'package:third_eye/pages/create_client_view.dart';
 import 'package:third_eye/pages/create_project_view.dart';
 import 'package:third_eye/pages/create_task_view.dart';
@@ -75,17 +76,17 @@ class ProjectDetails extends StatelessWidget {
                                       actions: [
                                         TextButton(
                                           onPressed: () {
-                                            Navigator.pop(context);
+                                            // Pop the dialog
+                                            Navigator.of(context).pop();
                                           },
                                           child: const Text('Cancel'),
                                         ),
                                         TextButton(
                                           onPressed: () {
-                                            //TODO dataController.deleteProject(project);
-                                            print(
-                                                '${project.name} project deleted');
-                                            Navigator.pop(context);
-                                            context.pop();
+                                            dataController
+                                                .deleteProject(project);
+                                            // Pop the dialog
+                                            Navigator.of(context).pop();
                                           },
                                           child: const Text('Delete'),
                                         ),
@@ -104,7 +105,7 @@ class ProjectDetails extends StatelessWidget {
                             ElevatedButton.icon(
                               onPressed: () {
                                 context.push(CreateTaskView.routeName,
-                                    extra: {'project': project, 'task': null});
+                                    extra: {'project': project});
                               },
                               style: ButtonStyle(
                                 backgroundColor: WidgetStatePropertyAll(
@@ -166,32 +167,38 @@ class ProjectDetails extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: defaultPadding),
                   child: Wrap(
-                    children:
-                        // sampleTasks.map((task) => TaskCard(task: task)).toList(),
-                        project.tasks
-                            .map((task) => TaskCard(task: task))
-                            .toList(),
-
-                    // project.milestones.map((milestone) {
-                    //   return Column(
-                    //     crossAxisAlignment: CrossAxisAlignment.start,
-                    //     children:
-                    //     [
-                    //       Text(
-                    //         'Milestone: $milestone',
-                    //         style: TextStyle(fontWeight: FontWeight.bold),
-                    //       ),
-                    //       SizedBox(height: 10),
-                    //       ...project.tasks.where((task) {
-                    //         print(task.milestone);
-                    //         print(milestone);
-                    //         print(task.milestone == milestone);
-
-                    //         return task.milestone == milestone;
-                    //       }).map((task) => TaskCard(task: task))
-                    //     ],
-                    //   );
-                    // }).toList(),
+                    children: 
+                        project.milestones.map((milestone) {
+                          List<Task> tasksInMilestone = dataController.tasks.values.where((task) {
+                            return (task.milestone == milestone && task.projectId == project.id);
+                          }).toList();
+                      return SizedBox(
+                        width: 430,
+                        height: 300,
+                        child: Card(
+                          color: Theme.of(context).colorScheme.secondary,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.all(15),
+                                child: Text(
+                                  'Milestone: $milestone',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 20,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSecondary,
+                                  ),
+                                ),
+                              ),
+                              ...tasksInMilestone.map((task) => TaskCard(task: task))
+                            ],
+                          ),
+                        ),
+                      );
+                    }).toList(),
                   ),
                 ),
               ],

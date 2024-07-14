@@ -61,12 +61,55 @@ class TaskCard extends StatelessWidget {
                                       : Colors.green,
                                 ),
                               ),
-                              IconButton(
-                                onPressed: () {
-                                  context.push(CreateTaskView.routeName,
-                                      extra: {'task': task});
+                              // ? Popup menu
+                              PopupMenuButton(
+                                itemBuilder: (context) {
+                                  return const [
+                                    PopupMenuItem(
+                                      value: 'edit',
+                                      child: Text('Edit'),
+                                    ),
+                                    PopupMenuItem(
+                                      value: 'delete',
+                                      child: Text('Delete'),
+                                    ),
+                                  ];
                                 },
-                                icon: const Icon(Icons.edit),
+                                onSelected: (String value) {
+                                  switch (value) {
+                                    case 'delete':
+                                      showDialog(
+                                          context: context,
+                                          builder: (context) {
+                                            return AlertDialog(
+                                              title: const Text('Delete Task'),
+                                              content: const Text(
+                                                  'Are you sure you want to delete this task?'),
+                                              actions: [
+                                                TextButton(
+                                                  onPressed: () {
+                                                    Navigator.pop(context);
+                                                  },
+                                                  child: const Text('Cancel'),
+                                                ),
+                                                TextButton(
+                                                  onPressed: () {
+                                                    dataController
+                                                        .deleteTask(task);
+                                                    Navigator.pop(context);
+                                                  },
+                                                  child: const Text('Delete'),
+                                                ),
+                                              ],
+                                            );
+                                          });
+                                      break;
+                                    case 'edit':
+                                      context.push(CreateTaskView.routeName,
+                                          extra: {'task': task});
+                                      break;
+                                  }
+                                },
                               ),
                             ],
                           ),

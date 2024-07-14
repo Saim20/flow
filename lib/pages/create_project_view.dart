@@ -85,11 +85,29 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               },
             ),
             const SizedBox(height: 20),
-            TextFormField(
-              decoration:
-                  const InputDecoration(hintText: 'Department (Optional)'),
-              onChanged: (value) {
-                selectedDepartment = value;
+            const Padding(
+              padding: EdgeInsets.fromLTRB(8, 8, 8, 8),
+              child: Text('Department', style: TextStyle(fontSize: 16)),
+            ),
+            DropdownButtonFormField<String>(
+              value: selectedDepartment,
+              decoration: const InputDecoration(hintText: 'Department'),
+              validator: (value) {
+                if (value == null) {
+                  return 'Please select a department';
+                }
+                return null;
+              },
+              items: dataController.departments.map((department) {
+                return DropdownMenuItem(
+                  value: department,
+                  child: Text(department),
+                );
+              }).toList(),
+              onChanged: (newValue) {
+                setState(() {
+                  selectedDepartment = newValue;
+                });
               },
             ),
             const SizedBox(height: 20),
@@ -109,7 +127,8 @@ class _CreateProjectViewState extends State<CreateProjectView> {
             const SizedBox(height: 20),
             DropdownButtonFormField<String>(
               value: selectedLead?.id,
-              decoration: const InputDecoration(hintText: 'Project Lead'),
+              decoration:
+                  const InputDecoration(hintText: 'Project Lead (Optional)'),
               items: (selectedEmployees).map((member) {
                 return DropdownMenuItem(
                   value: member.id,
