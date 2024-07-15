@@ -375,18 +375,20 @@ class DataController with ChangeNotifier {
   void addProcess(String id, Process process) {
     processes[id] = process;
     // ? Find all the projects that belong to this process
-    for (var project in projects.values) {
-      if (project.processId == process.id) {
-        List<Project> stageProjects = process.stages
-            .firstWhere((element) => element.name == project.currentStage)
-            .projects
-            .toList();
-        stageProjects.add(project);
-        process.stages
-            .firstWhere((element) => element.name == project.currentStage)
-            .projects = stageProjects;
+    List<Stage> newStages = [];
+    for (var stage in process.stages) {
+      List<Project> newProjects = [];
+      Stage newStage = stage;
+      for (var project in projects.values) {
+        if (project.processId == process.id &&
+            project.currentStage == stage.name) {
+          newProjects.add(project);
+        }
       }
+      newStage.projects = newProjects;
+      newStages.add(newStage);
     }
+    processes[id].stages = newStages;
     notifyListeners();
   }
 
@@ -404,20 +406,18 @@ class DataController with ChangeNotifier {
 
     // ? Check if this belongs to a process
     if (project.processId != null && processes[project.processId!] != null) {
-      List<Project> stageProjects = processes[project.processId!]!
-          .stages
-          .firstWhere((element) => element.name == project.currentStage)
-          .projects
-          .toList();
+      List<Stage> newStages = processes[project.processId!]!.stages.toList();
+      Stage newStage = newStages
+          .firstWhere((element) => element.name == project.currentStage!);
+      List<Project> newProjects = newStage.projects.toList();
       // ? Remove old project from current stage
-      stageProjects.removeWhere((element) => element.id == project.id);
+      newProjects.removeWhere((element) => element.id == project.id!);
       // ? Add new project to current stage
-      stageProjects.add(project);
-
-      processes[project.processId!]!
-          .stages
-          .firstWhere((element) => element.name == project.currentStage)
-          .projects = stageProjects;
+      newProjects.add(project);
+      newStage.projects = newProjects;
+      newStages.removeWhere((element) => element.name == newStage.name);
+      newStages.add(newStage);
+      processes[project.processId!]!.stages = newStages;
     }
     notifyListeners();
   }
