@@ -163,7 +163,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                   color: Colors.white,
                   onPressed: () {
                     setState(() {
-                      milestones.add(milestoneController.text);
+                      milestones.add(milestoneController.text.trim());
                       milestoneController.clear();
                     });
                   },
@@ -196,14 +196,15 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                   }
                   Project project = Project(
                     id: widget.project?.id,
-                    name: nameController.text,
-                    description: descriptionController.text,
+                    name: nameController.text.trim(),
+                    description: descriptionController.text.trim(),
                     employees: selectedEmployees,
                     lead: selectedLead,
                     milestones: milestones,
                     department: selectedDepartment,
                     processId: selectedProcess,
                     currentStage: selectedStage,
+                    tasks: [],
                   );
 
                   String result;
@@ -215,8 +216,6 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                             content: Text('Failed to create project')),
                       );
                     } else {
-                      project.id = result;
-                      dataController.addProject(project.id!, project);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                             content: Text('Project created successfully')),

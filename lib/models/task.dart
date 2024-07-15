@@ -60,6 +60,7 @@ class Task {
       projectId: map['projectId'],
       id: id,
       start: map['start']?.toDate(),
+      milestone: map['milestone'],
     );
   }
 }

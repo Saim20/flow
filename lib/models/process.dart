@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/colors.dart';
 import 'package:third_eye/models/project.dart';
 
@@ -20,10 +21,10 @@ class Process {
     };
   }
 
-  factory Process.fromMap(Map<String, dynamic> map,String id) {
+  factory Process.fromMap(Map<String, dynamic> map, String id) {
     List<Stage> stages = [];
     for (var element in map['stages']) {
-      stages.add(Stage.fromMap(element));
+      stages.add(Stage.fromMap(element, id));
     }
     return Process(
       name: map['name'],
@@ -31,17 +32,26 @@ class Process {
       id: id,
     );
   }
+
+  List<Project> getProjects(DataController dataController) {
+    List<Project> projects = [];
+    for (var stage in stages) {
+      projects.addAll(dataController.projects.values
+          .where((element) => element.currentStage == stage.name));
+    }
+    return projects;
+  }
 }
 
 class Stage {
   String name;
   Color color;
-  List<Project> projects;
+  String processId;
 
   Stage({
     required this.name,
+    required this.processId,
     this.color = Colors.blue,
-    this.projects = const [],
   });
 
   Map<String, dynamic> toMap() {
@@ -51,12 +61,19 @@ class Stage {
     };
   }
 
-  factory Stage.fromMap(Map<String, dynamic> map) {
+  factory Stage.fromMap(Map<String, dynamic> map, String processId) {
     final name = map['name'];
     final color = fromName(map['color']);
     return Stage(
       name: name,
       color: color,
+      processId: processId,
     );
+  }
+
+  List<Project> getProjects(DataController dataController) {
+    return dataController.projects.values
+        .where((element) => element.currentStage == name && element.processId == processId)
+        .toList();
   }
 }

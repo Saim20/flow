@@ -219,8 +219,8 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                 if (formKey.currentState!.validate()) {
                   Task task = Task(
                     id: widget.task?.id,
-                    name: nameController.text,
-                    description: descriptionController.text,
+                    name: nameController.text.trim(),
+                    description: descriptionController.text.trim(),
                     assignees: selectedAssignees,
                     deadline: selectedDeadline,
                     milestone: selectedMilestone,
@@ -238,8 +238,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                         const SnackBar(content: Text('Failed to create task')),
                       );
                     } else {
-                      task.id = result;
-                      dataController.addTask(task.id!, task);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                             content: Text('Task created successfully')),

@@ -18,13 +18,13 @@ class Project /* Client */ {
     required this.name,
     required this.employees,
     required this.description,
-    this.milestones = const [],
+    required this.milestones,
+    required this.tasks,
     this.id,
     this.lead,
     this.department,
     this.processId,
     this.currentStage,
-    this.tasks = const [],
   });
 
   Map<String, dynamic> toMap() {
@@ -39,7 +39,6 @@ class Project /* Client */ {
       'milestones': milestones,
     };
   }
-  
 
   factory Project.fromMap(
       Map<String, dynamic> map, DataController dataController, String id) {
@@ -57,6 +56,7 @@ class Project /* Client */ {
       processId: map['processId'],
       currentStage: map['currentStage'],
       milestones: milestones,
+      tasks: [],
     );
   }
 }

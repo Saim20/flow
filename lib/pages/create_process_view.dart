@@ -202,14 +202,15 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                   List<Stage> stages = [];
                   for (var i = 0; i < stageNameControllers.length; i++) {
                     stages.add(Stage(
-                      name: stageNameControllers[i].text,
+                      name: stageNameControllers[i].text.trim(),
                       color: stageColors[i],
+                      processId: '',
                     ));
                   }
                   // Save process
                   Process process = Process(
                     id: widget.process?.id,
-                    name: nameController.text,
+                    name: nameController.text.trim(),
                     stages: stages,
                   );
                   String result;
@@ -222,8 +223,6 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                         ),
                       );
                     } else {
-                      process.id = result;
-                      dataController.addProcess(process.id!, process);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Process created successfully'),

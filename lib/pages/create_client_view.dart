@@ -142,12 +142,14 @@ class _CreateClientViewState extends State<CreateClientView> {
                   }
                   Project project = Project(
                     id: widget.project?.id,
-                    name: nameController.text,
-                    description: descriptionController.text,
+                    name: nameController.text.trim(),
+                    description: descriptionController.text.trim(),
                     employees: selectedEmployees,
                     lead: selectedLead,
                     processId: widget.process.id!,
                     currentStage: selectedStage,
+                    milestones: [],
+                    tasks: [],
                   );
 
                   String result;
@@ -160,8 +162,6 @@ class _CreateClientViewState extends State<CreateClientView> {
                         ),
                       );
                     } else {
-                      project.id = result;
-                      dataController.addProject(project.id!, project);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Client created successfully'),
