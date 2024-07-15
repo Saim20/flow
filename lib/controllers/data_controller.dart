@@ -259,7 +259,7 @@ class DataController with ChangeNotifier {
               }
             });
             retrieveCompanyTasks();
-            // initialTasksLoaded = true;
+            initialTasksLoaded = true;
           }
         }
       });
@@ -292,7 +292,7 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> retrieveCompanyTasks() async {
+  String retrieveCompanyTasks() {
     try {
       final tasksStream = _store
           .collection(_authController!.user!.company!)
@@ -304,12 +304,11 @@ class DataController with ChangeNotifier {
           for (var doc in event.docs) {
             addTask(doc.id, Task.fromMap(doc.data(), this, doc.id));
           }
-          initialTasksLoaded = true;
           notifyListeners();
         }
         if (!initialProjectsLoaded) {
           retrieveCompanyProjects();
-          // initialProjectsLoaded = true;
+          initialProjectsLoaded = true;
         }
       });
       return 'success';
@@ -319,7 +318,7 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> retrieveCompanyProjects() async {
+  String retrieveCompanyProjects() {
     try {
       final projectsStream = _store
           .collection(_authController!.user!.company!)
@@ -331,12 +330,11 @@ class DataController with ChangeNotifier {
           for (var doc in event.docs) {
             addProject(doc.id, Project.fromMap(doc.data(), this, doc.id));
           }
-          initialProjectsLoaded = true;
           notifyListeners();
         }
         if (!initialProcessesLoaded) {
           retrieveCompanyProcesses();
-          // initialProcessesLoaded = true;
+          initialProcessesLoaded = true;
         }
       });
       return 'success';
@@ -346,7 +344,7 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> retrieveCompanyProcesses() async {
+  String retrieveCompanyProcesses() {
     try {
       final processesStream = _store
           .collection(_authController!.user!.company!)
@@ -359,7 +357,6 @@ class DataController with ChangeNotifier {
             for (var doc in event.docs) {
               addProcess(doc.id, Process.fromMap(doc.data(), doc.id));
             }
-            initialProcessesLoaded = true;
             notifyListeners();
           }
         },
