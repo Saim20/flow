@@ -388,7 +388,7 @@ class DataController with ChangeNotifier {
       newStage.projects = newProjects;
       newStages.add(newStage);
     }
-    processes[id].stages = newStages;
+    processes[id]!.stages = newStages;
     notifyListeners();
   }
 
