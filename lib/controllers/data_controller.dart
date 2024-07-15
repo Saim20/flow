@@ -485,6 +485,23 @@ class DataController with ChangeNotifier {
     }
   }
 
+  Future<String> deleteTask(Task task) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('tasks')
+          .doc(task.id)
+          .delete();
+      tasks.remove(task.id);
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to delete task';
+    }
+  }
+
   Future<String> deleteProject(Project project) async {
     try {
       await _store
@@ -508,20 +525,26 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> deleteTask(Task task) async {
+  Future<String> deleteProcess(Process process) async {
     try {
       await _store
           .collection(_authController!.user!.company!)
           .doc('data')
-          .collection('tasks')
-          .doc(task.id)
+          .collection('processes')
+          .doc(process.id)
           .delete();
-      tasks.remove(task.id);
+      processes.remove(process.id);
+      // ? Remove all projects that belong to this process
+      for (var project in projects.values) {
+        if (project.processId == process.id) {
+          deleteProject(project);
+        }
+      }
       notifyListeners();
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to delete task';
+      return 'Failed to delete process';
     }
   }
 }

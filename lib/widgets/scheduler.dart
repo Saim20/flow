@@ -76,10 +76,8 @@ class Scheduler extends StatelessWidget {
                                           ),
                                           TextButton(
                                             onPressed: () {
-                                              //TODO dataController.deleteProject(project);
-                                              print('${process.name}  deleted');
+                                               dataController.deleteProcess(process);
                                               Navigator.pop(context);
-                                              context.pop();
                                             },
                                             child: const Text('Delete'),
                                           ),
