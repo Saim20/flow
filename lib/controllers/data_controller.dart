@@ -259,7 +259,7 @@ class DataController with ChangeNotifier {
               }
             });
             retrieveCompanyTasks();
-            initialTasksLoaded = true;
+            // initialTasksLoaded = true;
           }
         }
       });
@@ -304,11 +304,12 @@ class DataController with ChangeNotifier {
           for (var doc in event.docs) {
             addTask(doc.id, Task.fromMap(doc.data(), this, doc.id));
           }
+          initialTasksLoaded = true;
           notifyListeners();
-          if (!initialProjectsLoaded) {
-            retrieveCompanyProjects();
-            initialProjectsLoaded = true;
-          }
+        }
+        if (!initialProjectsLoaded) {
+          retrieveCompanyProjects();
+          // initialProjectsLoaded = true;
         }
       });
       return 'success';
@@ -330,11 +331,12 @@ class DataController with ChangeNotifier {
           for (var doc in event.docs) {
             addProject(doc.id, Project.fromMap(doc.data(), this, doc.id));
           }
+          initialProjectsLoaded = true;
           notifyListeners();
         }
         if (!initialProcessesLoaded) {
           retrieveCompanyProcesses();
-          initialProcessesLoaded = true;
+          // initialProcessesLoaded = true;
         }
       });
       return 'success';
@@ -357,6 +359,7 @@ class DataController with ChangeNotifier {
             for (var doc in event.docs) {
               addProcess(doc.id, Process.fromMap(doc.data(), doc.id));
             }
+            initialProcessesLoaded = true;
             notifyListeners();
           }
         },
