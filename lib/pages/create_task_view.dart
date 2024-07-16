@@ -4,6 +4,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/controllers/auth_controller.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
@@ -228,6 +229,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     priority: selectedPriority,
                     start: selectedStart,
                     department: selectedDepartment,
+                    uid: authController.user!.uid,
                   );
 
                   String result;

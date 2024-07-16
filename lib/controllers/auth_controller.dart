@@ -68,6 +68,7 @@ class AuthController with ChangeNotifier {
         phoneNumber: phoneNumber,
         profilePicture: const AssetImage('assets/images/default_user.png'),
         role: 'user',
+        uid: currentUser!.uid,
       );
       // * Upload user to database
       await _authService.createUser(
@@ -97,6 +98,7 @@ class AuthController with ChangeNotifier {
         phoneNumber: currentUser.phoneNumber,
         profilePicture: const AssetImage('assets/images/default_user.png'),
         role: 'user',
+        uid: currentUser.uid,
       );
       if (user!.company == null) {
         _authService.userPostLogin();
@@ -126,6 +128,7 @@ class AuthController with ChangeNotifier {
         phoneNumber: currentUser.phoneNumber ?? '',
         profilePicture: CachedNetworkImageProvider(currentUser.photoURL ?? ''),
         role: 'user',
+        uid: currentUser.uid,
       );
       log('UpUser created');
 

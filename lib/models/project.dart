@@ -10,6 +10,7 @@ class Project /* Client */ {
   String description;
   String name;
   List<Task> tasks;
+  // TODO implement Sorting
   List<String> milestones;
   Member? lead; // can be empty
   List<Member> employees;

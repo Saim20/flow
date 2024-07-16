@@ -2,19 +2,6 @@ import 'package:third_eye/models/task.dart';
 import 'package:third_eye/widgets/analysis_card.dart';
 import 'package:third_eye/widgets/dashboard_card.dart';
 
-List<Task> sampleTasks = [
-
-  Task(
-    name: 'Task 2',
-    assignees: [],
-    completed: false,
-    deadline: DateTime.now(),
-    description: 'Task 2 description',
-    milestone: 'asasd',
-    projectId: 'Xd3LNZWNP6c53qpvxXCj',),
-
-  
-];
 
 List<DashboardCard> sampleDashboardCards = [
   DashboardCard(

@@ -13,6 +13,7 @@ class Task {
   List<Member> assignees;
   Priority priority;
   DateTime deadline;
+  String uid;
   DateTime? start; // if null > DateTime.now()
   String? id;
 
@@ -21,6 +22,7 @@ class Task {
     required this.assignees,
     required this.description,
     required this.deadline,
+    required this.uid,
     this.milestone,
     this.projectId,
     this.priority = Priority.low,
@@ -43,11 +45,12 @@ class Task {
       'id': id,
       'milestone': milestone,
       'department': department,
+      'uid': uid,
     };
   }
 
   factory Task.fromMap(
-      Map<String, dynamic> map, DataController dataController,String id) {
+      Map<String, dynamic> map, DataController dataController, String id) {
     return Task(
       name: map['name'],
       completed: map['completed'],
@@ -61,6 +64,8 @@ class Task {
       id: id,
       start: map['start']?.toDate(),
       milestone: map['milestone'],
+      department: map['department'],
+      uid: map['uid'] ?? '',
     );
   }
 }

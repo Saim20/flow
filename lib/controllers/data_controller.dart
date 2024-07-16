@@ -81,7 +81,7 @@ class DataController with ChangeNotifier {
       _store.collection('users').doc(id).snapshots().listen((event) {
         if (event.exists) {
           Map<String, dynamic> user = event.data()!;
-          listener(UpUser.fromMap(user));
+          listener(UpUser.fromMap(user, id));
         }
       });
       return null;

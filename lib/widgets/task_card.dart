@@ -57,7 +57,7 @@ class TaskCard extends StatelessWidget {
                                 icon: Icon(
                                   task.completed ? Icons.cancel : Icons.check,
                                   color: task.completed
-                                      ? Colors.red
+                                      ? Colors.grey[700]
                                       : Colors.green,
                                 ),
                               ),
