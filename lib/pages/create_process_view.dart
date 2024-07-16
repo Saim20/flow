@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/controllers/auth_controller.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/colors.dart';
 import 'package:third_eye/helpers/result_processor.dart';
@@ -212,6 +213,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                     id: widget.process?.id,
                     name: nameController.text.trim(),
                     stages: stages,
+                    uid: authController.user!.uid,
                   );
                   String result;
                   if (widget.process == null) {

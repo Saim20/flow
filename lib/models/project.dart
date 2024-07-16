@@ -9,6 +9,7 @@ class Project /* Client */ {
   String? department; // optional
   String description;
   String name;
+  String uid;
   List<Task> tasks;
   // TODO implement Sorting
   List<String> milestones;
@@ -21,6 +22,7 @@ class Project /* Client */ {
     required this.description,
     required this.milestones,
     required this.tasks,
+    required this.uid,
     this.id,
     this.lead,
     this.department,
@@ -38,6 +40,7 @@ class Project /* Client */ {
       'processId': processId,
       'currentStage': currentStage,
       'milestones': milestones,
+      'uid': uid,
     };
   }
 
@@ -57,6 +60,7 @@ class Project /* Client */ {
       processId: map['processId'],
       currentStage: map['currentStage'],
       milestones: milestones,
+      uid: map['uid'] ?? '',
       tasks: [],
     );
   }

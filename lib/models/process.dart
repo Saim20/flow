@@ -6,12 +6,14 @@ import 'package:third_eye/models/project.dart';
 class Process {
   String? id;
   String name;
+  String uid;
   List<Stage> stages;
 
   Process({
     this.id,
     required this.name,
     required this.stages,
+    required this.uid,
   });
 
   Map<String, dynamic> toMap() {
@@ -30,6 +32,7 @@ class Process {
       name: map['name'],
       stages: stages,
       id: id,
+      uid: map['uid'] ?? '',
     );
   }
 
@@ -73,7 +76,8 @@ class Stage {
 
   List<Project> getProjects(DataController dataController) {
     return dataController.projects.values
-        .where((element) => element.currentStage == name && element.processId == processId)
+        .where((element) =>
+            element.currentStage == name && element.processId == processId)
         .toList();
   }
 }

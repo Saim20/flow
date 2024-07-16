@@ -75,7 +75,7 @@ class AuthController with ChangeNotifier {
         email: email,
         fullName: fullName,
         phoneNumber: phoneNumber,
-        id: currentUser!.uid,
+        id: currentUser.uid,
         profilePictureUrl: currentUser.photoURL,
       );
       notifyListeners();
