@@ -154,6 +154,9 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                       if (milestones.isEmpty) {
                         return 'Please enter at least one milestone';
                       }
+                      if (value?.isEmpty ?? true) {
+                        return 'Please enter a milestone';
+                      }
                       return null;
                     },
                   ),
@@ -162,6 +165,10 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                 IconButton.filled(
                   color: Colors.white,
                   onPressed: () {
+                    if (milestoneController.text.isEmpty) {
+                      formKey.currentState!.validate();
+                      return;
+                    }
                     setState(() {
                       milestones.add(milestoneController.text);
                       milestoneController.clear();
