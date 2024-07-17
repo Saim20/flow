@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/controllers/auth_controller.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/colors.dart';
 import 'package:third_eye/helpers/result_processor.dart';
@@ -202,15 +203,17 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                   List<Stage> stages = [];
                   for (var i = 0; i < stageNameControllers.length; i++) {
                     stages.add(Stage(
-                      name: stageNameControllers[i].text,
+                      name: stageNameControllers[i].text.trim(),
                       color: stageColors[i],
+                      processId: '',
                     ));
                   }
                   // Save process
                   Process process = Process(
                     id: widget.process?.id,
-                    name: nameController.text,
+                    name: nameController.text.trim(),
                     stages: stages,
+                    uid: authController.user!.uid,
                   );
                   String result;
                   if (widget.process == null) {
@@ -222,8 +225,6 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                         ),
                       );
                     } else {
-                      process.id = result;
-                      dataController.addProcess(process.id!, process);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Process created successfully'),

@@ -76,10 +76,8 @@ class Scheduler extends StatelessWidget {
                                           ),
                                           TextButton(
                                             onPressed: () {
-                                              //TODO dataController.deleteProject(project);
-                                              print('${process.name}  deleted');
+                                               dataController.deleteProcess(process);
                                               Navigator.pop(context);
-                                              context.pop();
                                             },
                                             child: const Text('Delete'),
                                           ),
@@ -177,8 +175,8 @@ class _ProjectFilterAlertState extends State<ProjectFilterAlert> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text('Sort & Filter Tasks'),
-      content: Column(
+      title: const Text('Sort & Filter Tasks'),
+      content: const Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           //     DropdownButton<String>(
@@ -222,7 +220,7 @@ class _ProjectFilterAlertState extends State<ProjectFilterAlert> {
             //TODO Apply sorting and filtering logic here
             Navigator.of(context).pop();
           },
-          child: Text('Apply'),
+          child: const Text('Apply'),
         ),
       ],
     );

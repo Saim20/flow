@@ -57,12 +57,13 @@ class TaskCard extends StatelessWidget {
                                 icon: Icon(
                                   task.completed ? Icons.cancel : Icons.check,
                                   color: task.completed
-                                      ? Colors.red
+                                      ? Colors.grey[600]
                                       : Colors.green,
                                 ),
                               ),
                               // ? Popup menu
                               PopupMenuButton(
+                                color: Colors.grey[600],
                                 itemBuilder: (context) {
                                   return const [
                                     PopupMenuItem(

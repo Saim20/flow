@@ -3,9 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/process.dart';
-import 'package:third_eye/models/project.dart';
 import 'package:third_eye/pages/create_client_view.dart';
-import 'package:third_eye/widgets/project_details.dart';
+import 'package:third_eye/widgets/client_details.dart';
 
 class StageDetailsView extends StatelessWidget {
   const StageDetailsView({
@@ -44,18 +43,13 @@ class StageDetailsView extends StatelessWidget {
           ListenableBuilder(
               listenable: dataController,
               builder: (context, child) {
-                List<Project> projects = dataController.projects.values
-                    .where((project) => (project.currentStage == stage.name &&
-                        project.processId == process.id))
-                    .toList();
                 return Expanded(
                   child: ListView.builder(
-                    itemCount: projects.length,
+                    itemCount: stage.getProjects(dataController).length,
                     itemBuilder: (context, index) {
-                      return ProjectDetails(
-                        project: projects[index],
+                      return ClientDetails(
+                        project: stage.getProjects(dataController)[index],
                         process: process,
-                        isClient: true,
                       );
                     },
                   ),

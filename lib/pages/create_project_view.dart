@@ -1,7 +1,10 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/controllers/auth_controller.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
@@ -170,7 +173,10 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                       return;
                     }
                     setState(() {
-                      milestones.add(milestoneController.text);
+                      if (!milestones
+                          .contains(milestoneController.text.trim())) {
+                        milestones.add(milestoneController.text.trim());
+                      }
                       milestoneController.clear();
                     });
                   },
@@ -180,65 +186,63 @@ class _CreateProjectViewState extends State<CreateProjectView> {
             ),
             const SizedBox(height: 20),
             // List tiles for milestones
-            ...milestones.map((milestone) {
-              return ListTile(
-                title: Text(milestone),
-                trailing: IconButton(
-                  onPressed: () {
-                    setState(() {
-                      milestones.remove(milestone);
-                    });
-                  },
-                  icon: const Icon(Icons.delete),
-                ),
-              );
-            }),
+            ReorderableListView(
+              onReorder: (oldIndex, newIndex) {
+                log('Old Index: $oldIndex, New Index: $newIndex');
+                if (newIndex > oldIndex) {
+                  newIndex--;
+                }
+                setState(() {
+                  String temp = milestones[newIndex];
+                  milestones[newIndex] = milestones[oldIndex];
+                  milestones[oldIndex] = temp;
+                });
+              },
+              shrinkWrap: true,
+              children: milestones.map((milestone) {
+                return ListTile(
+                  key: ValueKey(milestone),
+                  title: Text(milestone),
+                  trailing: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        milestones.remove(milestone);
+                      });
+                    },
+                    icon: const Icon(Icons.delete),
+                  ),
+                );
+              }).toList(),
+            ),
             const SizedBox(height: 30),
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
-                if (formKey.currentState!.validate()) {
-                  if (selectedLead != null) {
-                    selectedEmployees.remove(selectedLead);
-                  }
-                  Project project = Project(
-                    id: widget.project?.id,
-                    name: nameController.text,
-                    description: descriptionController.text,
-                    employees: selectedEmployees,
-                    lead: selectedLead,
-                    milestones: milestones,
-                    department: selectedDepartment,
-                    processId: selectedProcess,
-                    currentStage: selectedStage,
+                if (widget.project == null) {
+                  await submit(context);
+                }else{
+                  // ? Ask for confirmation before updating
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Update Project'),
+                      content: const Text('Are you sure you want to update this project?'),
+                      actions: [
+                        TextButton(
+                          onPressed: () {
+                            context.pop();
+                          },
+                          child: const Text('Cancel'),
+                        ),
+                        TextButton(
+                          onPressed: () async {
+                            await submit(context);
+                          },
+                          child: const Text('Confirm'),
+                        ),
+                      ],
+                    ),
                   );
-
-                  String result;
-                  if (widget.project == null) {
-                    result = await dataController.uploadProject(project);
-                    if (result == 'failed') {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                            content: Text('Failed to create project')),
-                      );
-                    } else {
-                      project.id = result;
-                      dataController.addProject(project.id!, project);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                            content: Text('Project created successfully')),
-                      );
-                      context.pop();
-                    }
-                  } else {
-                    result = await dataController.updateProject(project);
-                    resultProcessor(
-                      result: result,
-                      successMessage: 'Successfully updated Project',
-                      context: context,
-                    );
-                    context.pop();
-                  }
                 }
               },
               child: const Text('Confirm'),
@@ -248,5 +252,49 @@ class _CreateProjectViewState extends State<CreateProjectView> {
         ),
       ),
     );
+  }
+
+  Future<void> submit(BuildContext context) async {
+    if (formKey.currentState!.validate()) {
+      if (selectedLead != null) {
+        selectedEmployees.remove(selectedLead);
+      }
+      Project project = Project(
+        id: widget.project?.id,
+        name: nameController.text.trim(),
+        description: descriptionController.text.trim(),
+        employees: selectedEmployees,
+        lead: selectedLead,
+        milestones: milestones,
+        department: selectedDepartment,
+        processId: selectedProcess,
+        currentStage: selectedStage,
+        uid: authController.user!.uid,
+        startDate: DateTime.now(),
+      );
+
+      String result;
+      if (widget.project == null) {
+        result = await dataController.uploadProject(project);
+        if (result == 'failed') {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Failed to create project')),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Project created successfully')),
+          );
+          context.pop();
+        }
+      } else {
+        result = await dataController.updateProject(project);
+        resultProcessor(
+          result: result,
+          successMessage: 'Successfully updated Project',
+          context: context,
+        );
+        context.pop();
+      }
+    }
   }
 }

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
+import 'package:third_eye/pages/all_tasks_view.dart';
 import 'package:third_eye/pages/create_client_view.dart';
 import 'package:third_eye/pages/create_process_view.dart';
 import 'package:third_eye/pages/create_project_view.dart';
@@ -124,18 +125,28 @@ class AppRouter {
               path: CreateTaskView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
                 child: CreateTaskView(
-                    project:
-                        (state.extra as Map<String, dynamic>?)?['project'] as Project?,
-                    task: (state.extra as Map<String, dynamic>?)?['task'] as Task?),
+                    project: (state.extra as Map<String, dynamic>?)?['project']
+                        as Project?,
+                    task: (state.extra as Map<String, dynamic>?)?['task']
+                        as Task?),
+              ),
+            ),
+            GoRoute(
+              path: AllTasksView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: AllTasksView(
+                  project: state.extra as Project,
+                ),
               ),
             ),
             GoRoute(
               path: StageDetailsView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
                 child: StageDetailsView(
-                  process:
-                      (state.extra as Map<String, dynamic>?)?['process'] as Process,
-                  stage: (state.extra as Map<String, dynamic>?)?['stage'] as Stage,
+                  process: (state.extra as Map<String, dynamic>?)?['process']
+                      as Process,
+                  stage:
+                      (state.extra as Map<String, dynamic>?)?['stage'] as Stage,
                 ),
               ),
             )

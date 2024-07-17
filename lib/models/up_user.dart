@@ -7,6 +7,7 @@ class UpUser {
   String role;
   String email;
   String fullname;
+  String uid;
   Map<Features, bool>? features;
   String? company;
   String? phoneNumber;
@@ -17,12 +18,13 @@ class UpUser {
     required this.email,
     required this.fullname,
     required this.profilePicture,
+    required this.uid,
     this.features,
     this.company,
     this.phoneNumber,
   });
 
-  factory UpUser.fromMap(Map<String, dynamic> map) {
+  factory UpUser.fromMap(Map<String, dynamic> map,String uid) {
     try {
       Map<Features, bool> features = {};
       if (map['features'] != null) {
@@ -37,6 +39,7 @@ class UpUser {
         role: map['role'] ?? 'user',
         company: map['company'],
         phoneNumber: map['phone_number'],
+        uid: uid,
         profilePicture: map['profile_picture_url'] == null
             ? const AssetImage('assets/images/default_user.png')
                 as ImageProvider

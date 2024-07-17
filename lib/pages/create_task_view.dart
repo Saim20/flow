@@ -4,6 +4,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/controllers/auth_controller.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
@@ -36,7 +37,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
   Priority selectedPriority = Priority.medium;
   String? selectedDepartment;
   DateTime selectedDeadline = DateTime.now().add(const Duration(days: 7));
-  DateTime? selectedStart;
+  DateTime selectedStart = DateTime.now();
   List<Member> selectedAssignees = [];
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -86,12 +87,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
               controller: descriptionController,
               decoration: const InputDecoration(hintText: 'Description'),
               maxLines: 3,
-              validator: (value) {
-                if (value?.isEmpty ?? true) {
-                  return 'Please enter a description';
-                }
-                return null;
-              },
             ),
             if (widget.project != null && widget.project!.milestones.isNotEmpty)
               const Padding(
@@ -219,8 +214,8 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                 if (formKey.currentState!.validate()) {
                   Task task = Task(
                     id: widget.task?.id,
-                    name: nameController.text,
-                    description: descriptionController.text,
+                    name: nameController.text.trim(),
+                    description: descriptionController.text.trim(),
                     assignees: selectedAssignees,
                     deadline: selectedDeadline,
                     milestone: selectedMilestone,
@@ -228,6 +223,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     priority: selectedPriority,
                     start: selectedStart,
                     department: selectedDepartment,
+                    uid: authController.user!.uid,
                   );
 
                   String result;
@@ -238,8 +234,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                         const SnackBar(content: Text('Failed to create task')),
                       );
                     } else {
-                      task.id = result;
-                      dataController.addTask(task.id!, task);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                             content: Text('Task created successfully')),
