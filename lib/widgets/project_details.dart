@@ -5,6 +5,7 @@ import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
+import 'package:third_eye/pages/all_tasks_view.dart';
 import 'package:third_eye/pages/create_project_view.dart';
 import 'package:third_eye/pages/create_task_view.dart';
 import 'package:third_eye/widgets/task_card.dart';
@@ -148,89 +149,104 @@ class ProjectDetails extends StatelessWidget {
               ],
             ),
           ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: defaultPadding),
-            child: Wrap(
-              children: project.milestones.map((milestone) {
-                List<Task> tasksInMilestone =
-                    dataController.tasks.values.where((task) {
-                  return (task.milestone == milestone &&
-                      task.projectId == project.id);
-                }).toList();
-                return SizedBox(
-                  width: 430,
-                  height: 370,
-                  child: Card(
-                    color: Theme.of(context).colorScheme.secondary,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 15, 17, 8),
-                          child: Text(
-                            milestone,
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 20,
-                              color: Theme.of(context).colorScheme.onSecondary,
-                            ),
-                          ),
-                        ),
-                        ...(tasksInMilestone.length > 3
-                                ? tasksInMilestone.sublist(0, 3)
-                                : tasksInMilestone)
-                            .map(
-                          (task) => Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 5),
-                            child: TaskCard(task: task),
-                          ),
-                        ),
-                        if (tasksInMilestone.length > 3)
-                          Expanded(
-                            child: Center(
-                              child: TextButton(
-                                onPressed: () {
-                                  // TODO: View all tasks in milestone
-                                },
-                                style: ButtonStyle(
-                                  foregroundColor: WidgetStatePropertyAll(
+          SizedBox(
+            height: 275,
+            child: ListView(
+              shrinkWrap: true,
+              scrollDirection: Axis.horizontal,
+              children: [
+                SizedBox(
+                  width: defaultPadding,
+                ),
+                ...project.milestones.map((milestone) {
+                  List<Task> tasksInMilestone =
+                      dataController.tasks.values.where((task) {
+                    return (task.milestone == milestone &&
+                        task.projectId == project.id);
+                  }).toList();
+                  return SizedBox(
+                    width: 430,
+                    height: 270,
+                    child: Card(
+                      color: Theme.of(context).colorScheme.secondary,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 15, 17, 8),
+                            child: Text(
+                              milestone,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 20,
+                                color:
                                     Theme.of(context).colorScheme.onSecondary,
-                                  ),
-                                ),
-                                child: const Text('View All'),
                               ),
                             ),
                           ),
-                        if (tasksInMilestone.isEmpty)
-                          Expanded(
-                            child: Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.hourglass_empty,
-                                    size: 50,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onSecondary,
+                          ...(tasksInMilestone.length > 2
+                                  ? tasksInMilestone.sublist(0, 2)
+                                  : tasksInMilestone)
+                              .map(
+                            (task) => Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 5),
+                              child: TaskCard(task: task),
+                            ),
+                          ),
+                          if (tasksInMilestone.length > 2)
+                            Expanded(
+                              child: Center(
+                                child: TextButton(
+                                  onPressed: () {
+                                    context.push(
+                                      AllTasksView.routeName,
+                                      extra: project,
+                                    );
+                                  },
+                                  style: ButtonStyle(
+                                    foregroundColor: WidgetStatePropertyAll(
+                                      Theme.of(context).colorScheme.onSecondary,
+                                    ),
                                   ),
-                                  Text(
-                                    'No tasks in this milestone yet',
-                                    style: TextStyle(
+                                  child: const Text('View All'),
+                                ),
+                              ),
+                            ),
+                          if (tasksInMilestone.isEmpty)
+                            Expanded(
+                              child: Center(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.hourglass_empty,
+                                      size: 50,
                                       color: Theme.of(context)
                                           .colorScheme
                                           .onSecondary,
                                     ),
-                                  ),
-                                ],
+                                    Text(
+                                      'No tasks in this milestone yet',
+                                      style: TextStyle(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                );
-              }).toList(),
+                  );
+                }),
+                SizedBox(
+                  width: defaultPadding,
+                ),
+              ],
             ),
           ),
         ],

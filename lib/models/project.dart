@@ -4,14 +4,13 @@ import 'package:third_eye/models/task.dart';
 
 class Project /* Client */ {
   String? id;
-  String? processId; // process Dropdown
-  String? currentStage; // process Dropdown
-  String? department; // optional
+  String? processId;
+  String? currentStage;
+  String? department;
   String description;
   String name;
   String uid;
-  List<Task> tasks;
-  // TODO implement Sorting
+  DateTime startDate;
   List<String> milestones;
   Member? lead; // can be empty
   List<Member> employees;
@@ -21,8 +20,8 @@ class Project /* Client */ {
     required this.employees,
     required this.description,
     required this.milestones,
-    required this.tasks,
     required this.uid,
+    required this.startDate,
     this.id,
     this.lead,
     this.department,
@@ -40,6 +39,7 @@ class Project /* Client */ {
       'processId': processId,
       'currentStage': currentStage,
       'milestones': milestones,
+      'startDate': startDate,
       'uid': uid,
     };
   }
@@ -61,7 +61,14 @@ class Project /* Client */ {
       currentStage: map['currentStage'],
       milestones: milestones,
       uid: map['uid'] ?? '',
-      tasks: [],
+      startDate:
+          map['startDate'] == null ? DateTime.now() : map['startDate'].toDate(),
     );
+  }
+
+  List<Task> getTasks(DataController dataController) {
+    return dataController.tasks.values
+        .where((task) => task.projectId == id)
+        .toList();
   }
 }

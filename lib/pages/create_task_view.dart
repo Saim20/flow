@@ -37,7 +37,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
   Priority selectedPriority = Priority.medium;
   String? selectedDepartment;
   DateTime selectedDeadline = DateTime.now().add(const Duration(days: 7));
-  DateTime? selectedStart;
+  DateTime selectedStart = DateTime.now();
   List<Member> selectedAssignees = [];
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -87,12 +87,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
               controller: descriptionController,
               decoration: const InputDecoration(hintText: 'Description'),
               maxLines: 3,
-              validator: (value) {
-                if (value?.isEmpty ?? true) {
-                  return 'Please enter a description';
-                }
-                return null;
-              },
             ),
             if (widget.project != null && widget.project!.milestones.isNotEmpty)
               const Padding(

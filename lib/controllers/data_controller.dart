@@ -385,12 +385,12 @@ class DataController with ChangeNotifier {
   }
 
   void addProject(String id, Project project) {
-    // ? Find all the tasks that belong to this project
-    for (var i = 0; i < tasks.values.length; i++) {
-      if (tasks.values.elementAt(i).projectId == project.id) {
-        project.tasks.add(tasks.values.elementAt(i));
-      }
-    }
+    // // ? Find all the tasks that belong to this project
+    // for (var i = 0; i < tasks.values.length; i++) {
+    //   if (tasks.values.elementAt(i).projectId == project.id) {
+    //     project.tasks.add(tasks.values.elementAt(i));
+    //   }
+    // }
 
     // // ? Check if this belongs to a process
     // if (project.processId != null && processes[project.processId!] != null) {
@@ -409,14 +409,14 @@ class DataController with ChangeNotifier {
   }
 
   void addTask(String id, Task task) {
-    // ? Check if this belongs to a project
-    if (task.projectId != null && projects[task.projectId!] != null) {
-      // ? Remove the task from the project if it already exists
-      projects[task.projectId!]!.tasks.removeWhere((element) {
-        return element.id == task.id;
-      });
-      projects[task.projectId!]!.tasks.add(task);
-    }
+    // // ? Check if this belongs to a project
+    // if (task.projectId != null && projects[task.projectId!] != null) {
+    //   // ? Remove the task from the project if it already exists
+    //   projects[task.projectId!]!.tasks.removeWhere((element) {
+    //     return element.id == task.id;
+    //   });
+    //   projects[task.projectId!]!.tasks.add(task);
+    // }
 
     tasks[id] = task;
     notifyListeners();

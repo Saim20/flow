@@ -147,18 +147,6 @@ class ClientDetails extends StatelessWidget {
               ],
             ),
           ),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: defaultPadding),
-            child: Wrap(
-              children: project.tasks
-                  .map(
-                    (task) => TaskCard(
-                      task: task,
-                    ),
-                  )
-                  .toList(),
-            ),
-          ),
         ],
       ),
     );

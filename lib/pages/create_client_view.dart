@@ -46,7 +46,7 @@ class _CreateClientViewState extends State<CreateClientView> {
       selectedLead = widget.project!.lead;
       selectedEmployees = widget.project!.employees;
       selectedEmployees.add(selectedLead!);
-    }else{
+    } else {
       selectedStage = widget.process.stages.first.name;
     }
     super.initState();
@@ -137,49 +137,30 @@ class _CreateClientViewState extends State<CreateClientView> {
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
-                if (formKey.currentState!.validate()) {
-                  if (selectedLead != null) {
-                    selectedEmployees.remove(selectedLead);
-                  }
-                  Project project = Project(
-                    id: widget.project?.id,
-                    name: nameController.text.trim(),
-                    description: descriptionController.text.trim(),
-                    employees: selectedEmployees,
-                    lead: selectedLead,
-                    processId: widget.process.id!,
-                    currentStage: selectedStage,
-                    milestones: [],
-                    tasks: [],
-                    uid: authController.user!.uid,
+                if (widget.project == null) {
+                  await submit(context);
+                } else {
+                  // ? Ask for confirmation before updating the project
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('Confirm Update'),
+                      content: const Text(
+                          'Are you sure you want to update this client?'),
+                      actions: [
+                        TextButton(
+                          onPressed: () => context.pop(),
+                          child: const Text('Cancel'),
+                        ),
+                        TextButton(
+                          onPressed: () async {
+                            await submit(context);
+                          },
+                          child: const Text('Confirm'),
+                        ),
+                      ],
+                    ),
                   );
-
-                  String result;
-                  if (widget.project == null) {
-                    result = await dataController.uploadProject(project);
-                    if (result == 'failed') {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Failed to create client'),
-                        ),
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Client created successfully'),
-                        ),
-                      );
-                      context.pop();
-                    }
-                  } else {
-                    result = await dataController.updateProject(project);
-                    resultProcessor(
-                      result: result,
-                      context: context,
-                      successMessage: 'Client updated successfully',
-                    );
-                    context.pop();
-                  }
                 }
               },
               child: const Text('Confirm'),
@@ -189,5 +170,52 @@ class _CreateClientViewState extends State<CreateClientView> {
         ),
       ),
     );
+  }
+
+  Future<void> submit(BuildContext context) async {
+    if (formKey.currentState!.validate()) {
+      if (selectedLead != null) {
+        selectedEmployees.remove(selectedLead);
+      }
+      Project project = Project(
+        id: widget.project?.id,
+        name: nameController.text.trim(),
+        description: descriptionController.text.trim(),
+        employees: selectedEmployees,
+        lead: selectedLead,
+        processId: widget.process.id!,
+        currentStage: selectedStage,
+        milestones: [],
+        uid: authController.user!.uid,
+        startDate: DateTime.now(),
+      );
+
+      String result;
+      if (widget.project == null) {
+        result = await dataController.uploadProject(project);
+        if (result == 'failed') {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Failed to create client'),
+            ),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Client created successfully'),
+            ),
+          );
+          context.pop();
+        }
+      } else {
+        result = await dataController.updateProject(project);
+        resultProcessor(
+          result: result,
+          context: context,
+          successMessage: 'Client updated successfully',
+        );
+        context.pop();
+      }
+    }
   }
 }

@@ -14,7 +14,7 @@ class Task {
   Priority priority;
   DateTime deadline;
   String uid;
-  DateTime? start; // if null > DateTime.now()
+  DateTime start; // if null > DateTime.now()
   String? id;
 
   Task({
@@ -22,12 +22,12 @@ class Task {
     required this.assignees,
     required this.description,
     required this.deadline,
+    required this.start,
     required this.uid,
     this.milestone,
     this.projectId,
     this.priority = Priority.low,
     this.completed = false,
-    this.start,
     this.id,
     this.department,
   });
@@ -61,11 +61,11 @@ class Task {
       description: map['description'],
       priority: Priority.values[map['priority']],
       projectId: map['projectId'],
-      id: id,
-      start: map['start']?.toDate(),
+      start: map['start'] == null ? DateTime.now() : map['start'].toDate(),
       milestone: map['milestone'],
       department: map['department'],
       uid: map['uid'] ?? '',
+      id: id,
     );
   }
 }
