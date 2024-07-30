@@ -1,5 +1,3 @@
-// ignore_for_file: use_build_context_synchronously
-
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -30,6 +28,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
   final TextEditingController milestoneController = TextEditingController();
   String? selectedProcess;
   String? selectedStage;
+  List<String>? selectedDepartments;
   String? selectedDepartment;
   Member? selectedLead;
   List<Member> selectedEmployees = [];
@@ -42,9 +41,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
     if (widget.project != null) {
       nameController.text = widget.project!.name;
       descriptionController.text = widget.project!.description;
-      selectedProcess = widget.project!.processId;
-      selectedStage = widget.project!.currentStage;
-      selectedDepartment = widget.project!.department;
+      selectedDepartments = widget.project!.departments;
       selectedLead = widget.project!.lead;
       selectedEmployees = widget.project!.employees;
       selectedEmployees.add(selectedLead!);
@@ -109,7 +106,9 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               }).toList(),
               onChanged: (newValue) {
                 setState(() {
-                  selectedDepartment = newValue;
+                  // TODO fix
+                  selectedDepartment = newValue!;
+                  selectedDepartments!.add(newValue);
                 });
               },
             ),
@@ -220,13 +219,14 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               onPressed: () async {
                 if (widget.project == null) {
                   await submit(context);
-                }else{
+                } else {
                   // ? Ask for confirmation before updating
                   showDialog(
                     context: context,
                     builder: (context) => AlertDialog(
                       title: const Text('Update Project'),
-                      content: const Text('Are you sure you want to update this project?'),
+                      content: const Text(
+                          'Are you sure you want to update this project?'),
                       actions: [
                         TextButton(
                           onPressed: () {
@@ -266,9 +266,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
         employees: selectedEmployees,
         lead: selectedLead,
         milestones: milestones,
-        department: selectedDepartment,
-        processId: selectedProcess,
-        currentStage: selectedStage,
+        departments: selectedDepartments!,
         uid: authController.user!.uid,
         startDate: DateTime.now(),
       );

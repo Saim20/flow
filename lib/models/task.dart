@@ -16,6 +16,7 @@ class Task {
   String uid;
   DateTime start; // if null > DateTime.now()
   String? id;
+  int reposted;
 
   Task({
     required this.name,
@@ -24,6 +25,7 @@ class Task {
     required this.deadline,
     required this.start,
     required this.uid,
+    required this.reposted,
     this.milestone,
     this.projectId,
     this.priority = Priority.low,
@@ -66,6 +68,7 @@ class Task {
       department: map['department'],
       uid: map['uid'] ?? '',
       id: id,
+      reposted: map['reposted'] ?? 0,
     );
   }
 }

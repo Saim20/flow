@@ -78,7 +78,7 @@ class StageCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ...stage.getProjects(dataController).map(
+                        ...stage.getClients(dataController).map(
                               (project) => Padding(
                                 padding: const EdgeInsets.all(8.0),
                                 child: Text(

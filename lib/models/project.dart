@@ -2,11 +2,9 @@ import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/models/member.dart';
 import 'package:third_eye/models/task.dart';
 
-class Project /* Client */ {
+class Project {
   String? id;
-  String? processId;
-  String? currentStage;
-  String? department;
+  List<String> departments;
   String description;
   String name;
   String uid;
@@ -22,11 +20,9 @@ class Project /* Client */ {
     required this.milestones,
     required this.uid,
     required this.startDate,
+    required this.departments,
     this.id,
     this.lead,
-    this.department,
-    this.processId,
-    this.currentStage,
   });
 
   Map<String, dynamic> toMap() {
@@ -35,11 +31,9 @@ class Project /* Client */ {
       'description': description,
       'lead': lead?.id,
       'members': employees.map((e) => e.id).toList(),
-      'department': department,
-      'processId': processId,
-      'currentStage': currentStage,
-      'milestones': milestones,
+      'departments': departments,
       'startDate': startDate,
+      'milestones': milestones,
       'uid': uid,
     };
   }
@@ -56,13 +50,12 @@ class Project /* Client */ {
       employees: map['members']
           .map<Member>((e) => dataController.getMember(e)!)
           .toList(),
-      department: map['department'],
-      processId: map['processId'],
-      currentStage: map['currentStage'],
       milestones: milestones,
       uid: map['uid'] ?? '',
       startDate:
           map['startDate'] == null ? DateTime.now() : map['startDate'].toDate(),
+      departments:
+          map['department'] == null ? [] : List<String>.from(map['department']),
     );
   }
 

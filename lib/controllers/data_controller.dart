@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:third_eye/controllers/auth_controller.dart';
+import 'package:third_eye/models/client.dart';
 import 'package:third_eye/models/comment.dart';
 import 'package:third_eye/models/daily_account.dart';
 import 'package:third_eye/models/member.dart';
@@ -26,6 +27,8 @@ class DataController with ChangeNotifier {
   bool initialTasksLoaded = false;
   Map<String, Project> projects = {};
   bool initialProjectsLoaded = false;
+  Map<String, Client> clients = {};
+  bool initialClientsLoaded = false;
   Map<String, Process> processes = {};
   bool initialProcessesLoaded = false;
 
@@ -519,17 +522,59 @@ class DataController with ChangeNotifier {
           .doc(process.id)
           .delete();
       processes.remove(process.id);
-      // ? Remove all projects that belong to this process
-      for (var project in projects.values) {
-        if (project.processId == process.id) {
-          deleteProject(project);
-        }
-      }
       notifyListeners();
       return 'success';
     } catch (e) {
       log(e.toString());
       return 'Failed to delete process';
+    }
+  }
+
+  Future<String> uploadClient(Client client) async {
+    try {
+      final doc = await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('clients')
+          .add(client.toMap());
+      notifyListeners();
+      return doc.id;
+    } catch (e) {
+      log(e.toString());
+      return 'failed';
+    }
+  }
+
+  Future<String> updateClient(Client client) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('clients')
+          .doc(client.id)
+          .update(client.toMap());
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update client';
+    }
+  }
+
+  Future<String> deleteClient(Client client) async {
+    try {
+      await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('clients')
+          .doc(client.id)
+          .delete();
+      clients.remove(client.id);
+      notifyListeners();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to delete client';
     }
   }
 }

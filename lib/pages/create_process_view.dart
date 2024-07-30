@@ -1,5 +1,3 @@
-// ignore_for_file: use_build_context_synchronously
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/auth_controller.dart';
@@ -213,7 +211,9 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                     id: widget.process?.id,
                     name: nameController.text.trim(),
                     stages: stages,
-                    uid: authController.user!.uid,
+                    uid: authController.user!.uid, departments: [
+                      // TODO add Departments
+                    ],
                   );
                   String result;
                   if (widget.process == null) {

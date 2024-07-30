@@ -1,11 +1,10 @@
-// ignore_for_file: use_build_context_synchronously
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:third_eye/controllers/auth_controller.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
+import 'package:third_eye/models/client.dart';
 import 'package:third_eye/models/member.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/process.dart';
@@ -15,13 +14,13 @@ import 'package:third_eye/widgets/multi_select_chip.dart';
 class CreateClientView extends StatefulWidget {
   const CreateClientView({
     super.key,
-    this.project,
+    this.client,
     required this.process,
   });
 
   static const routeName = '/create_client';
 
-  final Project? project;
+  final Client? client;
   final Process process;
 
   @override
@@ -39,12 +38,12 @@ class _CreateClientViewState extends State<CreateClientView> {
 
   @override
   void initState() {
-    if (widget.project != null) {
-      nameController.text = widget.project!.name;
-      descriptionController.text = widget.project!.description;
-      selectedStage = widget.project!.currentStage;
-      selectedLead = widget.project!.lead;
-      selectedEmployees = widget.project!.employees;
+    if (widget.client != null) {
+      nameController.text = widget.client!.name;
+      descriptionController.text = widget.client!.description;
+      selectedStage = widget.client!.currentStage;
+      selectedLead = widget.client!.lead;
+      selectedEmployees = widget.client!.employees;
       selectedEmployees.add(selectedLead!);
     } else {
       selectedStage = widget.process.stages.first.name;
@@ -56,7 +55,7 @@ class _CreateClientViewState extends State<CreateClientView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.project == null ? 'Create Client' : 'Update Client'),
+        title: Text(widget.client == null ? 'Create Client' : 'Update Client'),
       ),
       body: Form(
         key: formKey,
@@ -137,7 +136,7 @@ class _CreateClientViewState extends State<CreateClientView> {
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
-                if (widget.project == null) {
+                if (widget.client == null) {
                   await submit(context);
                 } else {
                   // ? Ask for confirmation before updating the project
@@ -177,8 +176,8 @@ class _CreateClientViewState extends State<CreateClientView> {
       if (selectedLead != null) {
         selectedEmployees.remove(selectedLead);
       }
-      Project project = Project(
-        id: widget.project?.id,
+      Client client = Client(
+        id: widget.client?.id,
         name: nameController.text.trim(),
         description: descriptionController.text.trim(),
         employees: selectedEmployees,
@@ -188,11 +187,14 @@ class _CreateClientViewState extends State<CreateClientView> {
         milestones: [],
         uid: authController.user!.uid,
         startDate: DateTime.now(),
+        departments: [
+          // TODO add departments
+        ],
       );
 
       String result;
-      if (widget.project == null) {
-        result = await dataController.uploadProject(project);
+      if (widget.client == null) {
+        result = await dataController.uploadClient(client);
         if (result == 'failed') {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
@@ -208,7 +210,7 @@ class _CreateClientViewState extends State<CreateClientView> {
           context.pop();
         }
       } else {
-        result = await dataController.updateProject(project);
+        result = await dataController.updateClient(client);
         resultProcessor(
           result: result,
           context: context,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/models/client.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/task.dart';
@@ -116,8 +117,8 @@ class AppRouter {
                 child: CreateClientView(
                   process: (state.extra as Map<String, dynamic>?)?['process']
                       as Process,
-                  project: (state.extra as Map<String, dynamic>?)?['project']
-                      as Project?,
+                  client: (state.extra as Map<String, dynamic>?)?['client']
+                      as Client?,
                 ),
               ),
             ),

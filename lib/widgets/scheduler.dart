@@ -142,9 +142,7 @@ class Scheduler extends StatelessWidget {
                   label: const Text('Add Project'),
                 ),
               ),
-              ...(dataController.projects.values.where((project) {
-                return project.processId == null;
-              }).toList())
+              ...dataController.projects.values
                   .map((project) {
                 return ProjectDetails(
                   project: project,

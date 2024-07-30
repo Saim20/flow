@@ -1,5 +1,3 @@
-// ignore_for_file: use_build_context_synchronously
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -153,9 +151,8 @@ class _LoginViewState extends State<LoginView> {
                             authController.signInWithGoogle();
                           },
                           style: defaultElevatedButtonStyle.copyWith(
-                            backgroundColor: MaterialStateProperty.all(
-                              Colors.white
-                            ),
+                            backgroundColor:
+                                MaterialStateProperty.all(Colors.white),
                           ),
                           icon: Image.asset(
                             'assets/images/google.png',

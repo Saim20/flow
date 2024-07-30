@@ -4,7 +4,7 @@ import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/pages/create_client_view.dart';
-import 'package:third_eye/widgets/client_details.dart';
+import 'package:third_eye/widgets/client_card.dart';
 
 class StageDetailsView extends StatelessWidget {
   const StageDetailsView({
@@ -45,10 +45,10 @@ class StageDetailsView extends StatelessWidget {
               builder: (context, child) {
                 return Expanded(
                   child: ListView.builder(
-                    itemCount: stage.getProjects(dataController).length,
+                    itemCount: stage.getClients(dataController).length,
                     itemBuilder: (context, index) {
-                      return ClientDetails(
-                        project: stage.getProjects(dataController)[index],
+                      return ClientCard(
+                        client: stage.getClients(dataController)[index],
                         process: process,
                       );
                     },

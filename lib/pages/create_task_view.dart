@@ -1,5 +1,3 @@
-// ignore_for_file: use_build_context_synchronously
-
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -180,13 +178,12 @@ class _CreateTaskViewState extends State<CreateTaskView> {
             const SizedBox(height: 20),
             ListTile(
               title: const Text('Start Date (Optional)'),
-              subtitle:
-                  Text(selectedStart?.toString().split(' ')[0] ?? 'Not set'),
+              subtitle: Text(selectedStart.toString().split(' ')[0]),
               trailing: const Icon(Icons.calendar_today),
               onTap: () async {
                 final DateTime? picked = await showDatePicker(
                   context: context,
-                  initialDate: selectedStart ?? DateTime.now(),
+                  initialDate: selectedStart,
                   firstDate: DateTime.now(),
                   lastDate: selectedDeadline,
                 );
@@ -224,6 +221,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     start: selectedStart,
                     department: selectedDepartment,
                     uid: authController.user!.uid,
+                    reposted: 0,
                   );
 
                   String result;

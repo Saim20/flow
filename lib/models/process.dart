@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/controllers/data_controller.dart';
 import 'package:third_eye/helpers/colors.dart';
-import 'package:third_eye/models/project.dart';
+import 'package:third_eye/models/client.dart';
 
 class Process {
   String? id;
   String name;
   String uid;
+  List<String> departments;
   List<Stage> stages;
 
   Process({
@@ -14,6 +15,7 @@ class Process {
     required this.name,
     required this.stages,
     required this.uid,
+    required this.departments,
   });
 
   Map<String, dynamic> toMap() {
@@ -33,16 +35,17 @@ class Process {
       stages: stages,
       id: id,
       uid: map['uid'] ?? '',
+      departments: List<String>.from(map['departments']),
     );
   }
 
-  List<Project> getProjects(DataController dataController) {
-    List<Project> projects = [];
+  List<Client> getClients(DataController dataController) {
+    List<Client> clients = [];
     for (var stage in stages) {
-      projects.addAll(dataController.projects.values
+      clients.addAll(dataController.clients.values
           .where((element) => element.currentStage == stage.name));
     }
-    return projects;
+    return clients;
   }
 }
 
@@ -74,8 +77,8 @@ class Stage {
     );
   }
 
-  List<Project> getProjects(DataController dataController) {
-    return dataController.projects.values
+  List<Client> getClients(DataController dataController) {
+    return dataController.clients.values
         .where((element) =>
             element.currentStage == name && element.processId == processId)
         .toList();
