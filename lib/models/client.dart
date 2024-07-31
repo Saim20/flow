@@ -7,7 +7,6 @@ class Client {
   String processId;
   String? industry;
   String? currentStage;
-  List<String> departments;
   String description;
   String name;
   String uid;
@@ -23,7 +22,6 @@ class Client {
     required this.milestones,
     required this.uid,
     required this.startDate,
-    required this.departments,
     required this.currentStage,
     required this.processId,
     this.id,
@@ -37,7 +35,6 @@ class Client {
       'description': description,
       'lead': lead?.id,
       'members': employees.map((e) => e.id).toList(),
-      'department': departments,
       'processId': processId,
       'currentStage': currentStage,
       'milestones': milestones,
@@ -64,8 +61,6 @@ class Client {
       uid: map['uid'] ?? '',
       startDate:
           map['startDate'] == null ? DateTime.now() : map['startDate'].toDate(),
-      departments:
-          map['department'] == null ? [] : List<String>.from(map['department']),
     );
   }
 

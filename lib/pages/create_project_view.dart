@@ -28,7 +28,8 @@ class _CreateProjectViewState extends State<CreateProjectView> {
   final TextEditingController milestoneController = TextEditingController();
   String? selectedProcess;
   String? selectedStage;
-  List<String>? selectedDepartments;
+  List<String> selectedDepartments = [];
+  late List<String> allDepartments;
   String? selectedDepartment;
   Member? selectedLead;
   List<Member> selectedEmployees = [];
@@ -38,6 +39,8 @@ class _CreateProjectViewState extends State<CreateProjectView> {
 
   @override
   void initState() {
+    allDepartments = dataController.departments;
+    selectedDepartment = allDepartments[0];
     if (widget.project != null) {
       nameController.text = widget.project!.name;
       descriptionController.text = widget.project!.description;
@@ -46,6 +49,10 @@ class _CreateProjectViewState extends State<CreateProjectView> {
       selectedEmployees = widget.project!.employees;
       selectedEmployees.add(selectedLead!);
       milestones = widget.project!.milestones;
+
+      allDepartments.removeWhere((element) {
+        return selectedDepartments.contains(element);
+      });
     }
     super.initState();
   }
@@ -89,28 +96,67 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               padding: EdgeInsets.fromLTRB(8, 8, 8, 8),
               child: Text('Department', style: TextStyle(fontSize: 16)),
             ),
-            DropdownButtonFormField<String>(
-              value: selectedDepartment,
-              decoration: const InputDecoration(hintText: 'Department'),
-              validator: (value) {
-                if (value == null) {
-                  return 'Please select a department';
-                }
-                return null;
-              },
-              items: dataController.departments.map((department) {
-                return DropdownMenuItem(
-                  value: department,
-                  child: Text(department),
+            Row(
+              children: [
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: selectedDepartment,
+                    decoration: const InputDecoration(hintText: 'Department'),
+                    validator: (value) {
+                      if (value == null) {
+                        return 'Please select at least one department';
+                      }
+                      return null;
+                    },
+                    items: allDepartments.map((department) {
+                      return DropdownMenuItem(
+                        value: department,
+                        child: Text(department),
+                      );
+                    }).toList(),
+                    onChanged: (newValue) {
+                      setState(() {
+                        selectedDepartment = newValue!;
+                      });
+                    },
+                  ),
+                ),
+                const SizedBox(width: 10),
+                IconButton.filled(
+                  color: Colors.white,
+                  onPressed: allDepartments.isEmpty
+                      ? null
+                      : () {
+                          setState(() {
+                            allDepartments.remove(selectedDepartment);
+                            selectedDepartments.add(selectedDepartment!);
+                            selectedDepartment = allDepartments.isNotEmpty
+                                ? allDepartments.first
+                                : null;
+                          });
+                        },
+                  icon: const Icon(Icons.add),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            ListView(
+              shrinkWrap: true,
+              children: selectedDepartments.map((department) {
+                return ListTile(
+                  title: Text(department),
+                  trailing: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        selectedDepartment = department;
+                        allDepartments.add(department);
+                        selectedDepartments.remove(department);
+                      });
+                    },
+                    icon: const Icon(Icons.delete),
+                  ),
                 );
               }).toList(),
-              onChanged: (newValue) {
-                setState(() {
-                  // TODO fix
-                  selectedDepartment = newValue!;
-                  selectedDepartments!.add(newValue);
-                });
-              },
             ),
             const SizedBox(height: 20),
             MultiSelectChip(
@@ -183,7 +229,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                 ),
               ],
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
             // List tiles for milestones
             ReorderableListView(
               onReorder: (oldIndex, newIndex) {
@@ -266,7 +312,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
         employees: selectedEmployees,
         lead: selectedLead,
         milestones: milestones,
-        departments: selectedDepartments!,
+        departments: selectedDepartments,
         uid: authController.user!.uid,
         startDate: DateTime.now(),
       );

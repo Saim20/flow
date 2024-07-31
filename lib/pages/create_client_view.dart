@@ -6,7 +6,6 @@ import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/client.dart';
 import 'package:third_eye/models/member.dart';
-import 'package:third_eye/models/project.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/widgets/loading_button.dart';
 import 'package:third_eye/widgets/multi_select_chip.dart';
@@ -30,6 +29,7 @@ class CreateClientView extends StatefulWidget {
 class _CreateClientViewState extends State<CreateClientView> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController industryController = TextEditingController();
   String? selectedStage;
   Member? selectedLead;
   List<Member> selectedEmployees = [];
@@ -41,6 +41,7 @@ class _CreateClientViewState extends State<CreateClientView> {
     if (widget.client != null) {
       nameController.text = widget.client!.name;
       descriptionController.text = widget.client!.description;
+      industryController.text = widget.client!.industry ?? '';
       selectedStage = widget.client!.currentStage;
       selectedLead = widget.client!.lead;
       selectedEmployees = widget.client!.employees;
@@ -83,6 +84,11 @@ class _CreateClientViewState extends State<CreateClientView> {
                 }
                 return null;
               },
+            ),
+            const SizedBox(height: 20),
+            TextFormField(
+              controller: industryController,
+              decoration: const InputDecoration(hintText: 'Industry'),
             ),
             const SizedBox(height: 20),
             DropdownButtonFormField<String>(
@@ -187,9 +193,7 @@ class _CreateClientViewState extends State<CreateClientView> {
         milestones: [],
         uid: authController.user!.uid,
         startDate: DateTime.now(),
-        departments: [
-          // TODO add departments
-        ],
+        industry: industryController.text,
       );
 
       String result;
