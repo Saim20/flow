@@ -190,7 +190,6 @@ class _CreateClientViewState extends State<CreateClientView> {
         lead: selectedLead,
         processId: widget.process.id!,
         currentStage: selectedStage,
-        milestones: [],
         uid: authController.user!.uid,
         startDate: DateTime.now(),
         industry: industryController.text,

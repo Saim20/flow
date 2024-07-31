@@ -34,7 +34,9 @@ class _CreateProjectViewState extends State<CreateProjectView> {
   Member? selectedLead;
   List<Member> selectedEmployees = [];
   List<String> milestones = [];
+  Map<String, (DateTime, DateTime)> milestoneDeadlines = {};
   bool isLoading = false;
+
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
@@ -245,18 +247,13 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               },
               shrinkWrap: true,
               children: milestones.map((milestone) {
-                return ListTile(
-                  key: ValueKey(milestone),
-                  title: Text(milestone),
-                  trailing: IconButton(
-                    onPressed: () {
+                return Milestone(
+                    milestone: milestone,
+                    onDelete: (value) {
                       setState(() {
-                        milestones.remove(milestone);
+                        milestones.remove(value);
                       });
-                    },
-                    icon: const Icon(Icons.delete),
-                  ),
-                );
+                    });
               }).toList(),
             ),
             const SizedBox(height: 30),
@@ -340,5 +337,35 @@ class _CreateProjectViewState extends State<CreateProjectView> {
         context.pop();
       }
     }
+  }
+}
+
+class Milestone extends StatefulWidget {
+  const Milestone({
+    super.key,
+    required this.milestone,
+    required this.onDelete,
+  });
+
+  final String milestone;
+  final Function(String milestone) onDelete;
+
+  @override
+  State<Milestone> createState() => _MilestoneState();
+}
+
+class _MilestoneState extends State<Milestone> {
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      key: ValueKey(widget.milestone),
+      title: Text(widget.milestone),
+      trailing: IconButton(
+        onPressed: () {
+          widget.onDelete(widget.milestone);
+        },
+        icon: const Icon(Icons.delete),
+      ),
+    );
   }
 }

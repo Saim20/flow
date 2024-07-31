@@ -11,7 +11,6 @@ class Client {
   String name;
   String uid;
   DateTime startDate;
-  List<String> milestones;
   Member? lead; // can be empty
   List<Member> employees;
 
@@ -19,7 +18,6 @@ class Client {
     required this.name,
     required this.employees,
     required this.description,
-    required this.milestones,
     required this.uid,
     required this.startDate,
     required this.currentStage,
@@ -37,7 +35,6 @@ class Client {
       'members': employees.map((e) => e.id).toList(),
       'processId': processId,
       'currentStage': currentStage,
-      'milestones': milestones,
       'startDate': startDate,
       'uid': uid,
     };
@@ -45,8 +42,6 @@ class Client {
 
   factory Client.fromMap(
       Map<String, dynamic> map, DataController dataController, String id) {
-    List<String> milestones =
-        map['milestones'] == null ? [] : List<String>.from(map['milestones']);
     return Client(
       id: id,
       name: map['name'],
@@ -57,7 +52,6 @@ class Client {
           .toList(),
       processId: map['processId'],
       currentStage: map['currentStage'],
-      milestones: milestones,
       uid: map['uid'] ?? '',
       startDate:
           map['startDate'] == null ? DateTime.now() : map['startDate'].toDate(),
