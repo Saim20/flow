@@ -1,5 +1,7 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
-import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/helpers/colors.dart';
 import 'package:third_eye/models/client.dart';
 
@@ -22,13 +24,19 @@ class Process {
     return {
       'name': name,
       'stages': stages.map((e) => e.toMap()).toList(),
+      'uid': uid,
+      'departments': departments,
     };
   }
 
   factory Process.fromMap(Map<String, dynamic> map, String id) {
     List<Stage> stages = [];
-    for (var element in map['stages']) {
-      stages.add(Stage.fromMap(element, id));
+    try {
+      for (var element in map['stages']) {
+        stages.add(Stage.fromMap(element, id));
+      }
+    } catch (e) {
+      log(e.toString());
     }
     return Process(
       name: map['name'],

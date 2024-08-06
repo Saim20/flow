@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/theme.dart';
+import 'package:third_eye/data/theme.dart';
 
 ButtonStyle customElevatedButtonStyle = ButtonStyle(
-  backgroundColor: WidgetStatePropertyAll(darkBlue),
+  backgroundColor: const WidgetStatePropertyAll(darkBlue),
   foregroundColor: const WidgetStatePropertyAll(Colors.white),
   shape: WidgetStatePropertyAll(RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(10),
@@ -12,7 +12,7 @@ ButtonStyle customElevatedButtonStyle = ButtonStyle(
 ButtonStyle defaultElevatedButtonStyle = ButtonStyle(
   minimumSize: WidgetStateProperty.all(const Size.fromHeight(60)),
   backgroundColor: WidgetStateProperty.all(buttonColor),
-  foregroundColor: WidgetStatePropertyAll(textColor),
+  foregroundColor: const WidgetStatePropertyAll(textColor),
 );
 
 ButtonStyle defaultBlueElevatedButtonStyle = ButtonStyle(
@@ -21,22 +21,22 @@ ButtonStyle defaultBlueElevatedButtonStyle = ButtonStyle(
   foregroundColor: const WidgetStatePropertyAll(Colors.white),
 );
 
-double defaultPadding = 20;
-double defaultPadding10 = 10;
+const double defaultPadding = 20;
+const double defaultPadding10 = 10;
 
-TextStyle defaultHeadingStyle = const TextStyle(
+const TextStyle defaultHeadingStyle = TextStyle(
   fontSize: 20,
   color: Colors.black,
   fontWeight: FontWeight.bold,
 );
 
-TextStyle blueHeadingStyle = TextStyle(
+const TextStyle blueHeadingStyle = TextStyle(
   fontSize: 20,
   color: textColor,
   fontWeight: FontWeight.bold,
 );
 
-TextStyle boldTextStyle = const TextStyle(
+const TextStyle boldTextStyle = TextStyle(
   fontSize: 18,
   color: Colors.black,
   fontWeight: FontWeight.bold,

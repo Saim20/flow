@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/models/project.dart';
 import 'package:third_eye/widgets/task_card.dart';
 

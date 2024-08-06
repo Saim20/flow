@@ -20,7 +20,7 @@ import 'package:third_eye/pages/sign_up_view.dart';
 import 'package:third_eye/pages/task_details_view.dart';
 import 'package:third_eye/widgets/nav.dart';
 
-import 'pages/setter.dart';
+import '../pages/setter.dart';
 
 final GlobalKey<NavigatorState> _rootNavigator = GlobalKey(debugLabel: 'root');
 final GlobalKey<NavigatorState> _shellNavigator =

@@ -2,7 +2,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
-import 'package:third_eye/controllers/auth_controller.dart';
+import 'package:third_eye/services/auth_controller.dart';
 import 'package:third_eye/models/client.dart';
 import 'package:third_eye/models/comment.dart';
 import 'package:third_eye/models/daily_account.dart';
@@ -299,7 +299,7 @@ class DataController with ChangeNotifier {
       tasksStream.listen((event) {
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
-            addTask(doc.id, Task.fromMap(doc.data(), this, doc.id));
+            tasks[doc.id] = Task.fromMap(doc.data(), this, doc.id);
           }
           notifyListeners();
         }
@@ -326,7 +326,7 @@ class DataController with ChangeNotifier {
         projects.clear();
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
-            addProject(doc.id, Project.fromMap(doc.data(), this, doc.id));
+            projects[doc.id] = Project.fromMap(doc.data(), this, doc.id);
           }
           notifyListeners();
         }
@@ -353,7 +353,7 @@ class DataController with ChangeNotifier {
         (event) {
           if (event.docs.isNotEmpty) {
             for (var doc in event.docs) {
-              addProcess(doc.id, Process.fromMap(doc.data(), doc.id));
+              processes[doc.id] = Process.fromMap(doc.data(), doc.id);
             }
             notifyListeners();
           }
@@ -368,61 +368,6 @@ class DataController with ChangeNotifier {
 
   Member? getMember(String id) {
     return members[id];
-  }
-
-  void addProcess(String id, Process process) {
-    // // ? Find all the projects that belong to this process
-    // for (var i = 0; i < projects.values.length; i++) {
-    //   for (var j = 0; j < process.stages.length; j++) {
-    //     if (projects.values.elementAt(i).currentStage ==
-    //             process.stages[j].name &&
-    //         projects.values.elementAt(i).processId == process.id) {
-    //       process.stages[j].projects.add(projects.values.elementAt(i));
-    //       break;
-    //     }
-    //   }
-    // }
-
-    processes[id] = process;
-    notifyListeners();
-  }
-
-  void addProject(String id, Project project) {
-    // // ? Find all the tasks that belong to this project
-    // for (var i = 0; i < tasks.values.length; i++) {
-    //   if (tasks.values.elementAt(i).projectId == project.id) {
-    //     project.tasks.add(tasks.values.elementAt(i));
-    //   }
-    // }
-
-    // // ? Check if this belongs to a process
-    // if (project.processId != null && processes[project.processId!] != null) {
-    //   for (var i = 0; i < processes[project.processId]!.stages.length; i++) {
-    //     if (processes[project.processId]!.stages[i].name ==
-    //         project.currentStage) {
-    //       processes[project.processId]!.stages[i].projects.add(project);
-    //       break;
-    //     }
-    //   }
-    //   return;
-    // }
-
-    projects[id] = project;
-    notifyListeners();
-  }
-
-  void addTask(String id, Task task) {
-    // // ? Check if this belongs to a project
-    // if (task.projectId != null && projects[task.projectId!] != null) {
-    //   // ? Remove the task from the project if it already exists
-    //   projects[task.projectId!]!.tasks.removeWhere((element) {
-    //     return element.id == task.id;
-    //   });
-    //   projects[task.projectId!]!.tasks.add(task);
-    // }
-
-    tasks[id] = task;
-    notifyListeners();
   }
 
   Future<String> updateTask(Task task) async {
@@ -575,6 +520,32 @@ class DataController with ChangeNotifier {
     } catch (e) {
       log(e.toString());
       return 'Failed to delete client';
+    }
+  }
+
+  Future<String> bindCompany(String company, String code) async {
+    try {
+      bool codeCorrect = false;
+      await _store.collection(company).doc('data').get().then((value) {
+        if (value.data()!['code'] == code) {
+          codeCorrect = true;
+        } else {
+          return 'Invalid code';
+        }
+      });
+      if (codeCorrect) {
+        await _store
+            .collection('users')
+            .doc(_authController!.user!.uid)
+            .update({
+          'company': company,
+        });
+        return 'success';
+      }
+      throw Exception('Company not found');
+    } catch (e) {
+      log(e.toString());
+      return 'Company not found';
     }
   }
 }

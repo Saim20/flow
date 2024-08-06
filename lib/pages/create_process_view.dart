@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/controllers/auth_controller.dart';
-import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/services/auth_controller.dart';
+import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/helpers/colors.dart';
 import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/process.dart';
-import 'package:third_eye/theme.dart';
+import 'package:third_eye/data/theme.dart';
 import 'package:third_eye/widgets/loading_button.dart';
 
 class CreateProcessView extends StatefulWidget {
@@ -27,6 +27,9 @@ class _CreateProcessViewState extends State<CreateProcessView> {
   final TextEditingController nameController = TextEditingController();
   final List<TextEditingController> stageNameControllers = [];
   final List<Color> stageColors = [];
+  List<String> selectedDepartments = [];
+  late List<String> allDepartments;
+  String? selectedDepartment;
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
@@ -45,12 +48,19 @@ class _CreateProcessViewState extends State<CreateProcessView> {
 
   @override
   void initState() {
+    allDepartments = [...dataController.departments];
+    selectedDepartment = allDepartments[0];
     if (widget.process != null) {
       nameController.text = widget.process!.name;
+      selectedDepartments = widget.process!.departments;
       for (var stage in widget.process!.stages) {
         stageNameControllers.add(TextEditingController(text: stage.name));
         stageColors.add(stage.color);
       }
+
+      allDepartments.removeWhere((element) {
+        return selectedDepartments.contains(element);
+      });
     }
     super.initState();
   }
@@ -66,12 +76,12 @@ class _CreateProcessViewState extends State<CreateProcessView> {
       body: Form(
         key: formKey,
         child: ListView(
-          padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                const Text(
                   'Process Name:',
                   style: blueHeadingStyle,
                 ),
@@ -82,25 +92,139 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                   decoration: const InputDecoration(
                     hintText: 'Enter process name',
                   ),
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return 'Please enter process name';
+                    }
+                    return null;
+                  },
                 ),
               ],
             ),
             const SizedBox(height: 20),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(8, 8, 8, 8),
+              child: Text('Departments', style: TextStyle(fontSize: 16)),
+            ),
             Row(
               children: [
-                Text('Stages:', style: blueHeadingStyle),
-                const SizedBox(width: 10),
-                ElevatedButton.icon(
-                    onPressed: () {
-                      // Add controllers
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    value: selectedDepartment,
+                    decoration: const InputDecoration(hintText: 'Department'),
+                    validator: (value) {
+                      if (selectedDepartments.isEmpty) {
+                        return 'Please select at least one department';
+                      }
+                      return null;
+                    },
+                    items: allDepartments.map((department) {
+                      return DropdownMenuItem(
+                        value: department,
+                        child: Text(department),
+                      );
+                    }).toList(),
+                    onChanged: (newValue) {
                       setState(() {
-                        stageNameControllers.add(TextEditingController());
-                        stageColors.add(Colors.blue);
+                        selectedDepartment = newValue!;
                       });
                     },
-                    icon: const Icon(Icons.add),
-                    label: const Text('Add')),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                IconButton.filled(
+                  color: Colors.white,
+                  onPressed: allDepartments.isEmpty
+                      ? null
+                      : () {
+                          setState(() {
+                            allDepartments.remove(selectedDepartment);
+                            selectedDepartments.add(selectedDepartment!);
+                            selectedDepartment = allDepartments.isNotEmpty
+                                ? allDepartments.first
+                                : null;
+                          });
+                        },
+                  icon: const Icon(Icons.add),
+                ),
               ],
+            ),
+            const SizedBox(height: 10),
+            ListView(
+              shrinkWrap: true,
+              children: selectedDepartments.map((department) {
+                return ListTile(
+                  title: Text(department),
+                  trailing: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        selectedDepartment = department;
+                        allDepartments.add(department);
+                        selectedDepartments.remove(department);
+                      });
+                    },
+                    icon: const Icon(Icons.delete),
+                  ),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 20),
+            FormField(
+              builder: (field) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('Stages:', style: blueHeadingStyle),
+                        const SizedBox(width: 10),
+                        ElevatedButton.icon(
+                          onPressed: () {
+                            // Add controllers
+                            setState(() {
+                              stageNameControllers.add(TextEditingController());
+                              stageColors.add(Colors.blue);
+                            });
+                          },
+                          icon: const Icon(Icons.add),
+                          label: const Text('Add'),
+                        ),
+                      ],
+                    ),
+                    if (!field.isValid)
+                      const Text(
+                        'Please add at least one stage',
+                        style: TextStyle(
+                          color: Colors.red,
+                          fontSize: 12,
+                        ),
+                      ),
+                  ],
+                );
+              },
+              validator: (value) {
+                if (stageNameControllers.isEmpty) {
+                  return 'Please add at least one stage';
+                }
+                return null;
+              },
+              // child: Row(
+              //   children: [
+              //     const Text('Stages:', style: blueHeadingStyle),
+              //     const SizedBox(width: 10),
+              //     ElevatedButton.icon(
+              //         onPressed: () {
+              //           // Add controllers
+              //           setState(() {
+              //             stageNameControllers.add(TextEditingController());
+              //             stageColors.add(Colors.blue);
+              //           });
+              //         },
+              //         icon: const Icon(Icons.add),
+              //         label: const Text('Add')),
+              //   ],
+              // ),
             ),
             const SizedBox(height: 10),
             SizedBox(
@@ -150,7 +274,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                               ),
                             ),
                             const SizedBox(height: 10),
-                            Text('Color:', style: boldTextStyle),
+                            const Text('Color:', style: boldTextStyle),
                             const SizedBox(width: 20),
                             // Pick color
                             DropdownButtonFormField(
@@ -211,9 +335,8 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                     id: widget.process?.id,
                     name: nameController.text.trim(),
                     stages: stages,
-                    uid: authController.user!.uid, departments: [
-                      // TODO add Departments
-                    ],
+                    uid: authController.user!.uid,
+                    departments: selectedDepartments,
                   );
                   String result;
                   if (widget.process == null) {
@@ -245,6 +368,9 @@ class _CreateProcessViewState extends State<CreateProcessView> {
               },
               child: const Text('Confirm'),
             ),
+            const SizedBox(
+              height: defaultPadding,
+            )
           ],
         ),
       ),

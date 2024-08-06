@@ -1,4 +1,4 @@
-import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/models/member.dart';
 import 'package:third_eye/models/task.dart';
 

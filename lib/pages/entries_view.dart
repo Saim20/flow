@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/pages/account_entry_view.dart';
-import 'package:third_eye/theme.dart';
+import 'package:third_eye/data/theme.dart';
 import 'package:third_eye/widgets/section_header.dart';
 import 'package:url_launcher/url_launcher.dart';
 

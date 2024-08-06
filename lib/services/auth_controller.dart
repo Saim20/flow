@@ -2,9 +2,9 @@ import 'dart:developer';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/models/up_user.dart';
-import 'package:third_eye/controllers/auth_service.dart';
+import 'package:third_eye/services/auth_service.dart';
 
 
 final authController = AuthController(AuthService(

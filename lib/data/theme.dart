@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
 //Color colorSchemeSeed = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
-Color darkBlue = const Color.fromARGB(255, 25, 45, 70);
-Color colorSchemeSeed = Colors.blue;
-Color buttonColor = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
-Color textButtonColor = const Color.fromARGB(255, 0xff, 0xab, 0x2c);
-Color textColor = const Color.fromARGB(255, 0x00, 0x25, 0x68);
-Color iconColor = const Color.fromARGB(255, 143, 143, 143);
-Color secondarybackgroundColor = const Color.fromARGB(100, 0xe3, 0xf3, 0xff);
-Color textFieldColor = const Color.fromARGB(255, 228, 243, 255);
-Color progressColor = const Color.fromARGB(255, 71, 75, 77);
-Color vibrantBlue = const Color.fromARGB(255, 0x1d, 0x65, 0xe9);
-Color cardColor = const Color.fromARGB(
+const Color darkBlue = Color.fromARGB(255, 25, 45, 70);
+const Color colorSchemeSeed = Colors.blue;
+const Color buttonColor = Color.fromARGB(255, 0xFF, 0xC7, 0x00);
+const Color textButtonColor = Color.fromARGB(255, 0xff, 0xab, 0x2c);
+const Color textColor = Color.fromARGB(255, 0x00, 0x25, 0x68);
+const Color iconColor = Color.fromARGB(255, 143, 143, 143);
+const Color secondarybackgroundColor = Color.fromARGB(100, 0xe3, 0xf3, 0xff);
+const Color textFieldColor = Color.fromARGB(255, 228, 243, 255);
+const Color progressColor = Color.fromARGB(255, 71, 75, 77);
+const Color vibrantBlue = Color.fromARGB(255, 0x1d, 0x65, 0xe9);
+const Color cardColor = Color.fromARGB(
     255, 217, 217, 217); // TODO : looks trash , use textFieldColor
 List<Color> gradientColors = [
   const Color.fromARGB(255, 0x0b, 0x1d, 0x33),

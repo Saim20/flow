@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/controllers/auth_controller.dart';
-import 'package:third_eye/controllers/data.dart';
+import 'package:third_eye/services/auth_controller.dart';
 import 'package:third_eye/helpers/styles.dart';
-import 'package:third_eye/widgets/scheduler.dart';
-import 'package:third_eye/samples.dart';
-import 'package:third_eye/widgets/error_detector.dart';
 import 'package:third_eye/widgets/news.dart';
+import 'package:third_eye/widgets/scheduler.dart';
 import 'package:third_eye/widgets/section_header.dart';
 
 class HomeView extends StatefulWidget {
@@ -30,56 +27,6 @@ class _HomeViewState extends State<HomeView> {
     return Scaffold(
       body: ListView(
         children: [
-          //Dashboard cards
-          const Padding(
-            padding: EdgeInsets.only(
-              top: 10,
-            ),
-            child: SectionHeader(title: 'Dashboard'),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            height: 220,
-            child: ListView(
-              physics: const BouncingScrollPhysics(),
-              scrollDirection: Axis.horizontal,
-              children: [
-                SizedBox(
-                  width: defaultPadding,
-                ),
-                // TODO Replace with real data
-                ...sampleDashboardCards,
-                const SizedBox(
-                  width: 20,
-                ),
-              ],
-            ),
-          ),
-          //Dashboard cards end
-          //Analysis Cards
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: SectionHeader(title: 'Analysis'),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            height: 140,
-            child: ListView(
-              physics: const BouncingScrollPhysics(),
-              scrollDirection: Axis.horizontal,
-              children: [
-                SizedBox(
-                  width: defaultPadding,
-                ),
-                // TODO Replace with real data
-                ...sampleAnalysisCards,
-              ],
-            ),
-          ),
-          const SizedBox(
-            height: 10,
-          ),
-          //Analysis Cards end
           Padding(
             padding: EdgeInsets.only(right: defaultPadding),
             child: const Row(
@@ -104,18 +51,6 @@ class _HomeViewState extends State<HomeView> {
           const SizedBox(height: 10),
           const Scheduler(),
           // Project Scheduler end
-
-          // Error Log
-          const Padding(
-            padding: EdgeInsets.only(top: 10),
-            child: SectionHeader(title: 'Error Detector'),
-          ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: EdgeInsets.fromLTRB(sp, 0, sp, sp),
-            child: const ErrorDetector(),
-          ),
-          // Error Log end
         ],
       ),
     );

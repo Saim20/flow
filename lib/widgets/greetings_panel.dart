@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/controllers/auth_controller.dart';
+import 'package:third_eye/services/auth_controller.dart';
 import 'package:third_eye/helpers/responsiveness.dart';
 import 'package:third_eye/pages/profile_view.dart';
 import 'package:third_eye/widgets/logo_white.dart';

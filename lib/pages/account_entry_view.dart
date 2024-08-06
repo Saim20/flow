@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:third_eye/helpers/date_time_helpers.dart';
-import 'package:third_eye/theme.dart';
+import 'package:third_eye/data/theme.dart';
 import 'package:third_eye/widgets/responsive_card.dart';
 
 class AccountEntryView extends StatefulWidget {

@@ -2,8 +2,8 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/controllers/auth_controller.dart';
-import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/services/auth_controller.dart';
+import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/helpers/result_processor.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/member.dart';
@@ -41,7 +41,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
 
   @override
   void initState() {
-    allDepartments = dataController.departments;
+    allDepartments = [...dataController.departments];
     selectedDepartment = allDepartments[0];
     if (widget.project != null) {
       nameController.text = widget.project!.name;
@@ -96,7 +96,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
             const SizedBox(height: 20),
             const Padding(
               padding: EdgeInsets.fromLTRB(8, 8, 8, 8),
-              child: Text('Department', style: TextStyle(fontSize: 16)),
+              child: Text('Departments', style: TextStyle(fontSize: 16)),
             ),
             Row(
               children: [
@@ -105,7 +105,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                     value: selectedDepartment,
                     decoration: const InputDecoration(hintText: 'Department'),
                     validator: (value) {
-                      if (value == null) {
+                      if (selectedDepartments.isEmpty) {
                         return 'Please select at least one department';
                       }
                       return null;
@@ -204,9 +204,6 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                       if (milestones.isEmpty) {
                         return 'Please enter at least one milestone';
                       }
-                      if (value?.isEmpty ?? true) {
-                        return 'Please enter a milestone';
-                      }
                       return null;
                     },
                   ),
@@ -248,6 +245,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               shrinkWrap: true,
               children: milestones.map((milestone) {
                 return Milestone(
+                  key: ValueKey(milestone),
                     milestone: milestone,
                     onDelete: (value) {
                       setState(() {

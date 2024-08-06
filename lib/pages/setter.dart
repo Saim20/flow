@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/controllers/auth_controller.dart';
+import 'package:third_eye/pages/company_selection_view.dart';
+import 'package:third_eye/services/auth_controller.dart';
 import 'package:third_eye/pages/home_view.dart';
 import 'package:third_eye/pages/login_view.dart';
 
@@ -39,9 +40,15 @@ class _SetterState extends State<Setter> {
     if (authController.loggedIn == false) {
       return LoginView(authController: authController);
     } else {
-      return HomeView(
-        authController: authController,
-      );
+      // ? User is logged in
+      // * Check if user is assigned a company
+      if (authController.user!.company == null) {
+        return const CompanySelectionView();
+      } else {
+        return HomeView(
+          authController: authController,
+        );
+      }
     }
   }
 }

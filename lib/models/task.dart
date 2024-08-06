@@ -1,4 +1,4 @@
-import 'package:third_eye/controllers/data_controller.dart';
+import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/models/member.dart';
 
 enum Priority { low, medium, high }
@@ -48,6 +48,7 @@ class Task {
       'milestone': milestone,
       'department': department,
       'uid': uid,
+      'reposted': reposted,
     };
   }
 

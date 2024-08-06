@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/controllers/auth_controller.dart';
+import 'package:third_eye/services/auth_controller.dart';
 import 'package:third_eye/helpers/responsiveness.dart';
 import 'package:third_eye/pages/profile_view.dart';
-import 'package:third_eye/theme.dart';
+import 'package:third_eye/data/theme.dart';
 import 'package:third_eye/widgets/custom_nav_drawer.dart';
 import 'package:third_eye/widgets/logo_white.dart';
 import 'package:third_eye/widgets/third_eye_logo.dart';

@@ -1,10 +1,10 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:third_eye/router.dart';
-import 'package:third_eye/theme.dart';
+import 'package:third_eye/services/router.dart';
+import 'package:third_eye/data/theme.dart';
 
-import 'controllers/settings_controller.dart';
+import 'services/settings_controller.dart';
 
 class MyCustomScrollBehavior extends MaterialScrollBehavior {
   // Override behavior methods and getters like dragDevices

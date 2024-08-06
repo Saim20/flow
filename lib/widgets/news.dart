@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/controllers/auth_controller.dart';
+import 'package:third_eye/services/auth_controller.dart';
 import 'package:third_eye/helpers/responsiveness.dart';
 import 'package:third_eye/helpers/styles.dart';
-import 'package:third_eye/theme.dart';
+import 'package:third_eye/data/theme.dart';
 
 class NewsEditButtons extends StatelessWidget {
   const NewsEditButtons({
