@@ -85,6 +85,9 @@ class DataController with ChangeNotifier {
         if (event.exists) {
           Map<String, dynamic> user = event.data()!;
           listener(UpUser.fromMap(user, id));
+        } else {
+          // * Logout
+          authController.signOut();
         }
       });
       return null;
