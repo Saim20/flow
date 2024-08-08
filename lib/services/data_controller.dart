@@ -85,9 +85,6 @@ class DataController with ChangeNotifier {
         if (event.exists) {
           Map<String, dynamic> user = event.data()!;
           listener(UpUser.fromMap(user, id));
-        } else {
-          // * Logout
-          authController.signOut();
         }
       });
       return null;
@@ -529,13 +526,16 @@ class DataController with ChangeNotifier {
   Future<String> bindCompany(String company, String code) async {
     try {
       bool codeCorrect = false;
-      await _store.collection(company).doc('data').get().then((value) {
-        if (value.data()!['code'] == code) {
+      final doc = await _store.collection(company).doc('data').get();
+      if (doc.exists) {
+        if (doc.data()!['code'] == code) {
           codeCorrect = true;
         } else {
           return 'Invalid code';
         }
-      });
+      } else {
+        throw Exception('Company not found');
+      }
       if (codeCorrect) {
         await _store
             .collection('users')
@@ -545,7 +545,6 @@ class DataController with ChangeNotifier {
         });
         return 'success';
       }
-      throw Exception('Company not found');
     } catch (e) {
       log(e.toString());
       return 'Company not found';
