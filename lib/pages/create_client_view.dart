@@ -45,7 +45,9 @@ class _CreateClientViewState extends State<CreateClientView> {
       selectedStage = widget.client!.currentStage;
       selectedLead = widget.client!.lead;
       selectedEmployees = widget.client!.employees;
-      selectedEmployees.add(selectedLead!);
+      if (selectedLead != null) {
+        selectedEmployees.add(selectedLead!);
+      }
     } else {
       selectedStage = widget.process.stages.first.name;
     }

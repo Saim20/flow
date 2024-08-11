@@ -47,9 +47,7 @@ class Project {
       name: map['name'],
       description: map['description'],
       lead: map['lead'] == null ? null : dataController.getMember(map['lead']),
-      employees: map['members']
-          .map<Member>((e) => dataController.getMember(e)!)
-          .toList(),
+      employees: dataController.getMembers(map['members']),
       milestones: milestones,
       uid: map['uid'] ?? '',
       startDate:

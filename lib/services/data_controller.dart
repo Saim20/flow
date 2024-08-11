@@ -330,6 +330,32 @@ class DataController with ChangeNotifier {
           }
           notifyListeners();
         }
+        if (!initialClientsLoaded) {
+          initialClientsLoaded = true;
+          retrieveCompanyClients();
+        }
+      });
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to retrieve projects';
+    }
+  }
+
+  String retrieveCompanyClients() {
+    try {
+      final clientsStream = _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('clients')
+          .snapshots();
+      clientsStream.listen((event) {
+        if (event.docs.isNotEmpty) {
+          for (var doc in event.docs) {
+            clients[doc.id] = Client.fromMap(doc.data(), this, doc.id);
+          }
+          notifyListeners();
+        }
         if (!initialProcessesLoaded) {
           initialProcessesLoaded = true;
           retrieveCompanyProcesses();
@@ -338,7 +364,7 @@ class DataController with ChangeNotifier {
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to retrieve projects';
+      return 'Failed to retrieve clients';
     }
   }
 
@@ -368,6 +394,16 @@ class DataController with ChangeNotifier {
 
   Member? getMember(String id) {
     return members[id];
+  }
+
+  List<Member> getMembers(List<dynamic> ids) {
+    List<Member> members = [];
+    for (var id in ids) {
+      if (this.members[id] != null) {
+        members.add(this.members[id]!);
+      }
+    }
+    return members;
   }
 
   Future<String> updateTask(Task task) async {

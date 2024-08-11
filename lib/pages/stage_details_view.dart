@@ -27,7 +27,7 @@ class StageDetailsView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
                 horizontal: defaultPadding, vertical: defaultPadding10),
             child: ElevatedButton.icon(
               onPressed: () {
@@ -47,9 +47,15 @@ class StageDetailsView extends StatelessWidget {
                   child: ListView.builder(
                     itemCount: stage.getClients(dataController).length,
                     itemBuilder: (context, index) {
-                      return ClientCard(
-                        client: stage.getClients(dataController)[index],
-                        process: process,
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: defaultPadding,
+                          vertical: defaultPadding10,
+                        ),
+                        child: ClientCard(
+                          client: stage.getClients(dataController)[index],
+                          process: process,
+                        ),
                       );
                     },
                   ),
