@@ -43,9 +43,9 @@ class UpUser {
         profilePicture: map['profile_picture_url'] == null
             ? const AssetImage('assets/images/default_user.png')
                 as ImageProvider
-            : CachedNetworkImageProvider(
+            : NetworkImage(
                 map['profile_picture_url'],
-              ),
+              ) as ImageProvider,
         features: features,
       );
     } catch (e) {

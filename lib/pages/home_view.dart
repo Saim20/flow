@@ -26,10 +26,10 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: ListView(
-        children: [
+        children: const [
           Padding(
             padding: EdgeInsets.only(right: defaultPadding),
-            child: const Row(
+            child: Row(
               children: [
                 SectionHeader(title: 'News & Reminders'),
                 Spacer(),
@@ -38,18 +38,18 @@ class _HomeViewState extends State<HomeView> {
               ],
             ),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
 
           Padding(
             padding: EdgeInsets.symmetric(horizontal: defaultPadding),
-            child: const NewsAndRemindersSection(),
+            child: NewsAndRemindersSection(),
           ),
           //News & Reminder end
-          const SizedBox(height: 20),
+          SizedBox(height: 20),
           // Project Scheduler
-          const SectionHeader(title: 'Project Scheduler'),
-          const SizedBox(height: 10),
-          const Scheduler(),
+          SectionHeader(title: 'Project Scheduler'),
+          SizedBox(height: 10),
+          Scheduler(),
           // Project Scheduler end
         ],
       ),

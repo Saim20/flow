@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:third_eye/pages/create_process_view.dart';
+import 'package:third_eye/pages/create_project_view.dart';
 import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/pages/account_entry_view.dart';
@@ -46,7 +48,7 @@ class _EntriesViewState extends State<EntriesView> {
     return Center(
       child: ListView(
         children: [
-          Padding(
+          const Padding(
             padding: edgeInsets,
             child: Text(
               'Data Entry Made Easy!',
@@ -58,25 +60,29 @@ class _EntriesViewState extends State<EntriesView> {
           ),
           const Padding(
             padding: EdgeInsets.only(top: 10),
-            child: SectionHeader(title: 'Upturn Sheets'),
+            child: SectionHeader(title: 'Scheduler'),
           ),
           const SizedBox(height: 20),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40),
-            child: Wrap(
-              spacing: 40,
-              runSpacing: 15,
-              children: [
-                ...dataController.sheets!.map(
-                  (entry) => EntryButton(
-                    title: entry.name,
-                    onPressed: () {
-                      launchUrl(Uri.parse(entry.url),
-                          mode: LaunchMode.externalNonBrowserApplication);
-                    },
-                  ),
-                ),
-              ],
+            padding: const EdgeInsets.symmetric(
+                horizontal: defaultPadding, vertical: 10),
+            child: ElevatedButton.icon(
+              onPressed: () {
+                context.push(CreateProjectView.routeName);
+              },
+              icon: const Icon(Icons.add),
+              label: const Text('Add Project'),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: defaultPadding, vertical: 10),
+            child: ElevatedButton.icon(
+              onPressed: () {
+                context.push(CreateProcessView.routeName);
+              },
+              icon: const Icon(Icons.add),
+              label: const Text('Add Process'),
             ),
           ),
           const Padding(
@@ -117,7 +123,7 @@ class _EntriesViewState extends State<EntriesView> {
             padding: edgeInsets,
             child: Container(
               height: 160,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: textFieldColor,
               ),
               child: const Row(
@@ -180,8 +186,10 @@ class _EntriesViewState extends State<EntriesView> {
                     backgroundColor: vibrantBlue,
                     foregroundColor: Colors.white,
                     onPressed: () {
-                      GoRouter.of(context).go(AccountEntryView.routeName,
-                          extra: {'title': entry});
+                      GoRouter.of(context).go(
+                        AccountEntryView.routeName,
+                        extra: {'title': entry},
+                      );
                     },
                   ),
                 ),

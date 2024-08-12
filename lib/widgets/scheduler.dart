@@ -20,17 +20,6 @@ class Scheduler extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: defaultPadding, vertical: 10),
-                child: ElevatedButton.icon(
-                  onPressed: () {
-                    context.push(CreateProcessView.routeName);
-                  },
-                  icon: const Icon(Icons.add),
-                  label: const Text('Add Process'),
-                ),
-              ),
               ...dataController.processes.values.map(
                 (process) {
                   return Column(
@@ -76,7 +65,8 @@ class Scheduler extends StatelessWidget {
                                           ),
                                           TextButton(
                                             onPressed: () {
-                                               dataController.deleteProcess(process);
+                                              dataController
+                                                  .deleteProcess(process);
                                               Navigator.pop(context);
                                             },
                                             child: const Text('Delete'),
@@ -111,7 +101,7 @@ class Scheduler extends StatelessWidget {
                           scrollDirection: Axis.horizontal,
                           physics: const BouncingScrollPhysics(),
                           children: [
-                            SizedBox(
+                            const SizedBox(
                               width: defaultPadding,
                             ),
                             ...process.stages.map(
@@ -131,19 +121,8 @@ class Scheduler extends StatelessWidget {
                 height: 15,
                 thickness: 4,
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: defaultPadding, vertical: 10),
-                child: ElevatedButton.icon(
-                  onPressed: () {
-                    context.push(CreateProjectView.routeName);
-                  },
-                  icon: const Icon(Icons.add),
-                  label: const Text('Add Project'),
-                ),
-              ),
-              ...dataController.projects.values
-                  .map((project) {
+              const SizedBox(height: 10),
+              ...dataController.projects.values.map((project) {
                 return ProjectDetails(
                   project: project,
                 );
