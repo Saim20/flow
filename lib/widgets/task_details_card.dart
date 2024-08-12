@@ -257,7 +257,7 @@ class UserHandle extends StatelessWidget {
             const SizedBox(width: 5),
             Text(
               name,
-              style: TextStyle(color: textColor),
+              style: const TextStyle(color: textColor),
             ),
           ],
         ),

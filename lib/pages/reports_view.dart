@@ -59,7 +59,7 @@ class _ReportsViewState extends State<ReportsView> {
     const edgeInsets = EdgeInsets.fromLTRB(40, 10, 40, 0);
     return ListView(
       children: [
-        Padding(
+        const Padding(
           padding: edgeInsets,
           child: Text(
             'Let Data Maximize Your Profits!',

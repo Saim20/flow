@@ -55,11 +55,11 @@ class _AccountEntryViewState extends State<AccountEntryView> {
                   onPressed: () {
                     _selectDate(context);
                   },
-                  style: ButtonStyle(
+                  style: const ButtonStyle(
                     backgroundColor: MaterialStatePropertyAll(
                       textColor,
                     ),
-                    foregroundColor: const MaterialStatePropertyAll(
+                    foregroundColor: MaterialStatePropertyAll(
                       Colors.white,
                     ),
                   ),

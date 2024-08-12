@@ -28,7 +28,7 @@ class ProjectDetails extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+            padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
             child: Column(
               children: [
                 Row(
@@ -116,7 +116,7 @@ class ProjectDetails extends StatelessWidget {
             child: ListView(
               scrollDirection: Axis.horizontal,
               children: [
-                SizedBox(
+                const SizedBox(
                   width: defaultPadding,
                 ),
                 if (project.lead != null)
@@ -155,7 +155,7 @@ class ProjectDetails extends StatelessWidget {
               shrinkWrap: true,
               scrollDirection: Axis.horizontal,
               children: [
-                SizedBox(
+                const SizedBox(
                   width: defaultPadding,
                 ),
                 ...project.milestones.map((milestone) {
@@ -243,7 +243,7 @@ class ProjectDetails extends StatelessWidget {
                     ),
                   );
                 }),
-                SizedBox(
+                const SizedBox(
                   width: defaultPadding,
                 ),
               ],

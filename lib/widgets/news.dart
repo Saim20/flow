@@ -144,11 +144,11 @@ class _NewsTileState extends State<NewsTile> {
   Widget build(BuildContext context) {
     return ListTile(
       title: Text(widget.title,
-          style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
+          style: const TextStyle(fontWeight: FontWeight.bold, color: textColor)),
       subtitle: widget.description.isEmpty ? null : Text(widget.description),
       trailing: IconButton(
         icon: starred
-            ? Icon(
+            ? const Icon(
                 Icons.star,
                 color: buttonColor,
               )

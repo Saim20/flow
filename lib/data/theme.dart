@@ -21,7 +21,7 @@ List<Color> gradientColors = [
 InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
   fillColor: textFieldColor,
   filled: true,
-  hintStyle: TextStyle(color: textColor),
+  hintStyle: const TextStyle(color: textColor),
   floatingLabelStyle: TextStyle(
     backgroundColor: Colors.grey[300],
   ),
@@ -41,7 +41,7 @@ InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
 ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
   style: ButtonStyle(
     backgroundColor: WidgetStateProperty.all(buttonColor),
-    foregroundColor: WidgetStatePropertyAll(textColor),
+    foregroundColor: const WidgetStatePropertyAll(textColor),
     elevation: const WidgetStatePropertyAll(0),
   ),
 );
@@ -52,7 +52,7 @@ TextButtonThemeData textButtonTheme = TextButtonThemeData(
   ),
 );
 
-IconThemeData iconTheme = IconThemeData(color: iconColor);
+IconThemeData iconTheme = const IconThemeData(color: iconColor);
 
 TextTheme textTheme =
     const TextTheme().apply(bodyColor: textColor, displayColor: textColor);
@@ -66,12 +66,12 @@ BottomNavigationBarThemeData bottomNavigationBarTheme =
   unselectedLabelStyle: TextStyle(fontWeight: FontWeight.bold),
 );
 
-CardTheme cardTheme = CardTheme(
+CardTheme cardTheme = const CardTheme(
   elevation: 0,
   color: cardColor,
 );
 
-ProgressIndicatorThemeData progressIndicatorTheme = ProgressIndicatorThemeData(
+ProgressIndicatorThemeData progressIndicatorTheme = const ProgressIndicatorThemeData(
   color: progressColor,
 );
 

@@ -5,7 +5,6 @@ import 'package:third_eye/services/data_controller.dart';
 import 'package:third_eye/helpers/styles.dart';
 import 'package:third_eye/models/process.dart';
 import 'package:third_eye/pages/create_process_view.dart';
-import 'package:third_eye/pages/create_project_view.dart';
 import 'package:third_eye/widgets/project_details.dart';
 import 'package:third_eye/widgets/stage_card.dart';
 

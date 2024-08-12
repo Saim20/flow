@@ -63,7 +63,7 @@ class _CreateClientViewState extends State<CreateClientView> {
       body: Form(
         key: formKey,
         child: ListView(
-          padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           children: [
             TextFormField(
               controller: nameController,

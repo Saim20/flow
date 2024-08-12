@@ -25,7 +25,7 @@ class TaskViewPage extends StatelessWidget {
           title: const Text('Task Details'),
         ),
         body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+          padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           child: SingleChildScrollView(
             child: Column(
               children: [
