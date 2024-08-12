@@ -259,7 +259,7 @@ class DataController with ChangeNotifier {
           .collection('users')
           .where('company', isEqualTo: _authController!.user!.company!)
           .snapshots()
-          .listen((event) {
+          .listen((event) async {
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
             members[doc.id] = Member.fromMap(doc.data(), doc.id);
@@ -278,7 +278,7 @@ class DataController with ChangeNotifier {
                 departments = List.from(data['departments']);
               }
             });
-            retrieveCompanyTasks();
+            await retrieveCompanyTasks();
           }
         }
       });
@@ -289,14 +289,14 @@ class DataController with ChangeNotifier {
     }
   }
 
-  String retrieveCompanyTasks() {
+  Future<String> retrieveCompanyTasks() async {
     try {
       final tasksStream = _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('tasks')
           .snapshots();
-      tasksStream.listen((event) {
+      tasksStream.listen((event) async {
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
             tasks[doc.id] = Task.fromMap(doc.data(), this, doc.id);
@@ -305,7 +305,7 @@ class DataController with ChangeNotifier {
         }
         if (!initialProjectsLoaded) {
           initialProjectsLoaded = true;
-          retrieveCompanyProjects();
+          await retrieveCompanyProjects();
         }
       });
       return 'success';
@@ -315,14 +315,14 @@ class DataController with ChangeNotifier {
     }
   }
 
-  String retrieveCompanyProjects() {
+  Future<String> retrieveCompanyProjects() async {
     try {
       final projectsStream = _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('projects')
           .snapshots();
-      projectsStream.listen((event) {
+      projectsStream.listen((event) async {
         projects.clear();
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
@@ -332,7 +332,7 @@ class DataController with ChangeNotifier {
         }
         if (!initialClientsLoaded) {
           initialClientsLoaded = true;
-          retrieveCompanyClients();
+          await retrieveCompanyClients();
         }
       });
       return 'success';
@@ -342,14 +342,14 @@ class DataController with ChangeNotifier {
     }
   }
 
-  String retrieveCompanyClients() {
+  Future<String> retrieveCompanyClients() async {
     try {
       final clientsStream = _store
           .collection(_authController!.user!.company!)
           .doc('data')
           .collection('clients')
           .snapshots();
-      clientsStream.listen((event) {
+      clientsStream.listen((event) async {
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
             clients[doc.id] = Client.fromMap(doc.data(), this, doc.id);
@@ -358,7 +358,7 @@ class DataController with ChangeNotifier {
         }
         if (!initialProcessesLoaded) {
           initialProcessesLoaded = true;
-          retrieveCompanyProcesses();
+          await retrieveCompanyProcesses();
         }
       });
       return 'success';
@@ -368,7 +368,7 @@ class DataController with ChangeNotifier {
     }
   }
 
-  String retrieveCompanyProcesses() {
+  Future<String> retrieveCompanyProcesses() async {
     try {
       final processesStream = _store
           .collection(_authController!.user!.company!)
@@ -376,7 +376,7 @@ class DataController with ChangeNotifier {
           .collection('processes')
           .snapshots();
       processesStream.listen(
-        (event) {
+        (event) async {
           if (event.docs.isNotEmpty) {
             for (var doc in event.docs) {
               processes[doc.id] = Process.fromMap(doc.data(), doc.id);

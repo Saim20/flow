@@ -41,7 +41,7 @@ class _SetterState extends State<Setter> {
       return LoginView(authController: authController);
     } else {
       // ? User is logged in
-      // * Check if user is assigned a company
+      // * Check if user is from a company
       if (authController.user!.company == null) {
         return const CompanySelectionView();
       } else {

@@ -12,9 +12,9 @@ class CompanySelectionView extends StatefulWidget {
 }
 
 class _CompanySelectionViewState extends State<CompanySelectionView> {
-  TextEditingController companyCodeController = TextEditingController();
-  TextEditingController companyNameController = TextEditingController();
-  GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final TextEditingController companyCodeController = TextEditingController();
+  final TextEditingController companyNameController = TextEditingController();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class _CompanySelectionViewState extends State<CompanySelectionView> {
           Form(
             key: formKey,
             child: Padding(
-              padding: EdgeInsets.symmetric(
+              padding: const EdgeInsets.symmetric(
                   horizontal: defaultPadding, vertical: defaultPadding10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
