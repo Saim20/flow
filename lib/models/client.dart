@@ -1,6 +1,6 @@
-import 'package:third_eye/services/data_controller.dart';
-import 'package:third_eye/models/member.dart';
-import 'package:third_eye/models/task.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/models/member.dart';
+import 'package:flow/models/task.dart';
 
 class Client {
   String? id;
@@ -14,18 +14,17 @@ class Client {
   Member? lead; // can be empty
   List<Member> employees;
 
-  Client({
-    required this.name,
-    required this.employees,
-    required this.description,
-    required this.uid,
-    required this.startDate,
-    required this.currentStage,
-    required this.processId,
-    this.id,
-    this.lead,
-    this.industry
-  });
+  Client(
+      {required this.name,
+      required this.employees,
+      required this.description,
+      required this.uid,
+      required this.startDate,
+      required this.currentStage,
+      required this.processId,
+      this.id,
+      this.lead,
+      this.industry});
 
   Map<String, dynamic> toMap() {
     return {

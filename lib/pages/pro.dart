@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/data/theme.dart';
+import 'package:flow/data/theme.dart';
 
 class ProView extends StatelessWidget {
   const ProView({super.key});

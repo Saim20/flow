@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/services/auth_controller.dart';
-import 'package:third_eye/helpers/responsiveness.dart';
-import 'package:third_eye/pages/profile_view.dart';
-import 'package:third_eye/data/theme.dart';
-import 'package:third_eye/widgets/custom_nav_drawer.dart';
-import 'package:third_eye/widgets/logo_white.dart';
-import 'package:third_eye/widgets/third_eye_logo.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/helpers/responsiveness.dart';
+import 'package:flow/pages/profile_view.dart';
+import 'package:flow/data/theme.dart';
+import 'package:flow/widgets/custom_nav_drawer.dart';
+import 'package:flow/widgets/logo_white.dart';
+import 'package:flow/widgets/flow_logo.dart';
 
 class Nav extends StatefulWidget {
   const Nav({

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/models/member.dart';
+import 'package:flow/models/member.dart';
 
 class MultiSelectChip extends StatefulWidget {
   const MultiSelectChip(
@@ -20,7 +20,6 @@ class MultiSelectChip extends StatefulWidget {
 }
 
 class _MultiSelectChipState extends State<MultiSelectChip> {
-
   _buildChoiceList() {
     List<Widget> choicesNotTicked = [];
     List<Widget> choicesTicked = [];

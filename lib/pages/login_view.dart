@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/helpers/image_error_builder.dart';
-import 'package:third_eye/services/auth_controller.dart';
-import 'package:third_eye/helpers/responsiveness.dart';
-import 'package:third_eye/helpers/result_processor.dart';
-import 'package:third_eye/helpers/styles.dart';
-import 'package:third_eye/helpers/validators.dart';
-import 'package:third_eye/pages/forgot_password_view.dart';
-import 'package:third_eye/pages/sign_up_view.dart';
-import 'package:third_eye/data/theme.dart';
-import 'package:third_eye/widgets/loading_button.dart';
-import 'package:third_eye/widgets/logo.dart';
-import 'package:third_eye/widgets/responsive_card.dart';
+import 'package:flow/helpers/image_error_builder.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/helpers/responsiveness.dart';
+import 'package:flow/helpers/result_processor.dart';
+import 'package:flow/helpers/styles.dart';
+import 'package:flow/helpers/validators.dart';
+import 'package:flow/pages/forgot_password_view.dart';
+import 'package:flow/pages/sign_up_view.dart';
+import 'package:flow/data/theme.dart';
+import 'package:flow/widgets/loading_button.dart';
+import 'package:flow/widgets/logo.dart';
+import 'package:flow/widgets/responsive_card.dart';
 
 class LoginView extends StatefulWidget {
   const LoginView({

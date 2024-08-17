@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/helpers/date_time_helpers.dart';
-import 'package:third_eye/helpers/styles.dart';
-import 'package:third_eye/models/comment.dart';
-import 'package:third_eye/models/member.dart';
-import 'package:third_eye/models/task.dart';
-import 'package:third_eye/data/theme.dart';
+import 'package:flow/helpers/date_time_helpers.dart';
+import 'package:flow/helpers/styles.dart';
+import 'package:flow/models/comment.dart';
+import 'package:flow/models/member.dart';
+import 'package:flow/models/task.dart';
+import 'package:flow/data/theme.dart';
 
 enum Status { notStarted, inProgress, completed }
 

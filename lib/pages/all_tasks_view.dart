@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/services/data_controller.dart';
-import 'package:third_eye/models/project.dart';
-import 'package:third_eye/widgets/task_card.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/models/project.dart';
+import 'package:flow/widgets/task_card.dart';
 
 class AllTasksView extends StatefulWidget {
   const AllTasksView({
@@ -25,19 +25,18 @@ class _AllTasksViewState extends State<AllTasksView> {
         title: Text(widget.project.name),
       ),
       body: ListenableBuilder(
-        listenable: dataController,
-        builder: (context,child) {
-          return ListView(
-            children: [
-              for (var task in widget.project.getTasks(dataController))
-                if (task.projectId == widget.project.id)
-                  TaskCard(
-                    task: task,
-                  ),
-            ],
-          );
-        }
-      ),
+          listenable: dataController,
+          builder: (context, child) {
+            return ListView(
+              children: [
+                for (var task in widget.project.getTasks(dataController))
+                  if (task.projectId == widget.project.id)
+                    TaskCard(
+                      task: task,
+                    ),
+              ],
+            );
+          }),
     );
   }
 }

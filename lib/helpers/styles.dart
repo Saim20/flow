@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/data/theme.dart';
+import 'package:flow/data/theme.dart';
 
 ButtonStyle customElevatedButtonStyle = ButtonStyle(
   backgroundColor: const WidgetStatePropertyAll(darkBlue),

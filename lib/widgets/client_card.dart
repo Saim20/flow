@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/services/data_controller.dart';
-import 'package:third_eye/models/client.dart';
-import 'package:third_eye/models/process.dart';
-import 'package:third_eye/pages/create_client_view.dart';
-import 'package:third_eye/pages/create_task_view.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/models/client.dart';
+import 'package:flow/models/process.dart';
+import 'package:flow/pages/create_client_view.dart';
+import 'package:flow/pages/create_task_view.dart';
 
 class ClientCard extends StatelessWidget {
   const ClientCard({

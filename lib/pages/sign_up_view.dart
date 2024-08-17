@@ -2,17 +2,17 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/services/auth_controller.dart';
-import 'package:third_eye/helpers/responsiveness.dart';
-import 'package:third_eye/helpers/result_processor.dart';
-import 'package:third_eye/helpers/validators.dart';
-import 'package:third_eye/pages/login_view.dart';
-import 'package:third_eye/pages/setter.dart';
-import 'package:third_eye/data/theme.dart';
-import 'package:third_eye/widgets/check_box_form_field.dart';
-import 'package:third_eye/widgets/loading_button.dart';
-import 'package:third_eye/widgets/logo.dart';
-import 'package:third_eye/widgets/responsive_card.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/helpers/responsiveness.dart';
+import 'package:flow/helpers/result_processor.dart';
+import 'package:flow/helpers/validators.dart';
+import 'package:flow/pages/login_view.dart';
+import 'package:flow/pages/setter.dart';
+import 'package:flow/data/theme.dart';
+import 'package:flow/widgets/check_box_form_field.dart';
+import 'package:flow/widgets/loading_button.dart';
+import 'package:flow/widgets/logo.dart';
+import 'package:flow/widgets/responsive_card.dart';
 
 class SignUpView extends StatefulWidget {
   const SignUpView({

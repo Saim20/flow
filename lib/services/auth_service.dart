@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:third_eye/services/data_controller.dart';
-import 'package:third_eye/models/up_user.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/models/up_user.dart';
 
 class AuthService {
   final DataController _dataController;
@@ -117,7 +117,8 @@ class AuthService {
 
   // User Stream listener
 
-  Future<UpUser?> listenToUser({required String id, required Function(UpUser user) listener}) async {
+  Future<UpUser?> listenToUser(
+      {required String id, required Function(UpUser user) listener}) async {
     return await _dataController.listenToUser(id: id, listener: listener);
   }
 

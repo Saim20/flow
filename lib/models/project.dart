@@ -1,6 +1,6 @@
-import 'package:third_eye/services/data_controller.dart';
-import 'package:third_eye/models/member.dart';
-import 'package:third_eye/models/task.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/models/member.dart';
+import 'package:flow/models/task.dart';
 
 class Project {
   String? id;

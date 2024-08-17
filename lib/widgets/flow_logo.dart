@@ -9,7 +9,7 @@ class ThirdEyeLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SvgPicture.asset(
-      'assets/images/third_eye.svg',
+      'assets/images/flow.svg',
       width: 200,
     );
   }

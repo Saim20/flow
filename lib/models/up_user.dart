@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:third_eye/models/features.dart';
+import 'package:flow/models/features.dart';
 
 class UpUser {
   String role;
@@ -23,7 +23,7 @@ class UpUser {
     this.phoneNumber,
   });
 
-  factory UpUser.fromMap(Map<String, dynamic> map,String uid) {
+  factory UpUser.fromMap(Map<String, dynamic> map, String uid) {
     try {
       Map<Features, bool> features = {};
       if (map['features'] != null) {

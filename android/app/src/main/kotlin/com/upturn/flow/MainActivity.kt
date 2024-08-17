@@ -1,4 +1,4 @@
-package com.upturn.third_eye
+package com.upturn.flow
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/pages/company_selection_view.dart';
-import 'package:third_eye/services/auth_controller.dart';
-import 'package:third_eye/pages/home_view.dart';
-import 'package:third_eye/pages/login_view.dart';
+import 'package:flow/pages/company_selection_view.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/pages/home_view.dart';
+import 'package:flow/pages/login_view.dart';
 
-import 'package:third_eye/widgets/loading_screen.dart';
+import 'package:flow/widgets/loading_screen.dart';
 
 class Setter extends StatefulWidget {
   const Setter({

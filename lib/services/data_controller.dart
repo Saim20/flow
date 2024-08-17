@@ -2,16 +2,16 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
-import 'package:third_eye/services/auth_controller.dart';
-import 'package:third_eye/models/client.dart';
-import 'package:third_eye/models/comment.dart';
-import 'package:third_eye/models/daily_account.dart';
-import 'package:third_eye/models/member.dart';
-import 'package:third_eye/models/name_link.dart';
-import 'package:third_eye/models/process.dart';
-import 'package:third_eye/models/project.dart';
-import 'package:third_eye/models/task.dart';
-import 'package:third_eye/models/up_user.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/models/client.dart';
+import 'package:flow/models/comment.dart';
+import 'package:flow/models/daily_account.dart';
+import 'package:flow/models/member.dart';
+import 'package:flow/models/name_link.dart';
+import 'package:flow/models/process.dart';
+import 'package:flow/models/project.dart';
+import 'package:flow/models/task.dart';
+import 'package:flow/models/up_user.dart';
 
 final dataController = DataController();
 

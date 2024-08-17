@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/services/data_controller.dart';
-import 'package:third_eye/helpers/date_time_helpers.dart';
-import 'package:third_eye/helpers/responsiveness.dart';
-import 'package:third_eye/models/task.dart';
-import 'package:third_eye/pages/create_task_view.dart';
-import 'package:third_eye/pages/task_details_view.dart';
-import 'package:third_eye/data/theme.dart';
-import 'package:third_eye/widgets/loading_icon_button.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/helpers/date_time_helpers.dart';
+import 'package:flow/helpers/responsiveness.dart';
+import 'package:flow/models/task.dart';
+import 'package:flow/pages/create_task_view.dart';
+import 'package:flow/pages/task_details_view.dart';
+import 'package:flow/data/theme.dart';
+import 'package:flow/widgets/loading_icon_button.dart';
 
 class TaskCard extends StatelessWidget {
   const TaskCard({

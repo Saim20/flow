@@ -1,9 +1,9 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:third_eye/services/data_controller.dart';
-import 'package:third_eye/helpers/colors.dart';
-import 'package:third_eye/models/client.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/helpers/colors.dart';
+import 'package:flow/models/client.dart';
 
 class Process {
   String? id;

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/helpers/styles.dart';
-import 'package:third_eye/services/data_controller.dart';
-import 'package:third_eye/helpers/result_processor.dart';
-import 'package:third_eye/widgets/loading_button.dart';
+import 'package:flow/helpers/styles.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/helpers/result_processor.dart';
+import 'package:flow/widgets/loading_button.dart';
 
 class CompanySelectionView extends StatefulWidget {
   const CompanySelectionView({super.key});
@@ -67,8 +67,9 @@ class _CompanySelectionViewState extends State<CompanySelectionView> {
                       child: const Text('Submit'),
                       onPressed: () async {
                         if (formKey.currentState!.validate()) {
-                          String result = await dataController
-                              .bindCompany(companyNameController.text,companyCodeController.text);
+                          String result = await dataController.bindCompany(
+                              companyNameController.text,
+                              companyCodeController.text);
                           resultProcessor(
                               result: result,
                               successMessage: 'Company assigned successfully',

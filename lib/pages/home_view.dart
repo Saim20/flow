@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/services/auth_controller.dart';
-import 'package:third_eye/helpers/styles.dart';
-import 'package:third_eye/widgets/news.dart';
-import 'package:third_eye/widgets/scheduler.dart';
-import 'package:third_eye/widgets/section_header.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/helpers/styles.dart';
+import 'package:flow/widgets/news.dart';
+import 'package:flow/widgets/scheduler.dart';
+import 'package:flow/widgets/section_header.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key, required this.authController});

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/services/auth_controller.dart';
-import 'package:third_eye/helpers/result_processor.dart';
-import 'package:third_eye/helpers/validators.dart';
-import 'package:third_eye/pages/setter.dart';
-import 'package:third_eye/widgets/loading_button.dart';
-import 'package:third_eye/widgets/logo.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/helpers/result_processor.dart';
+import 'package:flow/helpers/validators.dart';
+import 'package:flow/pages/setter.dart';
+import 'package:flow/widgets/loading_button.dart';
+import 'package:flow/widgets/logo.dart';
 
 class ForgotPasswordView extends StatefulWidget {
   const ForgotPasswordView({

@@ -5,7 +5,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "third_eye",
+            "name": "flow",
             "request": "launch",
             "type": "dart",
             "args": [
@@ -13,13 +13,13 @@
             ]
         },
         {
-            "name": "third_eye (profile mode)",
+            "name": "flow (profile mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "third_eye (release mode)",
+            "name": "flow (release mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"

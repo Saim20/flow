@@ -1,8 +1,8 @@
 import 'package:eva_icons_flutter/eva_icons_flutter.dart';
 import 'package:flutter/material.dart';
-import 'package:third_eye/pages/entries_view.dart';
-import 'package:third_eye/pages/reports_view.dart';
-import 'package:third_eye/pages/setter.dart';
+import 'package:flow/pages/entries_view.dart';
+import 'package:flow/pages/reports_view.dart';
+import 'package:flow/pages/setter.dart';
 
 double sp = 30;
 

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:third_eye/services/auth_controller.dart';
-import 'package:third_eye/helpers/responsiveness.dart';
-import 'package:third_eye/helpers/styles.dart';
-import 'package:third_eye/data/theme.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/helpers/responsiveness.dart';
+import 'package:flow/helpers/styles.dart';
+import 'package:flow/data/theme.dart';
 
 class NewsEditButtons extends StatelessWidget {
   const NewsEditButtons({
@@ -29,6 +29,7 @@ class NewsEditButtons extends StatelessWidget {
     );
   }
 }
+
 class NewsAndRemindersSection extends StatefulWidget {
   const NewsAndRemindersSection({
     super.key,
@@ -144,7 +145,8 @@ class _NewsTileState extends State<NewsTile> {
   Widget build(BuildContext context) {
     return ListTile(
       title: Text(widget.title,
-          style: const TextStyle(fontWeight: FontWeight.bold, color: textColor)),
+          style:
+              const TextStyle(fontWeight: FontWeight.bold, color: textColor)),
       subtitle: widget.description.isEmpty ? null : Text(widget.description),
       trailing: IconButton(
         icon: starred

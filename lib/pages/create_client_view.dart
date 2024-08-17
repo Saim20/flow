@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:third_eye/services/auth_controller.dart';
-import 'package:third_eye/services/data_controller.dart';
-import 'package:third_eye/helpers/result_processor.dart';
-import 'package:third_eye/helpers/styles.dart';
-import 'package:third_eye/models/client.dart';
-import 'package:third_eye/models/member.dart';
-import 'package:third_eye/models/process.dart';
-import 'package:third_eye/widgets/loading_button.dart';
-import 'package:third_eye/widgets/multi_select_chip.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/helpers/result_processor.dart';
+import 'package:flow/helpers/styles.dart';
+import 'package:flow/models/client.dart';
+import 'package:flow/models/member.dart';
+import 'package:flow/models/process.dart';
+import 'package:flow/widgets/loading_button.dart';
+import 'package:flow/widgets/multi_select_chip.dart';
 
 class CreateClientView extends StatefulWidget {
   const CreateClientView({

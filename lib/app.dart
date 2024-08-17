@@ -1,8 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:third_eye/services/router.dart';
-import 'package:third_eye/data/theme.dart';
+import 'package:flow/services/router.dart';
+import 'package:flow/data/theme.dart';
 
 import 'services/settings_controller.dart';
 
@@ -44,7 +44,6 @@ class MyApp extends StatelessWidget {
           // background.
           restorationScopeId: 'app',
 
-
           supportedLocales: const [
             Locale('en', ''), // English, no country code
           ],
@@ -72,7 +71,6 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
 
           routerConfig: appRouter.router,
-
         );
       },
     );
