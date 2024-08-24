@@ -1,3 +1,7 @@
+import 'package:flow/models/member.dart';
+import 'package:flow/pages/client_details_view.dart';
+import 'package:flow/pages/employee_edit_view.dart';
+import 'package:flow/pages/hr_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/models/client.dart';
@@ -138,6 +142,24 @@ class AppRouter {
                 child: AllTasksView(
                   project: state.extra as Project,
                 ),
+              ),
+            ),
+            GoRoute(
+              path: HrView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: HrView(),
+              ),
+            ),
+            GoRoute(
+              path: EmployeeEditView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: EmployeeEditView(member: state.extra as Member,),
+              ),
+            ),
+            GoRoute(
+              path: ClientDetailsView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: ClientDetailsView(client: state.extra as Client,),
               ),
             ),
             GoRoute(

@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart' as fb_storage;
 import 'package:flutter/foundation.dart';
 import 'package:flow/services/auth_controller.dart';
 import 'package:flow/models/client.dart';
@@ -12,6 +13,7 @@ import 'package:flow/models/process.dart';
 import 'package:flow/models/project.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/models/up_user.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 final dataController = DataController();
 
@@ -24,13 +26,9 @@ class DataController with ChangeNotifier {
 
   Map<String, Member> members = {};
   Map<String, Task> tasks = {};
-  bool initialTasksLoaded = false;
   Map<String, Project> projects = {};
-  bool initialProjectsLoaded = false;
   Map<String, Client> clients = {};
-  bool initialClientsLoaded = false;
   Map<String, Process> processes = {};
-  bool initialProcessesLoaded = false;
 
   List<String> departments = [];
 
@@ -46,7 +44,11 @@ class DataController with ChangeNotifier {
         _store.collection(_authController!.user!.company!).doc('data');
     getSheets(companyDataPath);
     getTables(companyDataPath);
-    initializeSchedulerData();
+    initializeCompanyData();
+    retrieveCompanyTasks();
+    retrieveCompanyProjects();
+    retrieveCompanyClients();
+    retrieveCompanyProcesses();
   }
 
   void userPostLogin() {}
@@ -65,6 +67,7 @@ class DataController with ChangeNotifier {
         'full_name': fullName,
         'phone_number': phoneNumber,
         'profile_picture_url': profilePictureUrl,
+        'updated': DateTime.now(),
       };
       await _store.collection('users').doc(uid).get().then((value) {
         if (!value.exists) {
@@ -75,6 +78,20 @@ class DataController with ChangeNotifier {
     } catch (e) {
       log(e.toString());
       return 'Failed to create user';
+    }
+  }
+
+  Future<String> editUser(
+      {required String id, required Member memberData}) async {
+    try {
+      final data = memberData.toMap();
+      data.remove('id');
+      data['updated'] = DateTime.now();
+      await _store.collection('users').doc(id).update(data);
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update user';
     }
   }
 
@@ -231,6 +248,25 @@ class DataController with ChangeNotifier {
     }
   }
 
+  Future<String> uploadFileToClient(
+      {required Client client,
+      required Uint8List file,
+      required String name}) async {
+    try {
+      final ref = fb_storage.FirebaseStorage.instance
+          .ref()
+          .child('clients/${client.id}/$name');
+      await ref.putData(file);
+      final url = await ref.getDownloadURL();
+      client.files[name] = url;
+      await updateClient(client);
+      return 'success';
+    } on FirebaseException catch (e) {
+      log(e.toString());
+      return 'Failed to upload file';
+    }
+  }
+
   Future<List<Comment>> getTaskComments(Task task) async {
     try {
       List<Comment> comments = [];
@@ -253,33 +289,69 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> initializeSchedulerData() async {
+  Future<String> initializeCompanyData() async {
     try {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      // prefs.clear();
+      final DateTime? lastChecked = prefs.getString('lastChecked') == null
+          ? null
+          : DateTime.parse(prefs.getString('lastChecked')!);
+      if (lastChecked == null) {
+        log('lastChecked is null');
+        _store
+            .collection('users')
+            .where('company', isEqualTo: _authController!.user!.company!)
+            .snapshots()
+            .listen((event) async {
+          if (event.docs.isNotEmpty) {
+            List<String> memberStrings = [];
+            for (var doc in event.docs) {
+              Member member = Member.fromMap(doc.data(), doc.id);
+              members[doc.id] = member;
+              memberStrings.add(member.toJson());
+            }
+            prefs.setStringList('members', memberStrings);
+            prefs.setString('lastChecked', DateTime.now().toString());
+            notifyListeners();
+          }
+        });
+      } else {
+        log('lastChecked: $lastChecked');
+        List<String> memberStrings = prefs.getStringList('members')!;
+        for (var element in memberStrings) {
+          Member member = Member.fromJson(element);
+          members[member.id] = member;
+        }
+        _store
+            .collection('users')
+            .where('company', isEqualTo: _authController!.user!.company!)
+            .where('updated', isGreaterThan: lastChecked)
+            .snapshots()
+            .listen((event) async {
+          if (event.docs.isNotEmpty) {
+            for (var doc in event.docs) {
+              Member member = Member.fromMap(doc.data(), doc.id);
+              members[doc.id] = member;
+            }
+            List<String> memberStrings = [];
+            for (var member in members.values) {
+              memberStrings.add(member.toJson());
+            }
+            prefs.setStringList('members', memberStrings);
+            notifyListeners();
+          }
+        });
+      }
+
+      // ? Fetch company data
       _store
-          .collection('users')
-          .where('company', isEqualTo: _authController!.user!.company!)
-          .snapshots()
-          .listen((event) async {
-        if (event.docs.isNotEmpty) {
-          for (var doc in event.docs) {
-            members[doc.id] = Member.fromMap(doc.data(), doc.id);
-          }
-          notifyListeners();
-          if (!initialTasksLoaded) {
-            initialTasksLoaded = true;
-            // ? Fetch company data with all the tasks
-            _store
-                .collection(_authController!.user!.company!)
-                .doc('data')
-                .get()
-                .then((value) {
-              if (value.exists) {
-                final data = value.data()!;
-                departments = List.from(data['departments']);
-              }
-            });
-            await retrieveCompanyTasks();
-          }
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .get()
+          .then((value) {
+        if (value.exists) {
+          final data = value.data()!;
+          departments = List.from(data['departments']);
         }
       });
       return 'success';
@@ -302,10 +374,6 @@ class DataController with ChangeNotifier {
             tasks[doc.id] = Task.fromMap(doc.data(), this, doc.id);
           }
           notifyListeners();
-        }
-        if (!initialProjectsLoaded) {
-          initialProjectsLoaded = true;
-          await retrieveCompanyProjects();
         }
       });
       return 'success';
@@ -330,10 +398,6 @@ class DataController with ChangeNotifier {
           }
           notifyListeners();
         }
-        if (!initialClientsLoaded) {
-          initialClientsLoaded = true;
-          await retrieveCompanyClients();
-        }
       });
       return 'success';
     } catch (e) {
@@ -355,10 +419,6 @@ class DataController with ChangeNotifier {
             clients[doc.id] = Client.fromMap(doc.data(), this, doc.id);
           }
           notifyListeners();
-        }
-        if (!initialProcessesLoaded) {
-          initialProcessesLoaded = true;
-          await retrieveCompanyProcesses();
         }
       });
       return 'success';
@@ -584,6 +644,22 @@ class DataController with ChangeNotifier {
     } catch (e) {
       log(e.toString());
       return 'Company not found';
+    }
+  }
+
+  Future<String> deleteFile(
+      {required Client client, required String name}) async {
+    try {
+      client.files.remove(name);
+      await updateClient(client);
+      final ref = fb_storage.FirebaseStorage.instance
+          .ref()
+          .child('clients/${client.id}/$name');
+      await ref.delete();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to delete file';
     }
   }
 }

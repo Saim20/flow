@@ -10,8 +10,8 @@ class Client {
   String description;
   String name;
   String uid;
-  DateTime startDate;
   Member? lead; // can be empty
+  Map<String, String> files;
   List<Member> employees;
 
   Client(
@@ -19,9 +19,9 @@ class Client {
       required this.employees,
       required this.description,
       required this.uid,
-      required this.startDate,
       required this.currentStage,
       required this.processId,
+      required this.files,
       this.id,
       this.lead,
       this.industry});
@@ -34,13 +34,23 @@ class Client {
       'members': employees.map((e) => e.id).toList(),
       'processId': processId,
       'currentStage': currentStage,
-      'startDate': startDate,
       'uid': uid,
+      'industry': industry,
+      'files': files,
+      'id': id,
     };
   }
 
   factory Client.fromMap(
       Map<String, dynamic> map, DataController dataController, String id) {
+    Map<String, dynamic> files = {};
+    if (map['files'] != null) {
+      files = map['files'];
+    }
+    Map<String,String> filesString = {};
+    files.forEach((key, value) {
+      filesString[key] = value.toString();
+    });
     return Client(
       id: id,
       name: map['name'],
@@ -52,8 +62,8 @@ class Client {
       processId: map['processId'],
       currentStage: map['currentStage'],
       uid: map['uid'] ?? '',
-      startDate:
-          map['startDate'] == null ? DateTime.now() : map['startDate'].toDate(),
+      industry: map['industry'],
+      files: filesString,
     );
   }
 

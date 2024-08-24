@@ -193,8 +193,8 @@ class _CreateClientViewState extends State<CreateClientView> {
         processId: widget.process.id!,
         currentStage: selectedStage,
         uid: authController.user!.uid,
-        startDate: DateTime.now(),
         industry: industryController.text,
+        files: {},
       );
 
       String result;

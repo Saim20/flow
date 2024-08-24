@@ -1,42 +1,9 @@
-import 'package:eva_icons_flutter/eva_icons_flutter.dart';
-import 'package:flutter/material.dart';
 import 'package:flow/pages/entries_view.dart';
+import 'package:flow/pages/hr_view.dart';
 import 'package:flow/pages/reports_view.dart';
 import 'package:flow/pages/setter.dart';
 
 double sp = 30;
-
-List<Map<String, IconData>> destinationsData = [
-  {
-    'Home': Icons.home_outlined,
-  },
-  {
-    'Entry': EvaIcons.editOutline,
-  },
-  {
-    'List': Icons.list_alt_outlined,
-  },
-];
-
-Map<String, Map<String, String>> pages = {
-  'Home': {
-    "Dashboard": Setter.routeName,
-    "Analysis": "/analysis",
-    "News and Reminder": "/news",
-    "Project Scheduler": "/scheduler"
-  },
-  'Entry': {
-    "Account Entry": EntriesView.routeName,
-    "Upturn Forms": "/upturn_forms",
-    "CSV Data Import": "/csv_import",
-    "Data Table": "/data_table",
-    "Daily Input": "/daily_input"
-  },
-  'Reports': {
-    "Analyzed Tables": "/analyzed_tables",
-    "Reports": ReportsView.routeName
-  },
-};
 
 class PageGroup {
   PageGroup({
@@ -58,28 +25,36 @@ class PageGroup {
 
 List<PageGroup> allPages = [
   PageGroup(
-      groupName: 'Home',
-      pages: [
-        'Dashboard',
-        'Analysis Tab',
-        'News and Reminder',
-        'Project Scheduler',
-      ],
-      route: Setter.routeName),
+    groupName: 'Home',
+    pages: [
+      'Dashboard',
+      'Analysis Tab',
+      'News and Reminder',
+      'Project Scheduler',
+    ],
+    route: Setter.routeName,
+  ),
   PageGroup(
-      groupName: 'Entry',
-      pages: [
-        'Upturn Forms',
-        'CSV Data Import',
-        'Data Table',
-        'Daily Input',
-      ],
-      route: EntriesView.routeName),
+    groupName: 'Entry',
+    pages: [
+      'Upturn Forms',
+      'CSV Data Import',
+      'Data Table',
+      'Daily Input',
+    ],
+    route: EntriesView.routeName,
+  ),
   PageGroup(
-      groupName: 'Reports',
-      pages: [
-        'Analyzed Tables',
-        'Reports',
-      ],
-      route: ReportsView.routeName),
+    groupName: 'Reports',
+    pages: [
+      'Analyzed Tables',
+      'Reports',
+    ],
+    route: ReportsView.routeName,
+  ),
+  PageGroup(
+    groupName: 'HR',
+    pages: [],
+    route: HrView.routeName,
+  ),
 ];
