@@ -29,6 +29,7 @@ class StageCard extends StatelessWidget {
                     child: Text(
                       stage.name,
                       overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.start,
                       style: const TextStyle(
                         fontSize: 19,
                       ),

@@ -21,8 +21,7 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: screenWidth(context) /
-          6, // etare change korar dorkar nai, ekta constant value thak
+      width: 300, // etare change korar dorkar nai, ekta constant value thak
       padding: const EdgeInsets.fromLTRB(30, 30, 30, 0),
       decoration: BoxDecoration(
         gradient: LinearGradient(

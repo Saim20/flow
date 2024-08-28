@@ -1,8 +1,6 @@
 import 'dart:developer';
 
-import 'package:flutter/material.dart';
 import 'package:flow/services/data_controller.dart';
-import 'package:flow/helpers/colors.dart';
 import 'package:flow/models/client.dart';
 
 class Process {
@@ -59,29 +57,28 @@ class Process {
 
 class Stage {
   String name;
-  Color color;
+  String description;
   String processId;
 
   Stage({
     required this.name,
     required this.processId,
-    this.color = Colors.blue,
+    required this.description,
   });
 
   Map<String, dynamic> toMap() {
     return {
       'name': name,
-      'color': colorName(color),
+      'description': description,
     };
   }
 
   factory Stage.fromMap(Map<String, dynamic> map, String processId) {
     final name = map['name'];
-    final color = fromName(map['color']);
     return Stage(
       name: name,
-      color: color,
       processId: processId,
+      description: map['description'],
     );
   }
 

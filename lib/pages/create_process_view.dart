@@ -26,25 +26,12 @@ class CreateProcessView extends StatefulWidget {
 class _CreateProcessViewState extends State<CreateProcessView> {
   final TextEditingController nameController = TextEditingController();
   final List<TextEditingController> stageNameControllers = [];
-  final List<Color> stageColors = [];
+  final List<TextEditingController> stageDescriptionControllers = [];
   List<String> selectedDepartments = [];
   late List<String> allDepartments;
   String? selectedDepartment;
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  final List<Color> selectColorFrom = [
-    Colors.blue,
-    Colors.red,
-    Colors.green,
-    Colors.yellow,
-    Colors.purple,
-    Colors.orange,
-    Colors.pink,
-    Colors.teal,
-    Colors.brown,
-    Colors.grey,
-  ];
 
   @override
   void initState() {
@@ -55,7 +42,8 @@ class _CreateProcessViewState extends State<CreateProcessView> {
       selectedDepartments = widget.process!.departments;
       for (var stage in widget.process!.stages) {
         stageNameControllers.add(TextEditingController(text: stage.name));
-        stageColors.add(stage.color);
+        stageDescriptionControllers
+            .add(TextEditingController(text: stage.description));
       }
 
       allDepartments.removeWhere((element) {
@@ -184,7 +172,8 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                             // Add controllers
                             setState(() {
                               stageNameControllers.add(TextEditingController());
-                              stageColors.add(Colors.blue);
+                              stageDescriptionControllers
+                                  .add(TextEditingController());
                             });
                           },
                           icon: const Icon(Icons.add),
@@ -252,7 +241,8 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                                   onPressed: () {
                                     setState(() {
                                       stageNameControllers.removeAt(index);
-                                      stageColors.removeAt(index);
+                                      stageDescriptionControllers
+                                          .removeAt(index);
                                     });
                                   },
                                   icon: const Icon(Icons.delete),
@@ -276,37 +266,19 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                             const SizedBox(height: 10),
                             const Text('Color:', style: boldTextStyle),
                             const SizedBox(width: 20),
-                            // Pick color
-                            DropdownButtonFormField(
-                              value: stageColors[index],
-                              decoration: const InputDecoration(
-                                border: OutlineInputBorder(
-                                  borderSide: BorderSide.none,
-                                ),
-                              ),
-                              items: selectColorFrom.map((color) {
-                                return DropdownMenuItem(
-                                  value: color,
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        width: 20,
-                                        height: 20,
-                                        color: color,
-                                      ),
-                                      const SizedBox(
-                                        width: 10,
-                                      ),
-                                      Text(colorName(color)),
-                                    ],
-                                  ),
-                                );
-                              }).toList(),
-                              onChanged: (color) {
-                                setState(() {
-                                  stageColors[index] = color as Color;
-                                });
+                            // Stage Description
+                            TextFormField(
+                              controller: stageDescriptionControllers[index],
+                              keyboardType: TextInputType.text,
+                              validator: (value) {
+                                if (value!.isEmpty) {
+                                  return 'Please enter stage description';
+                                }
+                                return null;
                               },
+                              decoration: const InputDecoration(
+                                hintText: 'Enter stage Description',
+                              ),
                             ),
                           ],
                         ),
@@ -326,7 +298,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                   for (var i = 0; i < stageNameControllers.length; i++) {
                     stages.add(Stage(
                       name: stageNameControllers[i].text.trim(),
-                      color: stageColors[i],
+                      description: stageDescriptionControllers[i].text.trim(),
                       processId: '',
                     ));
                   }
