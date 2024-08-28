@@ -55,6 +55,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
       allDepartments.removeWhere((element) {
         return selectedDepartments.contains(element);
       });
+      selectedDepartment = allDepartments.isNotEmpty ? allDepartments.first : null;
     }
     super.initState();
   }
@@ -179,7 +180,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               value: selectedLead?.id,
               decoration:
                   const InputDecoration(hintText: 'Project Lead (Optional)'),
-              items: (selectedEmployees).map((member) {
+              items: selectedEmployees.map((member) {
                 return DropdownMenuItem(
                   value: member.id,
                   child: Text(member.name),
@@ -271,13 +272,15 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                       actions: [
                         TextButton(
                           onPressed: () {
-                            context.pop();
+                            Navigator.pop(context);
                           },
                           child: const Text('Cancel'),
                         ),
                         TextButton(
                           onPressed: () async {
                             await submit(context);
+                            Navigator.pop(context);
+                            context.pop();
                           },
                           child: const Text('Confirm'),
                         ),
@@ -298,7 +301,8 @@ class _CreateProjectViewState extends State<CreateProjectView> {
   Future<void> submit(BuildContext context) async {
     if (formKey.currentState!.validate()) {
       if (selectedLead != null) {
-        selectedEmployees.remove(selectedLead);
+        selectedEmployees
+            .removeWhere((element) => element.id == selectedLead!.id);
       }
       Project project = Project(
         id: widget.project?.id,

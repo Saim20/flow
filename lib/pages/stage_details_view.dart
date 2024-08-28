@@ -48,10 +48,8 @@ class StageDetailsView extends StatelessWidget {
                     itemCount: stage.getClients(dataController).length,
                     itemBuilder: (context, index) {
                       return Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: defaultPadding,
-                          vertical: defaultPadding10,
-                        ),
+                        padding: const EdgeInsets.fromLTRB(defaultPadding,
+                            defaultPadding10, defaultPadding, 0),
                         child: ClientCard(
                           client: stage.getClients(dataController)[index],
                           process: process,

@@ -73,28 +73,33 @@ class StageCard extends StatelessWidget {
                     context.push(StageDetailsView.routeName,
                         extra: {'process': process, 'stage': stage});
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.all(12.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ...stage.getClients(dataController).map(
-                              (project) => Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text(
-                                  ' • ${project.name}',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
-                                    color: Theme.of(context)
-                                        .colorScheme
-                                        .onSecondary,
+                  child: ListView(
+                    children: [
+                      const SizedBox(
+                        height: 8,
+                      ),
+                      ...stage.getClients(dataController).map(
+                            (project) => Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8),
+                              child: Card(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text(
+                                    project.name,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                    ),
                                   ),
                                 ),
                               ),
                             ),
-                      ],
-                    ),
+                          ),
+                      const SizedBox(
+                        height: 8,
+                      ),
+                    ],
                   ),
                 ),
               ),

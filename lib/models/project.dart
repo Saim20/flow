@@ -35,6 +35,7 @@ class Project {
       'startDate': startDate,
       'milestones': milestones,
       'uid': uid,
+      'id': id,
     };
   }
 
@@ -53,7 +54,7 @@ class Project {
       startDate:
           map['startDate'] == null ? DateTime.now() : map['startDate'].toDate(),
       departments:
-          map['department'] == null ? [] : List<String>.from(map['department']),
+          map['departments'] == null ? [] : List<String>.from(map['departments']),
     );
   }
 
