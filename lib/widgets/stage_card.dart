@@ -25,15 +25,18 @@ class StageCard extends StatelessWidget {
               child: Card(
                 child: Padding(
                   padding: const EdgeInsets.only(left: 20),
-                  child: Center(
-                    child: Text(
-                      stage.name,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.start,
-                      style: const TextStyle(
-                        fontSize: 19,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        stage.name,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.start,
+                        style: const TextStyle(
+                          fontSize: 19,
+                        ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
               ),

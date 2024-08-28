@@ -217,14 +217,14 @@ class _CreateProcessViewState extends State<CreateProcessView> {
             ),
             const SizedBox(height: 10),
             SizedBox(
-              height: 270,
+              height: 320,
               child: ListView.builder(
                 shrinkWrap: true,
                 itemCount: stageNameControllers.length,
                 scrollDirection: Axis.horizontal,
                 itemBuilder: (context, index) {
                   return SizedBox(
-                    width: 300,
+                    width: 430,
                     child: Card(
                       color: textFieldColor,
                       child: Padding(
@@ -264,11 +264,12 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                               ),
                             ),
                             const SizedBox(height: 10),
-                            const Text('Color:', style: boldTextStyle),
+                            const Text('Description:', style: boldTextStyle),
                             const SizedBox(width: 20),
                             // Stage Description
                             TextFormField(
                               controller: stageDescriptionControllers[index],
+                              maxLines: 3,
                               keyboardType: TextInputType.text,
                               validator: (value) {
                                 if (value!.isEmpty) {
