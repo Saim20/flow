@@ -21,7 +21,8 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: screenWidth(context) * 6 / 21, // etare change korar dorkar nai, ekta constant value thak
+      width: screenWidth(context) /
+          6, // etare change korar dorkar nai, ekta constant value thak
       padding: const EdgeInsets.fromLTRB(30, 30, 30, 0),
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -45,7 +46,6 @@ class _CustomNavDrawerState extends State<CustomNavDrawer> {
             child: SingleChildScrollView(
               child: Column(children: [
                 ...allPages.map((e) => PagesExpansionTile(pageGroup: e)),
-                ...proPageTiles
               ]),
             ),
           ),
@@ -106,37 +106,3 @@ class PagesExpansionTile extends StatelessWidget {
     );
   }
 }
-
-class ProPageTile extends StatelessWidget {
-  const ProPageTile({super.key, required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      trailing: SvgPicture.asset('assets/images/pro.svg') ,
-      title: Text(
-        
-        title,
-        maxLines: 3,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 20,
-        ),
-      ),
-      onTap: () => context.go(ProView.routeName),
-    );
-  }
-}
-
-List<String> titles = [
-  'Sales Analytics',
-  'Market Analytics',
-  'Budgeting & Forecasting',
-  'HR Analytics',
-  'Tax Optimization',
-];
-
-List<ProPageTile> proPageTiles =
-    titles.map((title) => ProPageTile(title: title)).toList();

@@ -61,9 +61,7 @@ class _NewsAndRemindersSectionState extends State<NewsAndRemindersSection> {
                           textStyle: WidgetStateProperty.resolveWith<TextStyle>(
                             (Set<WidgetState> states) {
                               if (states.contains(WidgetState.selected)) {
-                                return const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                );
+                                return const TextStyle();
                               }
                               return const TextStyle();
                             },
@@ -144,9 +142,7 @@ class _NewsTileState extends State<NewsTile> {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      title: Text(widget.title,
-          style:
-              const TextStyle(fontWeight: FontWeight.bold, color: textColor)),
+      title: Text(widget.title, style: const TextStyle(color: textColor)),
       subtitle: widget.description.isEmpty ? null : Text(widget.description),
       trailing: IconButton(
         icon: starred

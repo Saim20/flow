@@ -7,7 +7,6 @@ import 'package:flow/helpers/styles.dart';
 import 'package:flow/pages/account_entry_view.dart';
 import 'package:flow/data/theme.dart';
 import 'package:flow/widgets/section_header.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../widgets/entry_button.dart';
 
@@ -87,91 +86,7 @@ class _EntriesViewState extends State<EntriesView> {
           ),
           const Padding(
             padding: EdgeInsets.only(top: 20),
-            child: SectionHeader(title: 'CSV Data Import'),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(top: 20, left: 40),
-            child: Text(
-              'What is this file about',
-            ),
-          ),
-          Padding(
-            padding: edgeInsets,
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 5,
-                  child: TextFormField(
-                    decoration: const InputDecoration(
-                      hintText: 'Enter description',
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 20),
-                Expanded(
-                  flex: 3,
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    style: defaultBlueElevatedButtonStyle,
-                    child: const Text('Submit'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: edgeInsets,
-            child: Container(
-              height: 160,
-              decoration: const BoxDecoration(
-                color: textFieldColor,
-              ),
-              child: const Row(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.all(40.0),
-                    child: Image(
-                      image: AssetImage('assets/images/folder.png'),
-                    ),
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.only(right: 20),
-                      child: Text(
-                        'Select/Upload file from your device',
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          const SectionHeader(title: 'Data Tables'),
-          const SizedBox(height: 20),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 40),
-            child: Wrap(
-              spacing: 40,
-              runSpacing: 15,
-              children: [
-                ...dataController.dataTables!.map(
-                  (entry) => EntryButton(
-                    title: entry.name,
-                    backgroundColor: textColor,
-                    foregroundColor: Colors.white,
-                    onPressed: () {
-                      launchUrl(Uri.parse(entry.url),
-                          mode: LaunchMode.externalNonBrowserApplication);
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(top: 20),
-            child: SectionHeader(title: 'Daily Input'),
+            child: SectionHeader(title: 'Data Entry'),
           ),
           const SizedBox(height: 20),
           Padding(

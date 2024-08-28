@@ -13,49 +13,26 @@ class StageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: 10, top: 10),
+      padding: const EdgeInsets.only(top: 10),
       child: SizedBox(
+        width: 430,
         height: 320,
-        width: 250,
         child: Column(
           children: [
             SizedBox(
-              width: 250,
+              width: 430,
               height: 70,
               child: Card(
                 child: Padding(
                   padding: const EdgeInsets.only(left: 20),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Container(
-                        height: 30,
-                        width: 30,
-                        decoration: BoxDecoration(
-                          color: stage.color,
-                          borderRadius: BorderRadius.circular(50),
-                        ),
+                  child: Center(
+                    child: Text(
+                      stage.name,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 19,
                       ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              stage.name,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 19,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -64,7 +41,7 @@ class StageCard extends StatelessWidget {
               height: 5,
             ),
             SizedBox(
-              width: 250,
+              width: 430,
               height: 240,
               child: Card(
                 color: Theme.of(context).colorScheme.secondary,
@@ -88,7 +65,6 @@ class StageCard extends StatelessWidget {
                                   child: Text(
                                     project.name,
                                     style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
                                       fontSize: 15,
                                     ),
                                   ),
