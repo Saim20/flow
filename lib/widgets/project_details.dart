@@ -102,7 +102,10 @@ class ProjectDetails extends StatelessWidget {
                             Theme.of(context).colorScheme.onTertiary,
                           ),
                         ),
-                        icon: const Icon(Icons.add),
+                        icon: const Icon(
+                          Icons.add,
+                          color: Colors.white,
+                        ),
                         label: const Text('Add Task'),
                       ),
                     ],

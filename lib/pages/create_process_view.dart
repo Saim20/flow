@@ -25,6 +25,7 @@ class CreateProcessView extends StatefulWidget {
 
 class _CreateProcessViewState extends State<CreateProcessView> {
   final TextEditingController nameController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
   final List<TextEditingController> stageNameControllers = [];
   final List<TextEditingController> stageDescriptionControllers = [];
   List<String> selectedDepartments = [];
@@ -73,7 +74,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                   'Process Name:',
                   style: blueHeadingStyle,
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(height: 10),
                 TextFormField(
                   controller: nameController,
                   keyboardType: TextInputType.text,
@@ -87,9 +88,29 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                     return null;
                   },
                 ),
+                const SizedBox(height: 20),
+                const Text(
+                  'Process Description:',
+                  style: blueHeadingStyle,
+                ),
+                const SizedBox(height: 10),
+                TextFormField(
+                  controller: descriptionController,
+                  keyboardType: TextInputType.text,
+                  maxLines: 3,
+                  decoration: const InputDecoration(
+                    hintText: 'Enter process description',
+                  ),
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return 'Please enter process description';
+                    }
+                    return null;
+                  },
+                ),
               ],
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 10),
             const Padding(
               padding: EdgeInsets.fromLTRB(8, 8, 8, 8),
               child: Text('Departments', style: TextStyle(fontSize: 16)),
@@ -119,7 +140,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                     },
                   ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(height: 10),
                 IconButton.filled(
                   color: Colors.white,
                   onPressed: allDepartments.isEmpty
@@ -310,6 +331,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                     stages: stages,
                     uid: authController.user!.uid,
                     departments: selectedDepartments,
+                    description: descriptionController.text.trim(),
                   );
                   String result;
                   if (widget.process == null) {

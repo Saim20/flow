@@ -7,6 +7,7 @@ class Process {
   String? id;
   String name;
   String uid;
+  String description;
   List<String> departments;
   List<Stage> stages;
 
@@ -16,6 +17,7 @@ class Process {
     required this.stages,
     required this.uid,
     required this.departments,
+    required this.description,
   });
 
   Map<String, dynamic> toMap() {
@@ -24,6 +26,7 @@ class Process {
       'stages': stages.map((e) => e.toMap()).toList(),
       'uid': uid,
       'departments': departments,
+      'description': description,
     };
   }
 
@@ -42,6 +45,7 @@ class Process {
       id: id,
       uid: map['uid'] ?? '',
       departments: List<String>.from(map['departments']),
+      description: map['description'],
     );
   }
 
