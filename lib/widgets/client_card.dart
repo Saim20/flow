@@ -35,7 +35,7 @@ class ClientCard extends StatelessWidget {
                       client.name,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 25,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

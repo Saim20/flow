@@ -27,17 +27,48 @@ class StageDetailsView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
+            padding: const EdgeInsets.fromLTRB(
+                defaultPadding, defaultPadding10, defaultPadding, 0),
+            child: Text('Stage: ${stage.name}',
+                style: const TextStyle(
+                  fontSize: 22,
+                )),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+                defaultPadding, defaultPadding10, defaultPadding, 0),
+            child: Text(stage.description,
+                style: const TextStyle(
+                  fontSize: 18,
+                )),
+          ),
+          Padding(
             padding: const EdgeInsets.symmetric(
                 horizontal: defaultPadding, vertical: defaultPadding10),
-            child: ElevatedButton.icon(
-              onPressed: () {
-                context.push(CreateClientView.routeName, extra: {
-                  'process': process,
-                  'stage': stage,
-                });
-              },
-              label: const Text('Add Client'),
-              icon: const Icon(Icons.add),
+            child: Row(
+              children: [
+                ElevatedButton.icon(
+                  onPressed: () {
+                    context.push(CreateClientView.routeName, extra: {
+                      'process': process,
+                      'stage': stage,
+                    });
+                  },
+                  label: const Text('Add Client'),
+                  icon: const Icon(Icons.add),
+                ),
+                const SizedBox(width: 10),
+                ElevatedButton.icon(
+                  onPressed: () {
+                    // context.push(CreateClientView.routeName, extra: {
+                    //   'process': process,
+                    //   'stage': stage,
+                    // });
+                  },
+                  label: const Text('Add Task'),
+                  icon: const Icon(Icons.add),
+                ),
+              ],
             ),
           ),
           ListenableBuilder(

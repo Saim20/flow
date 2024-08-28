@@ -47,7 +47,7 @@ class _HomeViewState extends State<HomeView> {
           //News & Reminder end
           SizedBox(height: 20),
           // Project Scheduler
-          SectionHeader(title: 'Project Scheduler'),
+          SectionHeader(title: 'Processs Scheduler'),
           SizedBox(height: 10),
           Scheduler(),
           // Project Scheduler end

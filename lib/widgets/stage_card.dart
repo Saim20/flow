@@ -27,6 +27,7 @@ class StageCard extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 20),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         stage.name,

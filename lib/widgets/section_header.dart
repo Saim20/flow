@@ -1,3 +1,4 @@
+import 'package:flow/helpers/styles.dart';
 import 'package:flutter/material.dart';
 
 class SectionHeader extends StatelessWidget {
@@ -8,7 +9,7 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 30),
+      padding: const EdgeInsets.only(left: defaultPadding),
       child: Text(
         title,
         style: const TextStyle(

@@ -62,26 +62,35 @@ class _EntriesViewState extends State<EntriesView> {
             child: SectionHeader(title: 'Scheduler'),
           ),
           const SizedBox(height: 20),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: defaultPadding, vertical: 10),
-            child: ElevatedButton.icon(
-              onPressed: () {
-                context.push(CreateProjectView.routeName);
-              },
-              icon: const Icon(Icons.add),
-              label: const Text('Add Project'),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: defaultPadding, vertical: 10),
-            child: ElevatedButton.icon(
-              onPressed: () {
-                context.push(CreateProcessView.routeName);
-              },
-              icon: const Icon(Icons.add),
-              label: const Text('Add Process'),
+          SizedBox(
+            width: 400,
+            height: 120,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: defaultPadding, vertical: 10),
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      context.push(CreateProjectView.routeName);
+                    },
+                    icon: const Icon(Icons.add),
+                    label: const Text('Add Project'),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: defaultPadding, vertical: 10),
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      context.push(CreateProcessView.routeName);
+                    },
+                    icon: const Icon(Icons.add),
+                    label: const Text('Add Process'),
+                  ),
+                ),
+              ],
             ),
           ),
           const Padding(

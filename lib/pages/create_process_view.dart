@@ -40,6 +40,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
     selectedDepartment = allDepartments[0];
     if (widget.process != null) {
       nameController.text = widget.process!.name;
+      descriptionController.text = widget.process!.description;
       selectedDepartments = widget.process!.departments;
       for (var stage in widget.process!.stages) {
         stageNameControllers.add(TextEditingController(text: stage.name));
