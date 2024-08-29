@@ -130,10 +130,17 @@ class AppRouter {
               path: CreateTaskView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
                 child: CreateTaskView(
-                    project: (state.extra as Map<String, dynamic>?)?['project']
-                        as Project?,
-                    task: (state.extra as Map<String, dynamic>?)?['task']
-                        as Task?),
+                  project: (state.extra as Map<String, dynamic>?)?['project']
+                      as Project?,
+                  task:
+                      (state.extra as Map<String, dynamic>?)?['task'] as Task?,
+                  department: (state.extra
+                      as Map<String, dynamic>?)?['department'] as String?,
+                  process: (state.extra as Map<String, dynamic>?)?['process']
+                      as Process?,
+                  currentStage: (state.extra
+                      as Map<String, dynamic>?)?['currentStage'] as String?,
+                ),
               ),
             ),
             GoRoute(
@@ -153,13 +160,17 @@ class AppRouter {
             GoRoute(
               path: EmployeeEditView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
-                child: EmployeeEditView(member: state.extra as Member,),
+                child: EmployeeEditView(
+                  member: state.extra as Member,
+                ),
               ),
             ),
             GoRoute(
               path: ClientDetailsView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
-                child: ClientDetailsView(client: state.extra as Client,),
+                child: ClientDetailsView(
+                  client: state.extra as Client,
+                ),
               ),
             ),
             GoRoute(

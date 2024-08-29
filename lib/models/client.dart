@@ -47,7 +47,7 @@ class Client {
     if (map['files'] != null) {
       files = map['files'];
     }
-    Map<String,String> filesString = {};
+    Map<String, String> filesString = {};
     files.forEach((key, value) {
       filesString[key] = value.toString();
     });
@@ -68,7 +68,7 @@ class Client {
   }
 
   List<Task> getTasks(DataController dataController) {
-    return dataController.tasks.values
+    return dataController.projectTasks.values
         .where((task) => task.projectId == id)
         .toList();
   }

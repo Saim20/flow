@@ -163,7 +163,7 @@ class ProjectDetails extends StatelessWidget {
                 ),
                 ...project.milestones.map((milestone) {
                   List<Task> tasksInMilestone =
-                      dataController.tasks.values.where((task) {
+                      dataController.projectTasks.values.where((task) {
                     return (task.milestone == milestone &&
                         task.projectId == project.id);
                   }).toList();

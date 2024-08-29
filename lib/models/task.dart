@@ -7,6 +7,8 @@ class Task {
   String name;
   String description;
   String? projectId; // project Dropdown
+  String? processId;
+  String? currentStage;
   String? milestone; // project Text
   String? department; // optional
   bool completed;
@@ -32,6 +34,8 @@ class Task {
     this.completed = false,
     this.id,
     this.department,
+    this.processId,
+    this.currentStage,
   });
 
   Map<String, dynamic> toMap() {
@@ -49,6 +53,8 @@ class Task {
       'department': department,
       'uid': uid,
       'reposted': reposted,
+      'processId': processId,
+      'currentStage': currentStage,
     };
   }
 
@@ -63,13 +69,15 @@ class Task {
       deadline: map['deadline'].toDate(),
       description: map['description'],
       priority: Priority.values[map['priority']],
-      projectId: map['projectId'],
       start: map['start'] == null ? DateTime.now() : map['start'].toDate(),
-      milestone: map['milestone'],
-      department: map['department'],
       uid: map['uid'] ?? '',
       id: id,
       reposted: map['reposted'] ?? 0,
+      department: map['department'],
+      projectId: map['projectId'],
+      milestone: map['milestone'],
+      processId: map['processId'],
+      currentStage: map['currentStage'],
     );
   }
 }

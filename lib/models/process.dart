@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:flow/models/task.dart';
 import 'package:flow/services/data_controller.dart';
 import 'package:flow/models/client.dart';
 
@@ -87,9 +88,17 @@ class Stage {
   }
 
   List<Client> getClients(DataController dataController) {
-    return dataController.clients.values
+    List<Client> clients = dataController.clients.values
+        .where((element) => element.currentStage == name)
+        .toList();
+    return clients;
+  }
+
+  List<Task> getTasks(DataController dataController) {
+    List<Task> tasks = dataController.processTasks.values
         .where((element) =>
             element.currentStage == name && element.processId == processId)
         .toList();
+    return tasks;
   }
 }

@@ -1,5 +1,4 @@
-import 'dart:developer';
-
+import 'package:flow/models/process.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth_controller.dart';
@@ -17,11 +16,17 @@ class CreateTaskView extends StatefulWidget {
     super.key,
     this.project,
     this.task,
+    this.department,
+    this.process,
+    this.currentStage,
   });
 
   static const routeName = '/create_task';
 
   final Project? project;
+  final Process? process;
+  final String? currentStage;
+  final String? department;
   final Task? task;
 
   @override
@@ -108,12 +113,16 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                 },
               ),
             //add departments
-            if (widget.project == null && widget.task == null)
+            if (widget.project == null &&
+                widget.task == null &&
+                widget.process == null)
               const Padding(
                 padding: EdgeInsets.fromLTRB(8, 8, 8, 8),
                 child: Text('Department', style: TextStyle(fontSize: 16)),
               ),
-            if (widget.project == null && widget.task == null)
+            if (widget.project == null &&
+                widget.task == null &&
+                widget.process == null)
               DropdownButtonFormField<String>(
                 value: selectedDepartment,
                 decoration: const InputDecoration(hintText: 'Department'),
@@ -207,7 +216,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
-                log(widget.project!.id.toString());
                 if (formKey.currentState!.validate()) {
                   Task task = Task(
                     id: widget.task?.id,
@@ -221,7 +229,9 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     start: selectedStart,
                     department: selectedDepartment,
                     uid: authController.user!.uid,
-                    reposted: 0,
+                    reposted: widget.task == null ? 0 : widget.task!.reposted,
+                    processId: widget.process == null ? widget.task?.processId : widget.process!.id,
+                    currentStage: widget.currentStage ?? widget.task?.currentStage, 
                   );
 
                   String result;

@@ -1,3 +1,4 @@
+import 'package:flow/helpers/result_processor.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/data_controller.dart';
@@ -22,7 +23,14 @@ class TaskCard extends StatelessWidget {
     return ListenableBuilder(
         listenable: dataController,
         builder: (context, child) {
-          Task task = dataController.tasks[this.task.id]!;
+          late Task task;
+          if (this.task.projectId != null) {
+            task = dataController.projectTasks[this.task.id]!;
+          } else if (this.task.processId != null) {
+            task = dataController.processTasks[this.task.id]!;
+          } else {
+            task = dataController.departmentTasks[this.task.id]!;
+          }
           return InkWell(
             onTap: () {
               context.push(TaskViewPage.routeName, extra: task);
@@ -94,9 +102,15 @@ class TaskCard extends StatelessWidget {
                                                   child: const Text('Cancel'),
                                                 ),
                                                 TextButton(
-                                                  onPressed: () {
-                                                    dataController
-                                                        .deleteTask(task);
+                                                  onPressed: () async {
+                                                    String result =
+                                                        await dataController
+                                                            .deleteTask(task);
+                                                    resultProcessor(
+                                                        result: result,
+                                                        successMessage:
+                                                            'Deleted task',
+                                                        context: context);
                                                     Navigator.pop(context);
                                                   },
                                                   child: const Text('Delete'),

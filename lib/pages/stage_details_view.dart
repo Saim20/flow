@@ -1,3 +1,6 @@
+import 'package:flow/pages/create_task_view.dart';
+import 'package:flow/widgets/stage_task_card.dart';
+import 'package:flow/widgets/task_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/data_controller.dart';
@@ -6,7 +9,7 @@ import 'package:flow/models/process.dart';
 import 'package:flow/pages/create_client_view.dart';
 import 'package:flow/widgets/client_card.dart';
 
-class StageDetailsView extends StatelessWidget {
+class StageDetailsView extends StatefulWidget {
   const StageDetailsView({
     super.key,
     required this.process,
@@ -17,11 +20,17 @@ class StageDetailsView extends StatelessWidget {
   final Stage stage;
 
   static const String routeName = '/process';
+
+  @override
+  State<StageDetailsView> createState() => _StageDetailsViewState();
+}
+
+class _StageDetailsViewState extends State<StageDetailsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(process.name),
+        title: Text(widget.process.name),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,7 +38,7 @@ class StageDetailsView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(
                 defaultPadding, defaultPadding10, defaultPadding, 0),
-            child: Text('Stage: ${stage.name}',
+            child: Text('Stage ${widget.stage.name}',
                 style: const TextStyle(
                   fontSize: 22,
                 )),
@@ -37,7 +46,7 @@ class StageDetailsView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(
                 defaultPadding, defaultPadding10, defaultPadding, 0),
-            child: Text(stage.description,
+            child: Text(widget.stage.description,
                 style: const TextStyle(
                   fontSize: 18,
                 )),
@@ -50,8 +59,8 @@ class StageDetailsView extends StatelessWidget {
                 ElevatedButton.icon(
                   onPressed: () {
                     context.push(CreateClientView.routeName, extra: {
-                      'process': process,
-                      'stage': stage,
+                      'process': widget.process,
+                      'stage': widget.stage,
                     });
                   },
                   label: const Text('Add Client'),
@@ -60,10 +69,10 @@ class StageDetailsView extends StatelessWidget {
                 const SizedBox(width: 10),
                 ElevatedButton.icon(
                   onPressed: () {
-                    // context.push(CreateClientView.routeName, extra: {
-                    //   'process': process,
-                    //   'stage': stage,
-                    // });
+                    context.push(CreateTaskView.routeName, extra: {
+                      'process': widget.process,
+                      'currentStage': widget.stage.name,
+                    });
                   },
                   label: const Text('Add Task'),
                   icon: const Icon(Icons.add),
@@ -71,25 +80,63 @@ class StageDetailsView extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 10),
           ListenableBuilder(
-              listenable: dataController,
-              builder: (context, child) {
-                return Expanded(
-                  child: ListView.builder(
-                    itemCount: stage.getClients(dataController).length,
-                    itemBuilder: (context, index) {
+            listenable: dataController,
+            builder: (context, child) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(
+                        defaultPadding, defaultPadding10, defaultPadding, 0),
+                    child: Text(
+                      'Clients',
+                      style: TextStyle(
+                        fontSize: 22,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  ...widget.stage.getClients(dataController).map(
+                    (client) {
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(defaultPadding,
                             defaultPadding10, defaultPadding, 0),
                         child: ClientCard(
-                          client: stage.getClients(dataController)[index],
-                          process: process,
+                          client: client,
+                          process: widget.process,
                         ),
                       );
                     },
                   ),
-                );
-              }),
+                  const SizedBox(height: 10),
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(
+                        defaultPadding, defaultPadding10, defaultPadding, 0),
+                    child: Text(
+                      'Tasks',
+                      style: TextStyle(
+                        fontSize: 22,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  ...widget.stage.getTasks(dataController).map(
+                    (task) {
+                      return Padding(
+                        padding: const EdgeInsets.fromLTRB(defaultPadding,
+                            defaultPadding10, defaultPadding, 0),
+                        child: StageTaskCard(
+                          task: task,
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );

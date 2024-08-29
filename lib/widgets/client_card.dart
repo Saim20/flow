@@ -36,7 +36,6 @@ class ClientCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 20,
-                        fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 5),
@@ -44,8 +43,7 @@ class ClientCard extends StatelessWidget {
                       "Industry: ${client.industry}",
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
-                      style: const TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.w300),
+                      style: const TextStyle(fontSize: 15),
                     ),
                   ],
                 ),

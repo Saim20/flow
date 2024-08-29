@@ -53,13 +53,14 @@ class Project {
       uid: map['uid'] ?? '',
       startDate:
           map['startDate'] == null ? DateTime.now() : map['startDate'].toDate(),
-      departments:
-          map['departments'] == null ? [] : List<String>.from(map['departments']),
+      departments: map['departments'] == null
+          ? []
+          : List<String>.from(map['departments']),
     );
   }
 
   List<Task> getTasks(DataController dataController) {
-    return dataController.tasks.values
+    return dataController.projectTasks.values
         .where((task) => task.projectId == id)
         .toList();
   }

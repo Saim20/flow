@@ -25,7 +25,9 @@ class DataController with ChangeNotifier {
   AuthController? _authController;
 
   Map<String, Member> members = {};
-  Map<String, Task> tasks = {};
+  Map<String, Task> projectTasks = {};
+  Map<String, Task> departmentTasks = {};
+  Map<String, Task> processTasks = {};
   Map<String, Project> projects = {};
   Map<String, Client> clients = {};
   Map<String, Process> processes = {};
@@ -370,8 +372,20 @@ class DataController with ChangeNotifier {
           .snapshots();
       tasksStream.listen((event) async {
         if (event.docs.isNotEmpty) {
+          departmentTasks.clear();
+          projectTasks.clear();
+          processTasks.clear();
           for (var doc in event.docs) {
-            tasks[doc.id] = Task.fromMap(doc.data(), this, doc.id);
+            Task task = Task.fromMap(doc.data(), this, doc.id);
+            if (task.department != null) {
+              departmentTasks[doc.id] = task;
+            }
+            if (task.projectId != null) {
+              projectTasks[doc.id] = task;
+            }
+            if (task.processId != null) {
+              processTasks[doc.id] = task;
+            }
           }
           notifyListeners();
         }
@@ -522,7 +536,6 @@ class DataController with ChangeNotifier {
           .collection('tasks')
           .doc(task.id)
           .delete();
-      tasks.remove(task.id);
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -541,7 +554,7 @@ class DataController with ChangeNotifier {
           .delete();
       projects.remove(project.id);
       // ? Remove all tasks that belong to this project
-      for (var task in tasks.values) {
+      for (var task in projectTasks.values) {
         if (task.projectId == project.id) {
           deleteTask(task);
         }
