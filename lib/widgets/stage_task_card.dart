@@ -33,7 +33,7 @@ class StageTaskCard extends StatelessWidget {
           }
           return InkWell(
             onTap: () {
-              context.push(TaskViewPage.routeName, extra: task);
+              context.push(TaskDetailsView.routeName, extra: task);
             },
             child: SizedBox(
               width: screenWidth(context),

@@ -33,6 +33,7 @@ class DataController with ChangeNotifier {
   Map<String, Process> processes = {};
 
   List<String> departments = [];
+  List<String> designations = [];
 
   List<NameLink>? sheets;
   List<NameLink>? dataTables;
@@ -178,15 +179,22 @@ class DataController with ChangeNotifier {
 
   Future<String> getReportUrl(String name, String month) async {
     try {
-      _store.collection('reports').doc('$name-$month').get().then((value) {
+      log('getting report url for $name-$month');
+      _store
+          .collection(authController.user!.company!)
+          .doc('data')
+          .collection('reports')
+          .doc('$name-$month')
+          .get()
+          .then((value) {
         if (value.exists) {
           return value.data()!['url'];
         }
       });
-      return '';
+      return 'Not Found';
     } catch (e) {
       log(e.toString());
-      return '';
+      return 'Unknown error';
     }
   }
 
@@ -236,7 +244,7 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> uploadComments(String taskId, Comment comment) async {
+  Future<String> uploadComment(Comment comment) async {
     try {
       _store
           .collection(_authController!.user!.company!)
@@ -354,6 +362,7 @@ class DataController with ChangeNotifier {
         if (value.exists) {
           final data = value.data()!;
           departments = List.from(data['departments']);
+          designations = List.from(data['designations']);
         }
       });
       return 'success';
@@ -674,5 +683,76 @@ class DataController with ChangeNotifier {
       log(e.toString());
       return 'Failed to delete file';
     }
+  }
+
+  Future<List<Comment>> getClientComments(Client client) async {
+    try {
+      List<Comment> comments = [];
+      final commentsCollection = await _store
+          .collection(_authController!.user!.company!)
+          .doc('data')
+          .collection('comments')
+          .where('clientId', isEqualTo: client.id)
+          .get();
+      if (commentsCollection.docs.isNotEmpty) {
+        for (var doc in commentsCollection.docs) {
+          final comment = Comment.fromMap(doc.data(), this);
+          comments.add(comment);
+        }
+      }
+      return comments;
+    } catch (e) {
+      log(e.toString());
+      return [];
+    }
+  }
+
+  Future<String> updateProfile(
+      {required String name,
+      required String email,
+      required String address,
+      required String phone,
+      required String department,
+      required String designation}) async {
+    try {
+      await _store.collection('users').doc(_authController!.user!.uid).update({
+        'full_name': name,
+        'email': email,
+        'address': address,
+        'phone_number': phone,
+        'department': department,
+        'designation': designation,
+      });
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update profile';
+    }
+  }
+
+  List<Task> getAllTasksOfUser() {
+    List<Task> tasks = [];
+    for (var task in departmentTasks.values) {
+      for (var member in task.assignees) {
+        if (member.id == _authController!.user!.uid) {
+          tasks.add(task);
+        }
+      }
+    }
+    for (var task in projectTasks.values) {
+      for (var member in task.assignees) {
+        if (member.id == _authController!.user!.uid) {
+          tasks.add(task);
+        }
+      }
+    }
+    for (var task in processTasks.values) {
+      for (var member in task.assignees) {
+        if (member.id == _authController!.user!.uid) {
+          tasks.add(task);
+        }
+      }
+    }
+    return tasks;
   }
 }

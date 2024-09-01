@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 //Color colorSchemeSeed = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
 const Color darkBlue = Color.fromARGB(255, 25, 45, 70);
@@ -8,18 +9,25 @@ const Color textButtonColor = Color.fromARGB(255, 0xff, 0xab, 0x2c);
 const Color textColor = Color.fromARGB(255, 0x00, 0x25, 0x68);
 const Color iconColor = Color.fromARGB(255, 143, 143, 143);
 const Color secondarybackgroundColor = Color.fromARGB(100, 0xe3, 0xf3, 0xff);
-const Color textFieldColor = Color.fromARGB(255, 228, 243, 255);
+const Color blue1 = Color.fromARGB(255, 227, 243, 255);
+const Color blue2 = Color.fromARGB(255, 0xbf, 0xe4, 0xff);
+const Color blue3 = Color.fromARGB(255, 0x76, 0xd2, 0xff);
+const Color blue4 = Color.fromARGB(255, 0x1d, 0x65, 0xe9);
+const Color blue5 = Color.fromARGB(255, 0x08, 0x49, 0xbf);
+const Color blue6 = Color.fromARGB(255, 0x00, 0x25, 0x68);
+const Color blue7 = Color.fromARGB(255, 0x00, 0x17, 0x31);
 const Color progressColor = Color.fromARGB(255, 71, 75, 77);
 const Color vibrantBlue = Color.fromARGB(255, 0x1d, 0x65, 0xe9);
-const Color cardColor = Color.fromARGB(
-    255, 217, 217, 217); // TODO : looks trash , use textFieldColor
+const Color cardColor = Color.fromARGB(255, 248, 250, 255);
 List<Color> gradientColors = [
   const Color.fromARGB(255, 0x0b, 0x1d, 0x33),
   const Color.fromARGB(255, 0x00, 0x23, 0x66),
 ];
 
+ColorScheme colorScheme = ColorScheme.fromSeed(seedColor: colorSchemeSeed);
+
 InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
-  fillColor: textFieldColor,
+  fillColor: blue1,
   filled: true,
   hintStyle: const TextStyle(color: textColor),
   floatingLabelStyle: TextStyle(
@@ -67,17 +75,25 @@ BottomNavigationBarThemeData bottomNavigationBarTheme =
 );
 
 CardTheme cardTheme = const CardTheme(
-  elevation: 0,
+  elevation: 5,
   color: cardColor,
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(15)),
+    side: BorderSide(
+      color: Colors.grey,
+      width: 0.5,
+    ),
+  ),
 );
 
-ProgressIndicatorThemeData progressIndicatorTheme = const ProgressIndicatorThemeData(
+ProgressIndicatorThemeData progressIndicatorTheme =
+    const ProgressIndicatorThemeData(
   color: progressColor,
 );
 
 ThemeData lightTheme = ThemeData(
   useMaterial3: true,
-  colorSchemeSeed: colorSchemeSeed,
+  colorScheme: colorScheme,
   brightness: Brightness.light,
   fontFamily: 'Inter',
   inputDecorationTheme: inputDecorationTheme,

@@ -33,7 +33,7 @@ class TaskCard extends StatelessWidget {
           }
           return InkWell(
             onTap: () {
-              context.push(TaskViewPage.routeName, extra: task);
+              context.push(TaskDetailsView.routeName, extra: task);
             },
             child: SizedBox(
               width: isWideScreen(context) ? 430 : screenWidth(context),
@@ -58,7 +58,21 @@ class TaskCard extends StatelessWidget {
                           Row(
                             children: [
                               LoadingIconButton(
-                                onPressed: () {
+                                onPressed: () async {
+                                  task.isssueRaised = !task.isssueRaised;
+                                  dataController.updateTask(task);
+                                },
+                                icon: Icon(
+                                  task.isssueRaised
+                                      ? Icons.info
+                                      : Icons.info_outline,
+                                  color: task.isssueRaised
+                                      ? Colors.red
+                                      : Colors.grey[600],
+                                ),
+                              ),
+                              LoadingIconButton(
+                                onPressed: () async {
                                   task.completed = !task.completed;
                                   dataController.updateTask(task);
                                 },
@@ -71,7 +85,6 @@ class TaskCard extends StatelessWidget {
                               ),
                               // ? Popup menu
                               PopupMenuButton(
-                                color: Colors.grey[600],
                                 itemBuilder: (context) {
                                   return const [
                                     PopupMenuItem(

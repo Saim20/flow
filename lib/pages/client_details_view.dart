@@ -4,6 +4,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/client.dart';
+import 'package:flow/models/comment.dart';
+import 'package:flow/models/member.dart';
+import 'package:flow/widgets/comment_card.dart';
+import 'package:flow/services/auth_controller.dart';
 import 'package:flow/services/data_controller.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flow/widgets/text_field_button.dart';
@@ -27,6 +31,9 @@ class _ClientDetailsViewState extends State<ClientDetailsView> {
   Uint8List? file;
 
   TextEditingController nameController = TextEditingController();
+  TextEditingController commentController = TextEditingController();
+
+  GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -177,6 +184,74 @@ class _ClientDetailsViewState extends State<ClientDetailsView> {
                 );
               },
             ),
+            const SizedBox(height: 10),
+            // Add comment
+            Form(
+              key: formKey,
+              child: Column(
+                children: [
+                  TextFormField(
+                    controller: commentController,
+                    maxLines: 3,
+                    decoration: InputDecoration(
+                      hintText: 'Add Comment',
+                      suffix: IconButton(
+                        onPressed: () async {
+                          if (formKey.currentState!.validate()) {
+                            Comment comment = Comment(
+                              commenter: Member(
+                                id: authController.user!.uid,
+                                name: authController.user!.fullname,
+                                email: authController.user!.email,
+                              ),
+                              comment: commentController.text,
+                              time: DateTime.now(),
+                              clientId: widget.client.id,
+                            );
+
+                            String result =
+                                await dataController.uploadComment(comment);
+
+                            resultProcessor(
+                              result: result,
+                              successMessage: 'Comment Added',
+                              context: context,
+                            );
+
+                            commentController.clear();
+                          }
+                        },
+                        icon: const Icon(Icons.send),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return 'Comment cannot be empty';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 20),
+                ],
+              ),
+            ),
+            FutureBuilder(
+              future: dataController.getClientComments(widget.client),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (snapshot.hasError) {
+                  return Text('Error: ${snapshot.error}');
+                }
+                return Column(
+                  children: [
+                    for (var comment in snapshot.data as List<Comment>)
+                      CommentCard(comment: comment),
+                  ],
+                );
+              },
+            )
           ],
         ),
       ),

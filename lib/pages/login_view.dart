@@ -179,7 +179,6 @@ class _LoginViewState extends State<LoginView> {
                                 onPressed: () {
                                   context.go(SignUpView.routeName);
                                 },
-                                // TODO convince to remove this shit
                                 style: ButtonStyle(
                                   foregroundColor: MaterialStateProperty.all(
                                     textButtonColor,

@@ -141,7 +141,7 @@ class TaskDetailsCard extends StatelessWidget {
                   ElevatedButton(
                     onPressed: () {
                       GoRouter.of(context)
-                          .push(TaskViewPage.routeName, extra: taskName);
+                          .push(TaskDetailsView.routeName, extra: taskName);
                     },
                     style: customElevatedButtonStyle.copyWith(
                       minimumSize:
@@ -161,7 +161,7 @@ class TaskDetailsCard extends StatelessWidget {
                   ElevatedButton(
                     onPressed: () {
                       GoRouter.of(context)
-                          .push(TaskViewPage.routeName, extra: taskName);
+                          .push(TaskDetailsView.routeName, extra: taskName);
                     },
                     style: customElevatedButtonStyle.copyWith(
                       minimumSize:
@@ -181,7 +181,7 @@ class TaskDetailsCard extends StatelessWidget {
                   ElevatedButton(
                     onPressed: () {
                       GoRouter.of(context)
-                          .push(TaskViewPage.routeName, extra: taskName);
+                          .push(TaskDetailsView.routeName, extra: taskName);
                     },
                     style: customElevatedButtonStyle.copyWith(
                       minimumSize:

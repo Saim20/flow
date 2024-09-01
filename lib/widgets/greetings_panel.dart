@@ -3,6 +3,7 @@ import 'package:flow/services/auth_controller.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/pages/profile_view.dart';
 import 'package:flow/widgets/logo_white.dart';
+import 'package:go_router/go_router.dart';
 
 class GreetingsPanel extends StatelessWidget {
   const GreetingsPanel({
@@ -40,7 +41,7 @@ class GreetingsPanel extends StatelessWidget {
                     backgroundImage: authController.user!.profilePicture,
                   ),
                   onPressed: () {
-                    Navigator.of(context).pushNamed(ProfileView.routeName);
+                    context.push(ProfileView.routeName);
                   },
                 ),
                 const SizedBox(width: 10),

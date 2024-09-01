@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth_controller.dart';
 import 'package:flow/services/data_controller.dart';
-import 'package:flow/helpers/colors.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/process.dart';
@@ -248,7 +247,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                   return SizedBox(
                     width: 430,
                     child: Card(
-                      color: textFieldColor,
+                      color: blue1,
                       child: Padding(
                         padding: const EdgeInsets.all(20),
                         child: Column(

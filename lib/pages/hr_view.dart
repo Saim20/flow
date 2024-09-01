@@ -1,3 +1,5 @@
+import 'package:flow/helpers/styles.dart';
+import 'package:flow/pages/client_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
 import 'package:flow/services/data_controller.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +21,7 @@ class _HrViewState extends State<HrView> {
         listenable: dataController,
         builder: (context, child) {
           return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SearchAnchor(
                   builder: (BuildContext context, SearchController controller) {
@@ -55,30 +58,68 @@ class _HrViewState extends State<HrView> {
                       },
                     ));
               }),
-              const SizedBox(height: 16.0),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: dataController.members.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    final member =
-                        dataController.members.values.elementAt(index);
-                    return ListTile(
-                      leading: CircleAvatar(
-                        foregroundImage: NetworkImage(member
-                                .profilePictureUrl ??
-                            'https://cdn-icons-png.flaticon.com/512/9187/9187604.png'),
-                      ),
-                      title: Text(member.name),
-                      subtitle: Text(member.email),
-                      onTap: () {
-                        context.push(
-                          EmployeeEditView.routeName,
-                          extra: member,
-                        );
-                      },
-                    );
-                  },
+              const SizedBox(height: 20.0),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+                child: Text(
+                  'Employees',
+                  style: TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
+              ),
+              const SizedBox(height: 20.0),
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: dataController.members.length,
+                itemBuilder: (BuildContext context, int index) {
+                  final member = dataController.members.values.elementAt(index);
+                  return ListTile(
+                    leading: CircleAvatar(
+                      foregroundImage: NetworkImage(member.profilePictureUrl ??
+                          'https://cdn-icons-png.flaticon.com/512/9187/9187604.png'),
+                    ),
+                    title: Text(member.name),
+                    subtitle: Text(member.email),
+                    onTap: () {
+                      context.push(
+                        EmployeeEditView.routeName,
+                        extra: member,
+                      );
+                    },
+                  );
+                },
+              ),
+              // * view all clients
+              const SizedBox(height: 20),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: defaultPadding),
+                child: Text(
+                  'Clients',
+                  style: TextStyle(
+                    fontSize: 25,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: dataController.clients.length,
+                itemBuilder: (BuildContext context, int index) {
+                  final client = dataController.clients.values.elementAt(index);
+                  return ListTile(
+                    title: Text(client.name),
+                    subtitle: Text(client.industry ?? 'No industry'),
+                    onTap: () {
+                      context.push(
+                        ClientDetailsView.routeName,
+                        extra: client,
+                      );
+                    },
+                  );
+                },
               ),
             ],
           );

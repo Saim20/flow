@@ -1,3 +1,4 @@
+import 'package:flow/pages/employee_profile_view.dart';
 import 'package:flow/pages/entries_view.dart';
 import 'package:flow/pages/hr_view.dart';
 import 'package:flow/pages/reports_view.dart';
@@ -35,6 +36,11 @@ List<PageGroup> allPages = [
     route: Setter.routeName,
   ),
   PageGroup(
+    groupName: 'Profile',
+    pages: [],
+    route: EmployeeProfileView.routeName,
+  ),
+  PageGroup(
     groupName: 'Entry',
     pages: [
       'Upturn Forms',
@@ -47,13 +53,13 @@ List<PageGroup> allPages = [
   PageGroup(
     groupName: 'Reports',
     pages: [
-      'Analyzed Tables',
+      'Tasks',
       'Reports',
     ],
     route: ReportsView.routeName,
   ),
   PageGroup(
-    groupName: 'HR',
+    groupName: 'Clients & HR',
     pages: [],
     route: HrView.routeName,
   ),

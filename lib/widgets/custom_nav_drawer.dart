@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth_controller.dart';
-import 'package:flow/helpers/responsiveness.dart';
-import 'package:flow/pages/pro.dart';
 import 'package:flow/data/theme.dart';
 import 'package:flow/widgets/logo_white.dart';
 import '../services/data.dart';

@@ -10,6 +10,9 @@ class UpUser {
   Map<Features, bool>? features;
   String? company;
   String? phoneNumber;
+  String? address;
+  String? department;
+  String? designation;
   ImageProvider profilePicture;
 
   UpUser({
@@ -21,6 +24,9 @@ class UpUser {
     this.features,
     this.company,
     this.phoneNumber,
+    this.address,
+    this.department,
+    this.designation,
   });
 
   factory UpUser.fromMap(Map<String, dynamic> map, String uid) {
@@ -46,6 +52,9 @@ class UpUser {
                 map['profile_picture_url'],
               ) as ImageProvider,
         features: features,
+        address: map['address'],
+        department: map['department'],
+        designation: map['designation'],  
       );
     } catch (e) {
       rethrow;

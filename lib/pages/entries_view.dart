@@ -1,3 +1,4 @@
+import 'package:flow/pages/create_task_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/pages/create_process_view.dart';
@@ -64,7 +65,7 @@ class _EntriesViewState extends State<EntriesView> {
           const SizedBox(height: 20),
           SizedBox(
             width: 400,
-            height: 120,
+            height: 170,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -88,6 +89,17 @@ class _EntriesViewState extends State<EntriesView> {
                     },
                     icon: const Icon(Icons.add),
                     label: const Text('Add Process'),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: defaultPadding, vertical: 10),
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      context.push(CreateTaskView.routeName);
+                    },
+                    icon: const Icon(Icons.add),
+                    label: const Text('Add Task'),
                   ),
                 ),
               ],

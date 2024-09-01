@@ -23,12 +23,9 @@ class _ReportsViewState extends State<ReportsView> {
   String selectedReport = 'Income Statement';
 
   List<String> analyzedTables = [
-    'Raw Materials Inventory',
-    'Finished Goods Inventory',
-    'Receivables Balance (Client-wise)',
-    'Client wise Sales',
-    'Region wise Sales',
-    'Product wise Sales',
+    'Ongoing tasks',
+    'Completed tasks',
+    'Tasks with issues',
   ];
 
   List<String> reports = [
@@ -71,7 +68,7 @@ class _ReportsViewState extends State<ReportsView> {
         ),
         const Padding(
           padding: EdgeInsets.only(top: 10),
-          child: SectionHeader(title: 'Analyzed Tables'),
+          child: SectionHeader(title: 'Tasks'),
         ),
         ...analyzedTables.map(
           (e) => Padding(

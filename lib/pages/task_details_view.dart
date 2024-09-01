@@ -1,3 +1,7 @@
+import 'package:flow/helpers/result_processor.dart';
+import 'package:flow/services/auth_controller.dart';
+import 'package:flow/services/data_controller.dart';
+import 'package:flow/widgets/comment_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/styles.dart';
@@ -8,8 +12,8 @@ import 'package:flow/data/theme.dart';
 
 enum Status { notStarted, inProgress, completed }
 
-class TaskViewPage extends StatelessWidget {
-  const TaskViewPage({
+class TaskDetailsView extends StatefulWidget {
+  const TaskDetailsView({
     super.key,
     required this.task,
   });
@@ -17,6 +21,20 @@ class TaskViewPage extends StatelessWidget {
   final Task task;
 
   static const String routeName = '/task_details';
+
+  @override
+  State<TaskDetailsView> createState() => _TaskDetailsViewState();
+}
+
+class _TaskDetailsViewState extends State<TaskDetailsView> {
+  TextEditingController commentController = TextEditingController();
+
+  GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +53,7 @@ class TaskViewPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        task.name,
+                        widget.task.name,
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 20,
@@ -56,7 +74,9 @@ class TaskViewPage extends StatelessWidget {
                             height: 20,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: task.completed ? Colors.green : Colors.red,
+                              color: widget.task.completed
+                                  ? Colors.green
+                                  : Colors.red,
                             ),
                           ),
                         ],
@@ -65,72 +85,93 @@ class TaskViewPage extends StatelessWidget {
                   ),
                 ),
                 TaskDetailsCard(
-                  task: task,
+                  task: widget.task,
                 ),
-                const SizedBox(height: 20),
-                CommentCard(
-                  comment: Comment(
-                    commenter: Member(
-                      name: 'Ashraful Islam',
-                      email: 'saim.29@outlook.com',
-                      id: '',
+                const SizedBox(height: 10),
+                Card(
+                  color: blue1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(20.0),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        children: [
+                          TextFormField(
+                            controller: commentController,
+                            maxLines: 3,
+                            decoration: InputDecoration(
+                              hintText: 'Add a comment',
+                              fillColor: Colors.white,
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(20),
+                                borderSide: BorderSide.none,
+                              ),
+                              suffixIcon: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: IconButton(
+                                  icon: const Icon(Icons.send),
+                                  onPressed: () async {
+                                    if (_formKey.currentState!.validate()) {
+                                      Comment comment = Comment(
+                                        commenter: Member(
+                                          id: authController.user!.uid,
+                                          name: authController.user!.fullname,
+                                          email: authController.user!.email,
+                                        ),
+                                        comment: commentController.text,
+                                        time: DateTime.now(),
+                                        taskId: widget.task.id!,
+                                      );
+                                      String result =
+                                          await dataController.uploadComment(
+                                        comment,
+                                      );
+                                      resultProcessor(
+                                        result: result,
+                                        successMessage: 'Comment posted',
+                                        context: context,
+                                      );
+                                      commentController.clear();
+                                    }
+                                  },
+                                ),
+                              ),
+                            ),
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Please enter a comment';
+                              }
+                              return null;
+                            },
+                          ),
+                        ],
+                      ),
                     ),
-                    taskId: '',
-                    comment: 'This is a comment',
-                    time: DateTime.now(),
                   ),
                 ),
+                const SizedBox(height: 10),
+                FutureBuilder(
+                  future: dataController.getTaskComments(widget.task),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    if (snapshot.hasError) {
+                      return const Center(child: Text('An error occurred'));
+                    }
+                    List<Comment> comments = snapshot.data as List<Comment>;
+                    return Column(
+                      children: comments
+                          .map((comment) => CommentCard(comment: comment))
+                          .toList(),
+                    );
+                  },
+                ),
+                const SizedBox(height: 20),
               ],
             ),
           ),
         ));
-  }
-}
-
-class CommentCard extends StatelessWidget {
-  const CommentCard({super.key, required this.comment});
-  final Comment comment;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      color: const Color.fromARGB(255, 217, 217, 217),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              UserHandle(member: comment.commenter),
-              const SizedBox(width: 10),
-              Text(dateTimeToFormattedString(comment.time)),
-            ]),
-            const SizedBox(height: 10),
-            Container(
-              height: 100,
-              width: double.infinity,
-              margin: const EdgeInsets.only(top: 10),
-              decoration: BoxDecoration(
-                border: Border.all(
-                    color: Colors.grey.shade800,
-                    width: 2,
-                    style: BorderStyle.solid),
-                borderRadius: BorderRadius.circular(15),
-              ), //a rounded rectangle border only
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: SingleChildScrollView(
-                  child: Text(
-                    comment.comment,
-                    textAlign: TextAlign.left,
-                  ),
-                ),
-              ),
-            )
-          ],
-        ),
-      ),
-    );
   }
 }
 
@@ -142,7 +183,7 @@ class TaskDetailsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: textFieldColor,
+      color: blue1,
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

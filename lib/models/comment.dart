@@ -3,17 +3,19 @@ import 'package:flow/models/member.dart';
 
 class Comment {
   Member commenter;
-  String taskId;
   String comment;
   bool starred;
   DateTime time;
+  String? taskId;
+  String? clientId;
 
   Comment({
     required this.commenter,
     required this.comment,
     required this.time,
-    required this.taskId,
     this.starred = false,
+    this.taskId,
+    this.clientId,
   });
 
   Map<String, dynamic> toMap() {
@@ -23,6 +25,7 @@ class Comment {
       'taskId': taskId,
       'time': time,
       'starred': starred,
+      'clientId': clientId,
     };
   }
 
@@ -38,6 +41,7 @@ class Comment {
       time: map['time'].toDate(),
       taskId: map['taskId'],
       starred: map['starred'],
+      clientId: map['clientId'],
     );
   }
 }

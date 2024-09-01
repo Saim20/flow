@@ -1,3 +1,6 @@
+import 'package:flow/data/theme.dart';
+import 'package:flow/pages/client_details_view.dart';
+import 'package:flow/pages/task_details_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/data_controller.dart';
@@ -13,31 +16,38 @@ class StageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(top: 10, right: 5),
       child: SizedBox(
         width: 430,
         height: 320,
         child: Column(
           children: [
-            SizedBox(
-              width: 430,
-              height: 70,
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.only(left: 20),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        stage.name,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.start,
-                        style: const TextStyle(
-                          fontSize: 19,
+            InkWell(
+              onTap: () {
+                context.push(StageDetailsView.routeName,
+                    extra: {'process': process, 'stage': stage});
+              },
+              child: SizedBox(
+                width: 430,
+                height: 70,
+                child: Card(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 20),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          stage.name,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.start,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 19,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -49,26 +59,25 @@ class StageCard extends StatelessWidget {
               width: 430,
               height: 240,
               child: Card(
-                color: Theme.of(context).colorScheme.secondary,
-                child: InkWell(
-                  onTap: () {
-                    context.push(StageDetailsView.routeName,
-                        extra: {'process': process, 'stage': stage});
-                  },
-                  child: ListView(
-                    children: [
-                      const SizedBox(
-                        height: 8,
-                      ),
-                      ...stage.getClients(dataController).map(
-                            (project) => Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 8),
+                child: ListView(
+                  children: [
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    ...stage.getClients(dataController).map(
+                          (client) => Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: InkWell(
+                              onTap: () {
+                                context.push(ClientDetailsView.routeName,
+                                    extra: client);
+                              },
                               child: Card(
+                                color: blue1,
                                 child: Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Text(
-                                    project.name,
+                                    client.name,
                                     style: const TextStyle(
                                       fontSize: 15,
                                     ),
@@ -77,11 +86,35 @@ class StageCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                      const SizedBox(
-                        height: 8,
-                      ),
-                    ],
-                  ),
+                        ),
+                    ...stage.getTasks(dataController).map(
+                          (task) => Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: InkWell(
+                              onTap: () {
+                                context.push(TaskDetailsView.routeName,
+                                    extra: task);
+                              },
+                              child: Card(
+                                color: blue6,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text(
+                                    task.name,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                  ],
                 ),
               ),
             ),

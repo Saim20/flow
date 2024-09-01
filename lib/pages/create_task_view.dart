@@ -230,8 +230,11 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     department: selectedDepartment,
                     uid: authController.user!.uid,
                     reposted: widget.task == null ? 0 : widget.task!.reposted,
-                    processId: widget.process == null ? widget.task?.processId : widget.process!.id,
-                    currentStage: widget.currentStage ?? widget.task?.currentStage, 
+                    processId: widget.process == null
+                        ? widget.task?.processId
+                        : widget.process!.id,
+                    currentStage:
+                        widget.currentStage ?? widget.task?.currentStage,
                   );
 
                   String result;

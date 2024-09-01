@@ -1,3 +1,4 @@
+import 'package:flow/helpers/responsiveness.dart';
 import 'package:flutter/material.dart';
 
 class LoadingScreen extends StatelessWidget {
@@ -10,7 +11,9 @@ class LoadingScreen extends StatelessWidget {
     return Scaffold(
       body: LayoutBuilder(builder: (context, constraints) {
         return Image(
-          image: const AssetImage(
+          image: AssetImage(
+            isWideScreen(context)?
+            'assets/images/loading_wide.png':
             'assets/images/loading.png',
           ),
           fit: BoxFit.cover,

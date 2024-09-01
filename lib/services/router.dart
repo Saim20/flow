@@ -1,6 +1,7 @@
 import 'package:flow/models/member.dart';
 import 'package:flow/pages/client_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
+import 'package:flow/pages/employee_profile_view.dart';
 import 'package:flow/pages/hr_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -91,9 +92,9 @@ class AppRouter {
               ),
             ),
             GoRoute(
-              path: TaskViewPage.routeName,
+              path: TaskDetailsView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
-                child: TaskViewPage(
+                child: TaskDetailsView(
                   task: state.extra as Task,
                 ),
               ),
@@ -163,6 +164,12 @@ class AppRouter {
                 child: EmployeeEditView(
                   member: state.extra as Member,
                 ),
+              ),
+            ),
+            GoRoute(
+              path: EmployeeProfileView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: EmployeeProfileView(),
               ),
             ),
             GoRoute(

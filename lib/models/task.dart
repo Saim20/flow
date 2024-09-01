@@ -12,6 +12,7 @@ class Task {
   String? milestone; // project Text
   String? department; // optional
   bool completed;
+  bool isssueRaised;
   List<Member> assignees;
   Priority priority;
   DateTime deadline;
@@ -36,6 +37,7 @@ class Task {
     this.department,
     this.processId,
     this.currentStage,
+    this.isssueRaised = false,
   });
 
   Map<String, dynamic> toMap() {
@@ -55,6 +57,7 @@ class Task {
       'reposted': reposted,
       'processId': processId,
       'currentStage': currentStage,
+      'isssueRaised': isssueRaised,
     };
   }
 
@@ -78,6 +81,7 @@ class Task {
       milestone: map['milestone'],
       processId: map['processId'],
       currentStage: map['currentStage'],
+      isssueRaised: map['isssueRaised'] ?? false,
     );
   }
 }
