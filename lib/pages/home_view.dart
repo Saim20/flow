@@ -1,7 +1,7 @@
+import 'package:flow/widgets/news_and_reminder.dart';
+import 'package:flow/widgets/tasks_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/services/auth_controller.dart';
-import 'package:flow/helpers/styles.dart';
-import 'package:flow/widgets/news.dart';
 import 'package:flow/widgets/scheduler.dart';
 import 'package:flow/widgets/section_header.dart';
 
@@ -27,30 +27,16 @@ class _HomeViewState extends State<HomeView> {
     return Scaffold(
       body: ListView(
         children: const [
-          Padding(
-            padding: EdgeInsets.only(right: defaultPadding),
-            child: Row(
-              children: [
-                SectionHeader(title: 'News & Reminders'),
-                Spacer(),
-                //TODO: Add News if manager
-                // NewsEditButtons()
-              ],
-            ),
-          ),
+          SectionHeader(title: 'News & Reminders'),
           SizedBox(height: 10),
-
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: defaultPadding),
-            child: NewsAndRemindersSection(),
-          ),
-          //News & Reminder end
+          NewsAndRemindersSection(),
+          SectionHeader(title: 'Tasks Overview'),
           SizedBox(height: 20),
-          // Project Scheduler
+          TasksOverview(),
+          SizedBox(height: 20),
           SectionHeader(title: 'Processs Scheduler'),
           SizedBox(height: 10),
           Scheduler(),
-          // Project Scheduler end
         ],
       ),
     );

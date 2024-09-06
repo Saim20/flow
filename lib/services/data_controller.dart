@@ -26,8 +26,8 @@ class DataController with ChangeNotifier {
 
   Map<String, Member> members = {};
   Map<String, Task> projectTasks = {};
-  Map<String, Task> departmentTasks = {};
   Map<String, Task> processTasks = {};
+  Map<String, Task> departmentTasks = {};
   Map<String, Project> projects = {};
   Map<String, Client> clients = {};
   Map<String, Process> processes = {};
@@ -754,5 +754,38 @@ class DataController with ChangeNotifier {
       }
     }
     return tasks;
+  }
+
+  List<Task> getAllOngoingTasks() {
+    List<Task> allTasks = getAllTasksOfUser();
+    List<Task> ongoingTasks = [];
+    for (var task in allTasks) {
+      if (task.completed == false) {
+        ongoingTasks.add(task);
+      }
+    }
+    return ongoingTasks;
+  }
+
+  List<Task> getAllCompletedTasks() {
+    List<Task> allTasks = getAllTasksOfUser();
+    List<Task> completedTasks = [];
+    for (var task in allTasks) {
+      if (task.completed == true) {
+        completedTasks.add(task);
+      }
+    }
+    return completedTasks;
+  }
+
+  List<Task> getAllTasksWithIssues() {
+    List<Task> allTasks = getAllTasksOfUser();
+    List<Task> tasksWithIssues = [];
+    for (var task in allTasks) {
+      if (task.isssueRaised == true) {
+        tasksWithIssues.add(task);
+      }
+    }
+    return tasksWithIssues;
   }
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flow/helpers/responsiveness.dart';
-import 'package:flow/data/theme.dart';
 
 class ResponsiveCard extends StatelessWidget {
   const ResponsiveCard({
@@ -15,7 +14,7 @@ class ResponsiveCard extends StatelessWidget {
     return isWideScreen(context)
         ? Center(
             child: Card(
-              color: secondarybackgroundColor,
+              // color: secondarybackgroundColor,
               child: Padding(
                 padding: const EdgeInsets.all(40.0),
                 child: SizedBox(
