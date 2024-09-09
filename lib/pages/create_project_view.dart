@@ -49,7 +49,9 @@ class _CreateProjectViewState extends State<CreateProjectView> {
       selectedDepartments = widget.project!.departments;
       selectedLead = widget.project!.lead;
       selectedEmployees = widget.project!.employees;
-      selectedEmployees.add(selectedLead!);
+      if (selectedLead != null) {
+        selectedEmployees.add(selectedLead!);
+      }
       milestones = widget.project!.milestones;
 
       allDepartments.removeWhere((element) {
