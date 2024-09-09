@@ -13,5 +13,9 @@ bool isDarkMode(BuildContext context) {
 }
 
 bool isWideScreen(BuildContext context) {
-  return MediaQuery.of(context).size.width > 800;
+  return MediaQuery.of(context).size.width > 1000;
+}
+
+bool isWideScreenV2(BuildContext context) {
+  return MediaQuery.of(context).size.width > 1400;
 }

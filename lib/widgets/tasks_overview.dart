@@ -1,3 +1,4 @@
+import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/task.dart';
@@ -21,7 +22,7 @@ class _TasksOverviewState extends State<TasksOverview> {
             TaskColumn(
               title: 'Tasks Not Started',
               color: Colors.grey,
-              tasks: dataController.getAllOngoingTasks(),
+              tasks: dataController.getAllNotStartedTasks(),
             ),
             TaskColumn(
               title: 'Ongoing Tasks',
@@ -41,7 +42,7 @@ class _TasksOverviewState extends State<TasksOverview> {
           ];
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-            child: isWideScreen(context)
+            child: isWideScreenV2(context)
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,38 +76,70 @@ class TaskColumn extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Card(
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: const BorderSide(width: 0, color: Colors.transparent),
+            ),
+            color: Colors.grey[300],
             child: Padding(
-              padding: const EdgeInsets.all(10.0),
-              child: Row(
-                children: [
-                  Container(
-                    height: 30,
-                    width: 30,
-                    decoration: BoxDecoration(
-                      color: color,
-                      shape: BoxShape.circle,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+              child: SizedBox(
+                width: isWideScreenV2(context)
+                    ? ((screenWidth(context) - 460) / 4) - 40
+                    : screenWidth(context),
+                child: Row(
+                  children: [
+                    Container(
+                      height: 30,
+                      width: 30,
+                      decoration: BoxDecoration(
+                        color: color,
+                        shape: BoxShape.circle,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 5),
-                  Text(
-                    title,
-                    style: const TextStyle(fontSize: 20),
-                  ),
-                ],
+                    const SizedBox(width: 5),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                          fontSize: 20, fontWeight: FontWeight.w500),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-          const SizedBox(height: 10),
           ...tasks.map((task) {
-            return Card(
-              child: SizedBox(
-                width: isWideScreen(context)
-                    ? (screenWidth(context) - 500) / 3
-                    : screenWidth(context),
-                child: Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Text(
-                    task.name,
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
+              child: Card(
+                color: blue2,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: SizedBox(
+                  width: isWideScreenV2(context)
+                      ? (screenWidth(context) - 460) / 4
+                      : screenWidth(context),
+                  height: 80,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          task.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

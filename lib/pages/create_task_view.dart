@@ -212,11 +212,22 @@ class _CreateTaskViewState extends State<CreateTaskView> {
               selectedChoices: selectedAssignees,
               text: "Select Assignees",
             ),
+            const SizedBox(height: 10),
+            // ! Error text for no employees selected
+            if (selectedAssignees.isEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                child: Text(
+                  'Please select at least one employee',
+                  style: TextStyle(fontSize: 12, color: Colors.red[800]),
+                ),
+              ),
             const SizedBox(height: 30),
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
-                if (formKey.currentState!.validate()) {
+                if (formKey.currentState!.validate() &&
+                    selectedAssignees.isNotEmpty) {
                   Task task = Task(
                     id: widget.task?.id,
                     name: nameController.text.trim(),
@@ -224,7 +235,9 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     assignees: selectedAssignees,
                     deadline: selectedDeadline,
                     milestone: selectedMilestone,
-                    projectId: widget.project?.id,
+                    projectId: widget.project == null
+                        ? widget.task?.projectId
+                        : widget.project!.id,
                     priority: selectedPriority,
                     start: selectedStart,
                     department: selectedDepartment,

@@ -71,14 +71,14 @@ Color fromName(String name) {
 
 Color getTaskStatusColor(Task task) {
   if (task.status == 'Not Started') {
-    return Colors.grey;
+    return Colors.grey[200]!;
   } else if (task.status == 'Ongoing') {
-    return Colors.blue[300]!;
+    return Colors.blue[200]!;
   } else if (task.status == 'Completed') {
-    return Colors.green[300]!;
+    return Colors.green[200]!;
   } else if (task.status == 'Issue Raised') {
-    return Colors.red[300]!;
+    return Colors.red[200]!;
   } else {
-    return Colors.purple[300]!;
+    return Colors.purple[200]!;
   }
 }

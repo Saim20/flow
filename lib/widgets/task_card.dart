@@ -51,6 +51,8 @@ class TaskCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               task.name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 fontSize: 16,
                               ),
@@ -82,7 +84,9 @@ class TaskCard extends StatelessWidget {
                                   dataController.updateTask(task);
                                 },
                                 icon: Icon(
-                                  task.status == 'Completed' ? Icons.cancel : Icons.check,
+                                  task.status == 'Completed'
+                                      ? Icons.cancel
+                                      : Icons.check,
                                   color: task.status == 'Completed'
                                       ? Colors.grey[600]
                                       : Colors.green,
@@ -139,7 +143,9 @@ class TaskCard extends StatelessWidget {
                                       break;
                                     case 'edit':
                                       context.push(CreateTaskView.routeName,
-                                          extra: {'task': task});
+                                          extra: {
+                                            'task': task,
+                                          });
                                       break;
                                   }
                                 },

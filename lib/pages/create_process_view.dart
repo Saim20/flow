@@ -31,6 +31,8 @@ class _CreateProcessViewState extends State<CreateProcessView> {
   late List<String> allDepartments;
   String? selectedDepartment;
 
+  List<Map<String, dynamic>> stageTracker = [];
+
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
@@ -41,7 +43,9 @@ class _CreateProcessViewState extends State<CreateProcessView> {
       nameController.text = widget.process!.name;
       descriptionController.text = widget.process!.description;
       selectedDepartments = widget.process!.departments;
+      int counter = 0;
       for (var stage in widget.process!.stages) {
+        stageTracker[counter++] = {'name': stage.name, 'changed': false};
         stageNameControllers.add(TextEditingController(text: stage.name));
         stageDescriptionControllers
             .add(TextEditingController(text: stage.description));
@@ -195,6 +199,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                               stageNameControllers.add(TextEditingController());
                               stageDescriptionControllers
                                   .add(TextEditingController());
+                              stageTracker.add({'name': '', 'changed': false});
                             });
                           },
                           icon: const Icon(Icons.add),
@@ -264,6 +269,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                                       stageNameControllers.removeAt(index);
                                       stageDescriptionControllers
                                           .removeAt(index);
+                                      stageTracker.removeAt(index);
                                     });
                                   },
                                   icon: const Icon(Icons.delete),
@@ -273,6 +279,13 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                             const SizedBox(width: 10),
                             TextFormField(
                               controller: stageNameControllers[index],
+                              onChanged: (value) {
+                                stageTracker[index]['newName'] = value;
+                                if (stageTracker[index]['name'] !=
+                                    stageTracker[index]['newName']) {
+                                  stageTracker[index]['changed'] = true;
+                                }
+                              },
                               keyboardType: TextInputType.text,
                               validator: (value) {
                                 if (value!.isEmpty) {
@@ -351,7 +364,8 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                       context.pop();
                     }
                   } else {
-                    result = await dataController.updateProcess(process);
+                    result = await dataController.updateProcess(
+                        process: process, tracker: stageTracker);
                     resultProcessor(
                       result: result,
                       successMessage: 'Successfully updated Process',

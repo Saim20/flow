@@ -8,7 +8,6 @@ import 'package:flow/models/client.dart';
 import 'package:flow/models/comment.dart';
 import 'package:flow/models/daily_account.dart';
 import 'package:flow/models/member.dart';
-import 'package:flow/models/name_link.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/models/project.dart';
 import 'package:flow/models/task.dart';
@@ -35,18 +34,15 @@ class DataController with ChangeNotifier {
   List<String> departments = [];
   List<String> designations = [];
 
-  List<NameLink>? sheets;
-  List<NameLink>? dataTables;
+  DocumentReference<Map<String, dynamic>>? companyDoc;
 
   setAuthController(AuthController authController) {
     _authController = authController;
   }
 
   companyPostLogin() {
-    final companyDataPath =
-        _store.collection(_authController!.user!.company!).doc('data');
-    getSheets(companyDataPath);
-    getTables(companyDataPath);
+    companyDoc =
+        _store.collection('companies').doc(_authController!.user!.company!);
     initializeCompanyData();
     retrieveCompanyTasks();
     retrieveCompanyProjects();
@@ -135,58 +131,13 @@ class DataController with ChangeNotifier {
     }
   }
 
-  getSheets(DocumentReference<Map<String, dynamic>> companyDataPath) async {
-    if (sheets == null) {
-      sheets = [];
-      try {
-        companyDataPath.collection('sheets').get().then((value) {
-          if (value.docs.isNotEmpty) {
-            for (var doc in value.docs) {
-              sheets!.add(NameLink(
-                name: doc.data()['name'],
-                url: doc.data()['url'],
-              ));
-            }
-          }
-        });
-      } catch (e) {
-        log(e.toString());
-        rethrow;
-      }
-    }
-  }
-
-  getTables(DocumentReference<Map<String, dynamic>> companyDataPath) async {
-    if (dataTables == null) {
-      dataTables = [];
-      try {
-        companyDataPath.collection('tables').get().then((value) {
-          if (value.docs.isNotEmpty) {
-            for (var doc in value.docs) {
-              dataTables!.add(NameLink(
-                name: doc.data()['name'],
-                url: doc.data()['url'],
-              ));
-            }
-          }
-        });
-      } catch (e) {
-        log(e.toString());
-        rethrow;
-      }
-    }
-  }
-
-  Future<String> getReportUrl(String name, String month) async {
+  Future<String> getReportUrl(
+    String name,
+    String month,
+  ) async {
     try {
       log('getting report url for $name-$month');
-      _store
-          .collection(authController.user!.company!)
-          .doc('data')
-          .collection('reports')
-          .doc('$name-$month')
-          .get()
-          .then((value) {
+      companyDoc!.collection('reports').doc('$name-$month').get().then((value) {
         if (value.exists) {
           return value.data()!['url'];
         }
@@ -200,11 +151,8 @@ class DataController with ChangeNotifier {
 
   Future<String> uploadProcess(Process process) async {
     try {
-      final doc = await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('processes')
-          .add(process.toMap());
+      final doc =
+          await companyDoc!.collection('processes').add(process.toMap());
       notifyListeners();
       return doc.id;
     } catch (e) {
@@ -216,11 +164,7 @@ class DataController with ChangeNotifier {
   Future<String> uploadProject(Project project) async {
     try {
       log('uploading project ${project.name}');
-      final doc = await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('projects')
-          .add(project.toMap());
+      final doc = await companyDoc!.collection('projects').add(project.toMap());
       notifyListeners();
       return doc.id;
     } catch (e) {
@@ -231,11 +175,7 @@ class DataController with ChangeNotifier {
 
   Future<String> uploadTask(Task task) async {
     try {
-      final doc = await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('tasks')
-          .add(task.toMap());
+      final doc = await companyDoc!.collection('tasks').add(task.toMap());
       notifyListeners();
       return doc.id;
     } catch (e) {
@@ -246,11 +186,7 @@ class DataController with ChangeNotifier {
 
   Future<String> uploadComment(Comment comment) async {
     try {
-      _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('comments')
-          .add(comment.toMap());
+      companyDoc!.collection('comments').add(comment.toMap());
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -280,9 +216,7 @@ class DataController with ChangeNotifier {
   Future<List<Comment>> getTaskComments(Task task) async {
     try {
       List<Comment> comments = [];
-      final commentsCollection = await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
+      final commentsCollection = await companyDoc!
           .collection('comments')
           .where('taskId', isEqualTo: task.id)
           .get();
@@ -307,7 +241,6 @@ class DataController with ChangeNotifier {
           ? null
           : DateTime.parse(prefs.getString('lastChecked')!);
       if (lastChecked == null) {
-        log('lastChecked is null');
         _store
             .collection('users')
             .where('company', isEqualTo: _authController!.user!.company!)
@@ -326,7 +259,6 @@ class DataController with ChangeNotifier {
           }
         });
       } else {
-        log('lastChecked: $lastChecked');
         List<String> memberStrings = prefs.getStringList('members')!;
         for (var element in memberStrings) {
           Member member = Member.fromJson(element);
@@ -354,11 +286,7 @@ class DataController with ChangeNotifier {
       }
 
       // ? Fetch company data
-      _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .get()
-          .then((value) {
+      companyDoc!.get().then((value) {
         if (value.exists) {
           final data = value.data()!;
           departments = List.from(data['departments']);
@@ -374,11 +302,7 @@ class DataController with ChangeNotifier {
 
   Future<String> retrieveCompanyTasks() async {
     try {
-      final tasksStream = _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('tasks')
-          .snapshots();
+      final tasksStream = companyDoc!.collection('tasks').snapshots();
       tasksStream.listen((event) async {
         if (event.docs.isNotEmpty) {
           departmentTasks.clear();
@@ -408,11 +332,7 @@ class DataController with ChangeNotifier {
 
   Future<String> retrieveCompanyProjects() async {
     try {
-      final projectsStream = _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('projects')
-          .snapshots();
+      final projectsStream = companyDoc!.collection('projects').snapshots();
       projectsStream.listen((event) async {
         projects.clear();
         if (event.docs.isNotEmpty) {
@@ -431,11 +351,7 @@ class DataController with ChangeNotifier {
 
   Future<String> retrieveCompanyClients() async {
     try {
-      final clientsStream = _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('clients')
-          .snapshots();
+      final clientsStream = companyDoc!.collection('clients').snapshots();
       clientsStream.listen((event) async {
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
@@ -453,11 +369,7 @@ class DataController with ChangeNotifier {
 
   Future<String> retrieveCompanyProcesses() async {
     try {
-      final processesStream = _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('processes')
-          .snapshots();
+      final processesStream = companyDoc!.collection('processes').snapshots();
       processesStream.listen(
         (event) async {
           if (event.docs.isNotEmpty) {
@@ -491,12 +403,7 @@ class DataController with ChangeNotifier {
 
   Future<String> updateTask(Task task) async {
     try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('tasks')
-          .doc(task.id)
-          .update(task.toMap());
+      await companyDoc!.collection('tasks').doc(task.id).update(task.toMap());
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -507,9 +414,7 @@ class DataController with ChangeNotifier {
 
   Future<String> updateProject(Project project) async {
     try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
+      await companyDoc!
           .collection('projects')
           .doc(project.id)
           .update(project.toMap());
@@ -521,14 +426,24 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> updateProcess(Process process) async {
+  Future<String> updateProcess(
+      {required Process process,
+      required List<Map<String, dynamic>> tracker}) async {
     try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
+      await companyDoc!
           .collection('processes')
           .doc(process.id)
           .update(process.toMap());
+      // * Update all client stages
+      for (var stage in tracker) {
+        if (stage['changed']) {
+          List<Client> clientsToChange = getClientsOfStageByName(stage['name']);
+          for (var client in clientsToChange) {
+            client.currentStage = stage['newName'];
+            await updateClient(client);
+          }
+        }
+      }
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -537,14 +452,13 @@ class DataController with ChangeNotifier {
     }
   }
 
+  List<Client> getClientsOfStageByName(String stageName) {
+    return clients.values.where((e) => e.currentStage == stageName).toList();
+  }
+
   Future<String> deleteTask(Task task) async {
     try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('tasks')
-          .doc(task.id)
-          .delete();
+      await companyDoc!.collection('tasks').doc(task.id).delete();
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -555,12 +469,7 @@ class DataController with ChangeNotifier {
 
   Future<String> deleteProject(Project project) async {
     try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('projects')
-          .doc(project.id)
-          .delete();
+      await companyDoc!.collection('projects').doc(project.id).delete();
       projects.remove(project.id);
       // ? Remove all tasks that belong to this project
       for (var task in projectTasks.values) {
@@ -578,12 +487,7 @@ class DataController with ChangeNotifier {
 
   Future<String> deleteProcess(Process process) async {
     try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('processes')
-          .doc(process.id)
-          .delete();
+      await companyDoc!.collection('processes').doc(process.id).delete();
       processes.remove(process.id);
       notifyListeners();
       return 'success';
@@ -595,11 +499,7 @@ class DataController with ChangeNotifier {
 
   Future<String> uploadClient(Client client) async {
     try {
-      final doc = await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('clients')
-          .add(client.toMap());
+      final doc = await companyDoc!.collection('clients').add(client.toMap());
       notifyListeners();
       return doc.id;
     } catch (e) {
@@ -610,9 +510,7 @@ class DataController with ChangeNotifier {
 
   Future<String> updateClient(Client client) async {
     try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
+      await companyDoc!
           .collection('clients')
           .doc(client.id)
           .update(client.toMap());
@@ -626,12 +524,7 @@ class DataController with ChangeNotifier {
 
   Future<String> deleteClient(Client client) async {
     try {
-      await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
-          .collection('clients')
-          .doc(client.id)
-          .delete();
+      await companyDoc!.collection('clients').doc(client.id).delete();
       clients.remove(client.id);
       notifyListeners();
       return 'success';
@@ -644,7 +537,7 @@ class DataController with ChangeNotifier {
   Future<String> bindCompany(String company, String code) async {
     try {
       bool codeCorrect = false;
-      final doc = await _store.collection(company).doc('data').get();
+      final doc = await _store.collection('companies').doc(company).get();
       if (doc.exists) {
         if (doc.data()!['code'] == code) {
           codeCorrect = true;
@@ -688,9 +581,7 @@ class DataController with ChangeNotifier {
   Future<List<Comment>> getClientComments(Client client) async {
     try {
       List<Comment> comments = [];
-      final commentsCollection = await _store
-          .collection(_authController!.user!.company!)
-          .doc('data')
+      final commentsCollection = await companyDoc!
           .collection('comments')
           .where('clientId', isEqualTo: client.id)
           .get();

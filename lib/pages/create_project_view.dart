@@ -55,7 +55,8 @@ class _CreateProjectViewState extends State<CreateProjectView> {
       allDepartments.removeWhere((element) {
         return selectedDepartments.contains(element);
       });
-      selectedDepartment = allDepartments.isNotEmpty ? allDepartments.first : null;
+      selectedDepartment =
+          allDepartments.isNotEmpty ? allDepartments.first : null;
     }
     super.initState();
   }
@@ -175,6 +176,16 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               selectedChoices: selectedEmployees,
               text: "Select Employees",
             ),
+            const SizedBox(height: 10),
+            // ! Error text for no employees selected
+            if (selectedEmployees.isEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                child: Text(
+                  'Please select at least one employee',
+                  style: TextStyle(fontSize: 12, color: Colors.red[800]),
+                ),
+              ),
             const SizedBox(height: 20),
             DropdownButtonFormField<String>(
               value: selectedLead?.id,
@@ -299,7 +310,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
   }
 
   Future<void> submit(BuildContext context) async {
-    if (formKey.currentState!.validate()) {
+    if (formKey.currentState!.validate() && selectedEmployees.isNotEmpty) {
       if (selectedLead != null) {
         selectedEmployees
             .removeWhere((element) => element.id == selectedLead!.id);
