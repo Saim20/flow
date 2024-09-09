@@ -3,7 +3,6 @@ import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/services/data_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class TasksOverview extends StatefulWidget {
   const TasksOverview({super.key});
@@ -20,12 +19,17 @@ class _TasksOverviewState extends State<TasksOverview> {
         builder: (context, child) {
           var children = [
             TaskColumn(
-              title: 'Ongoing tasks',
-              color: Colors.yellow,
+              title: 'Tasks Not Started',
+              color: Colors.grey,
               tasks: dataController.getAllOngoingTasks(),
             ),
             TaskColumn(
-              title: 'Completed tasks',
+              title: 'Ongoing Tasks',
+              color: Colors.blue,
+              tasks: dataController.getAllOngoingTasks(),
+            ),
+            TaskColumn(
+              title: 'Completed Tasks',
               color: Colors.green,
               tasks: dataController.getAllCompletedTasks(),
             ),
@@ -37,17 +41,15 @@ class _TasksOverviewState extends State<TasksOverview> {
           ];
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
-            child: Card(
-              child: isWideScreen(context)
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: children,
-                    )
-                  : Column(
-                      children: children,
-                    ),
-            ),
+            child: isWideScreen(context)
+                ? Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: children,
+                  )
+                : Column(
+                    children: children,
+                  ),
           );
         });
   }

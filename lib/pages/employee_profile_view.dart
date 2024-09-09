@@ -24,7 +24,7 @@ class _EmployeeProfileViewState extends State<EmployeeProfileView> {
   late String department;
   late String designation;
 
-  GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {

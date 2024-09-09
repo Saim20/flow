@@ -756,11 +756,22 @@ class DataController with ChangeNotifier {
     return tasks;
   }
 
+  List<Task> getAllNotStartedTasks() {
+    List<Task> allTasks = getAllTasksOfUser();
+    List<Task> notStartedTasks = [];
+    for (var task in allTasks) {
+      if (task.status == "Not Started") {
+        notStartedTasks.add(task);
+      }
+    }
+    return notStartedTasks;
+  }
+
   List<Task> getAllOngoingTasks() {
     List<Task> allTasks = getAllTasksOfUser();
     List<Task> ongoingTasks = [];
     for (var task in allTasks) {
-      if (task.completed == false) {
+      if (task.status == "Ongoing") {
         ongoingTasks.add(task);
       }
     }
@@ -771,7 +782,7 @@ class DataController with ChangeNotifier {
     List<Task> allTasks = getAllTasksOfUser();
     List<Task> completedTasks = [];
     for (var task in allTasks) {
-      if (task.completed == true) {
+      if (task.status == "Completed") {
         completedTasks.add(task);
       }
     }
@@ -782,7 +793,7 @@ class DataController with ChangeNotifier {
     List<Task> allTasks = getAllTasksOfUser();
     List<Task> tasksWithIssues = [];
     for (var task in allTasks) {
-      if (task.isssueRaised == true) {
+      if (task.status == "Issue Raised") {
         tasksWithIssues.add(task);
       }
     }

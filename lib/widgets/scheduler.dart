@@ -1,13 +1,8 @@
 import 'package:flow/widgets/process_details.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:flow/services/data.dart';
 import 'package:flow/services/data_controller.dart';
-import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/process.dart';
-import 'package:flow/pages/create_process_view.dart';
 import 'package:flow/widgets/project_details.dart';
-import 'package:flow/widgets/stage_card.dart';
 
 class Scheduler extends StatelessWidget {
   const Scheduler({super.key});

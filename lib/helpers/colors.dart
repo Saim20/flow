@@ -1,3 +1,4 @@
+import 'package:flow/models/task.dart';
 import 'package:flutter/material.dart';
 
 Color fromHex(String hex) {
@@ -12,58 +13,72 @@ String toHex(Color color) {
   return color.value.toRadixString(16).substring(2);
 }
 
-String colorName(Color color){
-  if(color == Colors.red){
+String colorName(Color color) {
+  if (color == Colors.red) {
     return 'Red';
-  }else if(color == Colors.blue){
+  } else if (color == Colors.blue) {
     return 'Blue';
-  }else if(color == Colors.green){
+  } else if (color == Colors.green) {
     return 'Green';
-  }else if(color == Colors.yellow){
+  } else if (color == Colors.yellow) {
     return 'Yellow';
-  }else if(color == Colors.purple){
+  } else if (color == Colors.purple) {
     return 'Purple';
-  }else if(color == Colors.orange){
+  } else if (color == Colors.orange) {
     return 'Orange';
-  }else if(color == Colors.pink){
+  } else if (color == Colors.pink) {
     return 'Pink';
-  }else if(color == Colors.brown){
+  } else if (color == Colors.brown) {
     return 'Brown';
-  }else if(color == Colors.grey){
+  } else if (color == Colors.grey) {
     return 'Grey';
-  }else if(color == Colors.black){
+  } else if (color == Colors.black) {
     return 'Black';
-  }else if(color == Colors.white){
+  } else if (color == Colors.white) {
     return 'White';
-  }else{
+  } else {
     return 'Custom';
   }
 }
 
-Color fromName(String name){
-  if(name == 'Red'){
+Color fromName(String name) {
+  if (name == 'Red') {
     return Colors.red;
-  }else if(name == 'Blue'){
+  } else if (name == 'Blue') {
     return Colors.blue;
-  }else if(name == 'Green'){
+  } else if (name == 'Green') {
     return Colors.green;
-  }else if(name == 'Yellow'){
+  } else if (name == 'Yellow') {
     return Colors.yellow;
-  }else if(name == 'Purple'){
+  } else if (name == 'Purple') {
     return Colors.purple;
-  }else if(name == 'Orange'){
+  } else if (name == 'Orange') {
     return Colors.orange;
-  }else if(name == 'Pink'){
+  } else if (name == 'Pink') {
     return Colors.pink;
-  }else if(name == 'Brown'){
+  } else if (name == 'Brown') {
     return Colors.brown;
-  }else if(name == 'Grey'){
+  } else if (name == 'Grey') {
     return Colors.grey;
-  }else if(name == 'Black'){
+  } else if (name == 'Black') {
     return Colors.black;
-  }else if(name == 'White'){
+  } else if (name == 'White') {
     return Colors.white;
-  }else{
+  } else {
     return Colors.black;
+  }
+}
+
+Color getTaskStatusColor(Task task) {
+  if (task.status == 'Not Started') {
+    return Colors.grey;
+  } else if (task.status == 'Ongoing') {
+    return Colors.blue[300]!;
+  } else if (task.status == 'Completed') {
+    return Colors.green[300]!;
+  } else if (task.status == 'Issue Raised') {
+    return Colors.red[300]!;
+  } else {
+    return Colors.purple[300]!;
   }
 }

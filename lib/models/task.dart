@@ -11,8 +11,7 @@ class Task {
   String? currentStage;
   String? milestone; // project Text
   String? department; // optional
-  bool completed;
-  bool isssueRaised;
+  String status;
   List<Member> assignees;
   Priority priority;
   DateTime deadline;
@@ -29,21 +28,19 @@ class Task {
     required this.start,
     required this.uid,
     required this.reposted,
+    this.status = 'Not Started',
     this.milestone,
     this.projectId,
     this.priority = Priority.low,
-    this.completed = false,
     this.id,
     this.department,
     this.processId,
     this.currentStage,
-    this.isssueRaised = false,
   });
 
   Map<String, dynamic> toMap() {
     return {
       'name': name,
-      'completed': completed,
       'assignees': assignees.map((e) => e.id).toList(),
       'deadline': deadline,
       'priority': priority.index,
@@ -57,7 +54,7 @@ class Task {
       'reposted': reposted,
       'processId': processId,
       'currentStage': currentStage,
-      'isssueRaised': isssueRaised,
+      'status': status,
     };
   }
 
@@ -65,7 +62,6 @@ class Task {
       Map<String, dynamic> map, DataController dataController, String id) {
     return Task(
       name: map['name'],
-      completed: map['completed'],
       assignees: map['assignees']
           .map<Member>((e) => dataController.getMember(e)!)
           .toList(),
@@ -81,7 +77,7 @@ class Task {
       milestone: map['milestone'],
       processId: map['processId'],
       currentStage: map['currentStage'],
-      isssueRaised: map['isssueRaised'] ?? false,
+      status: map['status'],
     );
   }
 }

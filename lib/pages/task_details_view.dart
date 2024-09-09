@@ -1,3 +1,4 @@
+import 'package:flow/helpers/colors.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/services/auth_controller.dart';
 import 'package:flow/services/data_controller.dart';
@@ -29,7 +30,7 @@ class TaskDetailsView extends StatefulWidget {
 class _TaskDetailsViewState extends State<TaskDetailsView> {
   TextEditingController commentController = TextEditingController();
 
-  GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -74,9 +75,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                             height: 20,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: widget.task.completed
-                                  ? Colors.green
-                                  : Colors.red,
+                              color: getTaskStatusColor(widget.task),
                             ),
                           ),
                         ],
@@ -215,9 +214,9 @@ class TaskDetailsCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      task.completed ? 'Completed' : 'Not Completed',
+                      task.status,
                       style: TextStyle(
-                          color: task.completed
+                          color: task.status == 'Completed'
                               ? Colors.green.shade200
                               : Colors.red.shade200),
                     ),
@@ -265,87 +264,8 @@ class TaskDetailsCard extends StatelessWidget {
       ),
     );
   }
+
 }
-
-// class TaskViewButtons extends StatelessWidget {
-//   const TaskViewButtons({
-//     super.key,
-//   });
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Padding(
-//       padding: const EdgeInsets.all(10),
-//       child: SizedBox(
-//         width: 115,
-//         child: Column(
-//           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-//           mainAxisSize: MainAxisSize.min,
-//           children: [
-//             ElevatedButton(
-//               onPressed: () {
-//                 showDialog(
-//                     context: context,
-//                     builder: (BuildContext context) {
-//                       return const Center(child: UpdateStatusCard());
-//                     });
-//               },
-//               style: customElevatedButtonStyle.copyWith(
-//                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
-//                 backgroundColor: WidgetStatePropertyAll(
-//                   Colors.grey.shade800,
-//                 ),
-//                 foregroundColor: const WidgetStatePropertyAll(Colors.white),
-//               ),
-//               child: const Text(
-//                 "Update Status",
-//                 textAlign: TextAlign.center,
-//               ),
-//             ),
-//             const SizedBox(height: 10),
-//             ElevatedButton(
-//               onPressed: () {
-//                 showDialog(
-//                     context: context,
-//                     builder: (BuildContext context) {
-//                       return const Center(child: RaiseIssueCard());
-//                     });
-//               },
-//               style: customElevatedButtonStyle.copyWith(
-//                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
-//                 backgroundColor: WidgetStatePropertyAll(
-//                   Colors.grey.shade600,
-//                 ),
-//                 foregroundColor: const WidgetStatePropertyAll(Colors.white),
-//               ),
-//               child: const Text(
-//                 "Raise Issue",
-//                 textAlign: TextAlign.center,
-//               ),
-//             ),
-//             const SizedBox(height: 10),
-//             ElevatedButton(
-//               onPressed: () {
-//                 //TODO add comment page
-//               },
-//               style: customElevatedButtonStyle.copyWith(
-//                 minimumSize: const WidgetStatePropertyAll(Size.fromHeight(60)),
-//                 backgroundColor: WidgetStatePropertyAll(
-//                   Colors.grey.shade400,
-//                 ),
-//                 foregroundColor: const WidgetStatePropertyAll(Colors.white),
-//               ),
-//               child: const Text(
-//                 "Comment",
-//                 textAlign: TextAlign.center,
-//               ),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
 
 class PriorityIndicator extends StatelessWidget {
   const PriorityIndicator({super.key, required this.priority});

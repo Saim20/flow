@@ -1,3 +1,4 @@
+import 'package:flow/helpers/colors.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -38,7 +39,7 @@ class TaskCard extends StatelessWidget {
             child: SizedBox(
               width: isWideScreen(context) ? 430 : screenWidth(context),
               child: Card(
-                color: task.completed ? Colors.green[200] : null,
+                color: getTaskStatusColor(task),
                 child: Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Column(
@@ -59,26 +60,30 @@ class TaskCard extends StatelessWidget {
                             children: [
                               LoadingIconButton(
                                 onPressed: () async {
-                                  task.isssueRaised = !task.isssueRaised;
+                                  task.status == 'Issue Raised'
+                                      ? task.status = 'Not Started'
+                                      : task.status = 'Issue Raised';
                                   dataController.updateTask(task);
                                 },
                                 icon: Icon(
-                                  task.isssueRaised
+                                  task.status == 'Issue Raised'
                                       ? Icons.info
                                       : Icons.info_outline,
-                                  color: task.isssueRaised
+                                  color: task.status == 'Issue Raised'
                                       ? Colors.red
                                       : Colors.grey[600],
                                 ),
                               ),
                               LoadingIconButton(
                                 onPressed: () async {
-                                  task.completed = !task.completed;
+                                  task.status == 'Completed'
+                                      ? task.status = 'Ongoing'
+                                      : task.status = 'Completed';
                                   dataController.updateTask(task);
                                 },
                                 icon: Icon(
-                                  task.completed ? Icons.cancel : Icons.check,
-                                  color: task.completed
+                                  task.status == 'Completed' ? Icons.cancel : Icons.check,
+                                  color: task.status == 'Completed'
                                       ? Colors.grey[600]
                                       : Colors.green,
                                 ),

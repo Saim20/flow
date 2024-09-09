@@ -246,7 +246,7 @@ class UserHandle extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.white,
           minimumSize: const Size(0, 0),
-        ), //TODO make button style
+        ), 
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
