@@ -215,10 +215,6 @@ class TaskDetailsCard extends StatelessWidget {
                     ),
                     Text(
                       task.status,
-                      style: TextStyle(
-                          color: task.status == 'Completed'
-                              ? Colors.green.shade200
-                              : Colors.red.shade200),
                     ),
                   ],
                 ),
@@ -264,7 +260,6 @@ class TaskDetailsCard extends StatelessWidget {
       ),
     );
   }
-
 }
 
 class PriorityIndicator extends StatelessWidget {

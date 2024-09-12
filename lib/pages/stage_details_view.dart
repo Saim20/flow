@@ -31,8 +31,7 @@ class _StageDetailsViewState extends State<StageDetailsView> {
       appBar: AppBar(
         title: Text(widget.process.name),
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      body: ListView(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(

@@ -69,27 +69,91 @@ class _HrViewState extends State<HrView> {
                   ),
                 ),
               ),
-              const SizedBox(height: 20.0),
-              ListView.builder(
-                shrinkWrap: true,
-                itemCount: dataController.members.length,
-                itemBuilder: (BuildContext context, int index) {
-                  final member = dataController.members.values.elementAt(index);
-                  return ListTile(
-                    leading: CircleAvatar(
-                      foregroundImage: NetworkImage(member.profilePictureUrl ??
-                          'https://cdn-icons-png.flaticon.com/512/9187/9187604.png'),
+              Padding(
+                padding: const EdgeInsets.all(defaultPadding),
+                child: Table(
+                  columnWidths: const {
+                    0: FlexColumnWidth(1),
+                    1: FlexColumnWidth(5),
+                    2: FlexColumnWidth(5),
+                    3: FlexColumnWidth(1),
+                  },
+                  children: [
+                    const TableRow(
+                      children: [
+                        TableCell(
+                          child: Text(
+                            'Picture',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 20),
+                          ),
+                        ),
+                        TableCell(
+                          child: Text(
+                            'Name',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 20),
+                          ),
+                        ),
+                        TableCell(
+                          child: Text(
+                            'Email',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 20),
+                          ),
+                        ),
+                        TableCell(
+                          child: Text(
+                            'Actions',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 20),
+                          ),
+                        ),
+                      ],
                     ),
-                    title: Text(member.name),
-                    subtitle: Text(member.email),
-                    onTap: () {
-                      context.push(
-                        EmployeeEditView.routeName,
-                        extra: member,
-                      );
-                    },
-                  );
-                },
+                    for (final member in dataController.members.values)
+                      TableRow(
+                        children: [
+                          TableCell(
+                            verticalAlignment:
+                                TableCellVerticalAlignment.middle,
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: CircleAvatar(
+                                foregroundImage: NetworkImage(member
+                                        .profilePictureUrl ??
+                                    'https://cdn-icons-png.flaticon.com/512/9187/9187604.png'),
+                              ),
+                            ),
+                          ),
+                          TableCell(
+                            verticalAlignment:
+                                TableCellVerticalAlignment.middle,
+                            child: Text(member.name),
+                          ),
+                          TableCell(
+                            verticalAlignment:
+                                TableCellVerticalAlignment.middle,
+                            child: Text(member.email),
+                          ),
+                          TableCell(
+                            verticalAlignment:
+                                TableCellVerticalAlignment.middle,
+                            child: IconButton(
+                              icon: const Icon(Icons.edit),
+                              onPressed: () {
+                                context.push(
+                                  EmployeeEditView.routeName,
+                                  extra: member,
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                  ],
+                ),
               ),
               // * view all clients
               const SizedBox(height: 20),

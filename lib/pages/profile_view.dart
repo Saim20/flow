@@ -19,6 +19,14 @@ class _ProfileViewState extends State<ProfileView> {
         listenable: authController,
         builder: (context, child) {
           return Scaffold(
+            appBar: AppBar(
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () {
+                  context.pop();
+                },
+              ),
+            ),
             body: authController.user == null
                 ? const Center(
                     child: CircularProgressIndicator(),

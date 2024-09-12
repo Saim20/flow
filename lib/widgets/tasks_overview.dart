@@ -2,8 +2,10 @@ import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/task.dart';
+import 'package:flow/pages/task_details_view.dart';
 import 'package:flow/services/data_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class TasksOverview extends StatefulWidget {
   const TasksOverview({super.key});
@@ -112,33 +114,38 @@ class TaskColumn extends StatelessWidget {
           ...tasks.map((task) {
             return Padding(
               padding: const EdgeInsets.fromLTRB(0, 5, 0, 0),
-              child: Card(
-                color: blue2,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: SizedBox(
-                  width: isWideScreenV2(context)
-                      ? (screenWidth(context) - 460) / 4
-                      : screenWidth(context),
-                  height: 80,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 10),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          task.name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
+              child: InkWell(
+                onTap: () {
+                  context.push(TaskDetailsView.routeName, extra: task);
+                },
+                child: Card(
+                  color: blue2,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: SizedBox(
+                    width: isWideScreenV2(context)
+                        ? (screenWidth(context) - 460) / 4
+                        : screenWidth(context),
+                    height: 80,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            task.name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

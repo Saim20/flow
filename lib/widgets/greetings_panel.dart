@@ -72,7 +72,7 @@ class GreetingsPanel extends StatelessWidget {
                     const SizedBox(width: 10),
                     IconButton(
                       onPressed: () {
-                        Navigator.of(context).pushNamed(ProfileView.routeName);
+                        context.push(ProfileView.routeName);
                       },
                       icon: CircleAvatar(
                         radius: 20,

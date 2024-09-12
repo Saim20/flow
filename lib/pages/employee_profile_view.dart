@@ -64,7 +64,7 @@ class _EmployeeProfileViewState extends State<EmployeeProfileView> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
             child: SizedBox(
-              width: isWideScreen(context) ? 500 : screenWidth(context) ,
+              width: isWideScreen(context) ? 500 : screenWidth(context),
               child: Column(
                 children: [
                   const SizedBox(height: 20),
@@ -197,7 +197,7 @@ class _EmployeeProfileViewState extends State<EmployeeProfileView> {
         ListenableBuilder(
           listenable: dataController,
           builder: (context, child) {
-            final tasks = dataController.getAllTasksOfUser();
+            final tasks = dataController.getAllOngoingTasks();
             return ListView.builder(
               shrinkWrap: true,
               itemCount: tasks.length,
