@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart' as fb_storage;
+import 'package:flow/models/notice.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flow/services/auth_controller.dart';
 import 'package:flow/models/client.dart';
@@ -690,4 +691,51 @@ class DataController with ChangeNotifier {
     }
     return tasksWithIssues;
   }
+
+  Future<String> addNews(Notice news) async {
+    try {
+      await companyDoc!.collection('news').add(news.toMap());
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to add news';
+    }
+  }
+
+  Future<String> deleteNews(String id) async {
+    try {
+      await companyDoc!.collection('news').doc(id).delete();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to delete news';
+    }
+  }
+  
+  Future<List<Notice>> getNews() async {
+    try {
+      List<Notice> news = [];
+      final newsCollection = await companyDoc!.collection('news').get();
+      if (newsCollection.docs.isNotEmpty) {
+        for (var doc in newsCollection.docs) {
+          news.add(Notice.fromMap(doc.data(), doc.id));
+        }
+      }
+      return news;
+    } catch (e) {
+      log(e.toString());
+      return [];
+    }
+  }
+
+  Future<String> updateNews(Notice news) async {
+    try {
+      await companyDoc!.collection('news').doc(news.id).update(news.toMap());
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update news';
+    }
+  }
+
 }

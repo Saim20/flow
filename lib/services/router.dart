@@ -1,4 +1,5 @@
 import 'package:flow/models/member.dart';
+import 'package:flow/pages/add_news_view.dart';
 import 'package:flow/pages/client_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
 import 'package:flow/pages/employee_profile_view.dart';
@@ -178,6 +179,12 @@ class AppRouter {
                 child: ClientDetailsView(
                   client: state.extra as Client,
                 ),
+              ),
+            ),
+            GoRoute(
+              path: AddNewsView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: AddNewsView(),
               ),
             ),
             GoRoute(

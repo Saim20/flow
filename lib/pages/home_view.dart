@@ -1,4 +1,4 @@
-import 'package:flow/widgets/news_and_reminder.dart';
+import 'package:flow/widgets/news_and_reminders.dart';
 import 'package:flow/widgets/tasks_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/services/auth_controller.dart';
