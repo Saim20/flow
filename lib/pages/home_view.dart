@@ -1,8 +1,8 @@
-import 'package:flow/widgets/news_and_reminders.dart';
-import 'package:flow/widgets/tasks_overview.dart';
+import 'package:flow/pages/home_segments/notices.dart';
+import 'package:flow/pages/home_segments/tasks_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/services/auth_controller.dart';
-import 'package:flow/widgets/scheduler.dart';
+import 'package:flow/pages/home_segments/scheduler.dart';
 import 'package:flow/widgets/section_header.dart';
 
 class HomeView extends StatefulWidget {
@@ -27,9 +27,9 @@ class _HomeViewState extends State<HomeView> {
     return Scaffold(
       body: ListView(
         children: const [
-          SectionHeader(title: 'News & Reminders'),
+          SectionHeader(title: 'Notices & Reminders'),
           SizedBox(height: 10),
-          NewsAndRemindersSection(),
+          NoticesSection(),
           SizedBox(height: 20),
           SectionHeader(title: 'Tasks Overview'),
           SizedBox(height: 10),

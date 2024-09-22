@@ -1,9 +1,11 @@
 import 'package:flow/models/member.dart';
-import 'package:flow/pages/add_news_view.dart';
+import 'package:flow/models/notice.dart';
+import 'package:flow/pages/add_notice_view.dart';
 import 'package:flow/pages/client_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
 import 'package:flow/pages/employee_profile_view.dart';
 import 'package:flow/pages/hr_view.dart';
+import 'package:flow/pages/notice_details_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/models/client.dart';
@@ -182,9 +184,17 @@ class AppRouter {
               ),
             ),
             GoRoute(
-              path: AddNewsView.routeName,
+              path: NoticeDetailsView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: NoticeDetailsView(
+                  notice: state.extra as Notice,
+                ),
+              ),
+            ),
+            GoRoute(
+              path: AddNoticeView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
-                child: AddNewsView(),
+                child: AddNoticeView(),
               ),
             ),
             GoRoute(

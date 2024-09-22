@@ -1,27 +1,35 @@
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/notice.dart';
 import 'package:flow/services/data_controller.dart';
 import 'package:flow/widgets/date_time_picker.dart';
+import 'package:flow/widgets/loading_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class AddNewsView extends StatefulWidget {
-  const AddNewsView({super.key});
+class AddNoticeView extends StatefulWidget {
+  const AddNoticeView({super.key});
 
-  static const String routeName = '/add_notice';
+  static const String routeName = '/add-notice';
 
   @override
-  State<AddNewsView> createState() => _AddNewsViewState();
+  State<AddNoticeView> createState() => _AddNoticeViewState();
 }
 
-class _AddNewsViewState extends State<AddNewsView> {
+class _AddNoticeViewState extends State<AddNoticeView> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
   late DateTime publishedAt;
   late DateTime endDate;
+
+  List<Uint8List> attachments = [];
+  List<String> attachmentNames = [];
 
   @override
   void initState() {
@@ -85,11 +93,69 @@ class _AddNewsViewState extends State<AddNewsView> {
             ],
           ),
         ),
+        // add attachments button
+        Padding(
+          padding: const EdgeInsets.symmetric(
+              horizontal: defaultPadding, vertical: defaultPadding10),
+          child: ElevatedButton.icon(
+            onPressed: () async {
+              // add attachments
+              FilePickerResult? result =
+                  await FilePicker.platform.pickFiles(allowMultiple: true);
+              if (result != null) {
+                for (var file in result.files) {
+                  attachments.add(file.bytes!);
+                  attachmentNames.add(file.name);
+                }
+                setState(() {});
+              }
+            },
+            style: const ButtonStyle(
+              backgroundColor: WidgetStatePropertyAll(textColor),
+              foregroundColor: WidgetStatePropertyAll(Colors.white),
+            ),
+            label: const Text('Add Attachments'),
+            icon: const Icon(Icons.attach_file),
+          ),
+        ),
+        if(attachments.isNotEmpty)
+        // attachments list
+        Padding(
+          padding: const EdgeInsets.symmetric(
+              horizontal: defaultPadding, vertical: defaultPadding10),
+          child: Column(
+            children: [
+              for (var i = 0; i < attachments.length; i++)
+                Padding(
+                  padding: const EdgeInsets.all(10.0),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.attach_file, size: 30),
+                      Text(
+                        attachmentNames[i],
+                        style: const TextStyle(
+                          fontSize: 18,
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                          attachments.removeAt(i);
+                          attachmentNames.removeAt(i);
+                          setState(() {});
+                        },
+                        icon: const Icon(Icons.delete),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
         //add news button
         Padding(
           padding: const EdgeInsets.symmetric(
               horizontal: defaultPadding, vertical: defaultPadding10),
-          child: ElevatedButton(
+          child: LoadingButton(
             onPressed: () async {
               if (formKey.currentState!.validate()) {
                 // add news
@@ -98,10 +164,11 @@ class _AddNewsViewState extends State<AddNewsView> {
                   description: descriptionController.text,
                   publishedAt: DateTime.now(),
                   endDate: endDate,
-                  attachments: [],
+                  attachmentLinks: [],
+                  attachmentNames: [],
                 );
 
-                final result = await dataController.addNews(news);
+                final result = await dataController.addNotice(news,attachments,attachmentNames);
                 resultProcessor(
                   result: result,
                   successMessage: 'Notice added!',

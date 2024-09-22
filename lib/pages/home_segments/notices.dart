@@ -1,23 +1,24 @@
+import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/notice.dart';
-import 'package:flow/pages/add_news_view.dart';
+import 'package:flow/pages/add_notice_view.dart';
+import 'package:flow/pages/notice_details_view.dart';
 import 'package:flow/services/data_controller.dart';
 import 'package:flow/services/local_data_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/data/theme.dart';
 import 'package:go_router/go_router.dart';
 
-class NewsAndRemindersSection extends StatefulWidget {
-  const NewsAndRemindersSection({
+class NoticesSection extends StatefulWidget {
+  const NoticesSection({
     super.key,
   });
 
   @override
-  State<NewsAndRemindersSection> createState() =>
-      _NewsAndRemindersSectionState();
+  State<NoticesSection> createState() => _NoticesSectionState();
 }
 
-class _NewsAndRemindersSectionState extends State<NewsAndRemindersSection> {
+class _NoticesSectionState extends State<NoticesSection> {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -26,14 +27,40 @@ class _NewsAndRemindersSectionState extends State<NewsAndRemindersSection> {
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: FutureBuilder(
-              future: dataController.getNews(),
+              future: dataController.getNotices(),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
                 } else {
                   final news = snapshot.data;
                   if (news == null || news.isEmpty) {
-                    return const Center(child: Text('No news available'));
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Center(
+                            child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Text('No news available'),
+                            const SizedBox(width: 10),
+                            IconButton(
+                              onPressed: () {
+                                setState(() {});
+                              },
+                              icon: const Icon(Icons.refresh),
+                            ),
+                          ],
+                        )),
+                        const SizedBox(height: 10),
+                        ElevatedButton(
+                          onPressed: () {
+                            context.push(AddNoticeView.routeName);
+                          },
+                          child: const Text('Add Notice'),
+                        ),
+                      ],
+                    );
                   }
                   return NewsList(
                     news: news,
@@ -75,18 +102,32 @@ class _NewsTileState extends State<NewsTile> {
               localDataController.readNotices.containsKey(widget.news.id);
           return ListTile(
             onTap: () {
-              localDataController.addReadNotice(widget.news);
-              // TODO push to news details
+              localDataController.readNotice(widget.news);
+              context.push(NoticeDetailsView.routeName, extra: widget.news);
             },
             title: Text(
               widget.news.title,
+              maxLines: 1,
               style: TextStyle(
                 color: textColor,
                 fontWeight: isRead ? null : FontWeight.bold,
               ),
             ),
-            subtitle: Text(
-              widget.news.description,
+            subtitle: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  maxLines: 2,
+                  widget.news.description,
+                ),
+                const SizedBox(
+                  width: 10,
+                ),
+                Text(
+                  dateTimeToDDMMMMYYYY(widget.news.publishedAt),
+                  style: const TextStyle(color: Colors.grey),
+                ),
+              ],
             ),
             trailing: IconButton(
               icon: starred
@@ -101,7 +142,7 @@ class _NewsTileState extends State<NewsTile> {
                 } else {
                   await localDataController.addStarredNotice(widget.news);
                 }
-                await dataController.updateNews(widget.news);
+                await dataController.updateNotice(widget.news);
                 setState(() {
                   widget.onStarred();
                 });
@@ -199,7 +240,7 @@ class _NewsListState extends State<NewsList> {
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      context.push(AddNewsView.routeName);
+                      context.push(AddNoticeView.routeName);
                     },
                     child: const Text('Add Notice'),
                   ),

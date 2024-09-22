@@ -20,8 +20,6 @@ class LoginView extends StatefulWidget {
     required this.authController,
   });
 
-  static const routeName = '/';
-
   final AuthController authController;
 
   @override

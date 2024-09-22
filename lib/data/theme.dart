@@ -17,7 +17,7 @@ const Color blue6 = Color.fromARGB(255, 0x00, 0x25, 0x68);
 const Color blue7 = Color.fromARGB(255, 0x00, 0x17, 0x31);
 const Color progressColor = Color.fromARGB(255, 71, 75, 77);
 const Color vibrantBlue = Color.fromARGB(255, 0x1d, 0x65, 0xe9);
-const Color cardColor = Color.fromARGB(255, 248, 250, 255);
+const Color cardColor = Color.fromARGB(255, 228, 235, 250);
 List<Color> gradientColors = [
   const Color.fromARGB(255, 0x0b, 0x1d, 0x33),
   const Color.fromARGB(255, 0x00, 0x23, 0x66),

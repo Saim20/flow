@@ -3,7 +3,7 @@ import 'package:flow/models/process.dart';
 import 'package:flow/pages/create_process_view.dart';
 import 'package:flow/services/data.dart';
 import 'package:flow/services/data_controller.dart';
-import 'package:flow/widgets/scheduler.dart';
+import 'package:flow/pages/home_segments/scheduler.dart';
 import 'package:flow/widgets/stage_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';

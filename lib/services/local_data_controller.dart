@@ -5,8 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 final LocalDataController localDataController = LocalDataController();
 
 class LocalDataController with ChangeNotifier {
-  Map<String,Notice> starredNotices = {};
-  Map<String,Notice> readNotices = {};
+  Map<String, Notice> starredNotices = {};
+  Map<String, Notice> readNotices = {};
   SharedPreferences? preferences;
 
   LocalDataController() {
@@ -16,6 +16,7 @@ class LocalDataController with ChangeNotifier {
   void init() async {
     preferences = await SharedPreferences.getInstance();
     await getStarredNotices();
+    await getReadNotices();
     notifyListeners();
   }
 
@@ -27,19 +28,20 @@ class LocalDataController with ChangeNotifier {
         this.starredNotices[notice.id!] = notice;
       }
     }
+    notifyListeners();
   }
 
   addStarredNotice(Notice notice) async {
     starredNotices[notice.id!] = notice;
-    await preferences!.setStringList(
-        'starredNotices', starredNotices.values.map((e) => e.toJson()).toList());
+    await preferences!.setStringList('starredNotices',
+        starredNotices.values.map((e) => e.toJson()).toList());
     notifyListeners();
   }
 
   removeStarredNotice(Notice notice) async {
     starredNotices.remove(notice.id);
-    await preferences!.setStringList(
-        'starredNotices', starredNotices.values.map((e) => e.toJson()).toList());
+    await preferences!.setStringList('starredNotices',
+        starredNotices.values.map((e) => e.toJson()).toList());
     notifyListeners();
   }
 
@@ -51,9 +53,10 @@ class LocalDataController with ChangeNotifier {
         this.readNotices[notice.id!] = notice;
       }
     }
+    notifyListeners();
   }
 
-  addReadNotice(Notice notice) async {
+  readNotice(Notice notice) async {
     readNotices[notice.id!] = notice;
     await preferences!.setStringList(
         'readNotices', readNotices.values.map((e) => e.toJson()).toList());

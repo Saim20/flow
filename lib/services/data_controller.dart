@@ -692,30 +692,47 @@ class DataController with ChangeNotifier {
     return tasksWithIssues;
   }
 
-  Future<String> addNews(Notice news) async {
+  Future<String> addNotice(Notice notice,List<Uint8List> attachments,List<String> fileNames) async {
     try {
-      await companyDoc!.collection('news').add(news.toMap());
+      final doc = await companyDoc!.collection('notices').add(notice.toMap());
+      for (var i = 0; i < attachments.length; i++) {
+        final ref = fb_storage.FirebaseStorage.instance
+            .ref()
+            .child('notice/${doc.id}/${fileNames[i]}');
+        await ref.putData(attachments[i]);
+        final url = await ref.getDownloadURL();
+        notice.attachmentLinks.add(url);
+        notice.attachmentNames.add(fileNames[i]);
+      }
+      await companyDoc!.collection('notices').doc(doc.id).update(notice.toMap());
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to add news';
+      return 'Failed to add notice';
     }
   }
 
-  Future<String> deleteNews(String id) async {
+  Future<String> deleteNotice(Notice notice) async {
     try {
-      await companyDoc!.collection('news').doc(id).delete();
+      // Delete attachments
+      for (var i = 0; i < notice.attachmentLinks.length; i++) {
+        final ref = fb_storage.FirebaseStorage.instance
+            .ref()
+            .child('notice/${notice.id}/${notice.attachmentNames[i]}');
+        await ref.delete();
+      }
+      await companyDoc!.collection('notices').doc(notice.id).delete();
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to delete news';
+      return 'Failed to delete notice';
     }
   }
   
-  Future<List<Notice>> getNews() async {
+  Future<List<Notice>> getNotices() async {
     try {
       List<Notice> news = [];
-      final newsCollection = await companyDoc!.collection('news').get();
+      final newsCollection = await companyDoc!.collection('notices').get();
       if (newsCollection.docs.isNotEmpty) {
         for (var doc in newsCollection.docs) {
           news.add(Notice.fromMap(doc.data(), doc.id));
@@ -728,13 +745,13 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> updateNews(Notice news) async {
+  Future<String> updateNotice(Notice notice) async {
     try {
-      await companyDoc!.collection('news').doc(news.id).update(news.toMap());
+      await companyDoc!.collection('notices').doc(notice.id).update(notice.toMap());
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to update news';
+      return 'Failed to update notice';
     }
   }
 

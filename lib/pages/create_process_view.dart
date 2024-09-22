@@ -14,7 +14,7 @@ class CreateProcessView extends StatefulWidget {
     required this.process,
   });
 
-  static const routeName = '/create_process';
+  static const routeName = '/create-process';
 
   final Process? process;
 

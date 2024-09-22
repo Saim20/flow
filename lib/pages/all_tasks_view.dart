@@ -9,7 +9,7 @@ class AllTasksView extends StatefulWidget {
     required this.project,
   });
 
-  static const routeName = '/all_tasks';
+  static const routeName = '/all-tasks';
 
   final Project project;
 

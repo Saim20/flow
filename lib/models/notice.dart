@@ -6,7 +6,8 @@ class Notice {
   String? id;
   String title;
   String description;
-  final List<String> attachments;
+  final List<String> attachmentLinks;
+  final List<String> attachmentNames;
   DateTime publishedAt;
   DateTime endDate;
 
@@ -16,7 +17,8 @@ class Notice {
     required this.description,
     required this.publishedAt,
     required this.endDate,
-    required this.attachments,
+    required this.attachmentLinks,
+    required this.attachmentNames,
   });
 
   factory Notice.fromMap(Map<String, dynamic> map, String id) {
@@ -26,7 +28,8 @@ class Notice {
       description: map['description'],
       publishedAt: (map['publishedAt'] as Timestamp).toDate(),
       endDate: (map['endDate'] as Timestamp).toDate(),
-      attachments: List<String>.from(map['attachments'] ?? []),
+      attachmentLinks: List<String>.from(map['attachmentLinks'] ?? []),
+      attachmentNames: List<String>.from(map['attachmentNames'] ?? []),
     );
   }
 
@@ -37,24 +40,22 @@ class Notice {
       'description': description,
       'publishedAt': publishedAt,
       'endDate': endDate,
-      'attachments': attachments,
+      'attachmentLinks': attachmentLinks,
+      'attachmentNames': attachmentNames,
     };
   }
 
   String toJson() {
-    return '''
-    {
-      "id": "$id",
-      "title": "$title",
-      "description": "$description",
-      "publishedAt": "${publishedAt.toString()}",
-      "endDate": "${endDate.toString()}",
-      "attachments": ${jsonEncode(attachments)}
-    }
-    ''';
+    final map = toMap();
+    map['publishedAt'] = publishedAt.toString();
+    map['endDate'] = endDate.toString();
+    return jsonEncode(map);
   }
 
   factory Notice.fromJson(String source) {
-    return Notice.fromMap(jsonDecode(source), '');
+    Map<String, dynamic> map = jsonDecode(source);
+    map['publishedAt'] = Timestamp.fromDate(DateTime.parse(map['publishedAt']));
+    map['endDate'] = Timestamp.fromDate(DateTime.parse(map['endDate']));
+    return Notice.fromMap(map, map['id']);
   }
 }

@@ -21,7 +21,7 @@ class CreateTaskView extends StatefulWidget {
     this.currentStage,
   });
 
-  static const routeName = '/create_task';
+  static const routeName = '/create-task';
 
   final Project? project;
   final Process? process;

@@ -14,7 +14,7 @@ import 'package:flow/widgets/multi_select_chip.dart';
 class CreateProjectView extends StatefulWidget {
   const CreateProjectView({super.key, this.project});
 
-  static const routeName = '/create_project';
+  static const routeName = '/create-project';
 
   final Project? project;
 

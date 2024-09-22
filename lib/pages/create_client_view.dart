@@ -17,7 +17,7 @@ class CreateClientView extends StatefulWidget {
     required this.process,
   });
 
-  static const routeName = '/create_client';
+  static const routeName = '/create-client';
 
   final Client? client;
   final Process process;

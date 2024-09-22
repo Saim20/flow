@@ -6,7 +6,6 @@ import 'package:flow/services/auth_controller.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/validators.dart';
-import 'package:flow/pages/login_view.dart';
 import 'package:flow/pages/setter.dart';
 import 'package:flow/data/theme.dart';
 import 'package:flow/widgets/check_box_form_field.dart';
@@ -289,7 +288,7 @@ class _SignUpViewState extends State<SignUpView> {
                             const Text('Already have an account?'),
                             TextButton(
                               onPressed: () {
-                                context.go(LoginView.routeName);
+                                context.go(Setter.routeName);
                               },
                               style: ButtonStyle(
                                 foregroundColor: WidgetStateProperty.all(
