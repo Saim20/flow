@@ -1,4 +1,6 @@
+import 'package:flow/pages/create_client_view.dart';
 import 'package:flow/pages/create_task_view.dart';
+import 'package:flow/widgets/card_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/pages/create_process_view.dart';
@@ -63,44 +65,50 @@ class _EntriesViewState extends State<EntriesView> {
             child: SectionHeader(title: 'Scheduler'),
           ),
           const SizedBox(height: 20),
-          SizedBox(
-            width: 400,
-            height: 170,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
+            child: Wrap(
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding, vertical: 10),
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      context.push(CreateProjectView.routeName);
-                    },
-                    icon: const Icon(Icons.add),
-                    label: const Text('Add Project'),
-                  ),
+                CardButton(
+                  onPressed: () {
+                    context.push(CreateProjectView.routeName);
+                  },
+                  icon: Icons.schedule_send,
+                  label: 'Add Project',
+                  textColor: Colors.white,
+                  iconColor: Colors.white,
+                  backgroundColor: Colors.orange[600]!,
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding, vertical: 10),
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      context.push(CreateProcessView.routeName);
-                    },
-                    icon: const Icon(Icons.add),
-                    label: const Text('Add Process'),
-                  ),
+                CardButton(
+                  onPressed: () {
+                    context.push(CreateTaskView.routeName);
+                  },
+                  icon: Icons.calendar_month,
+                  label: 'Add Task',
+                  textColor: Colors.white,
+                  iconColor: Colors.white,
+                  backgroundColor: Colors.green[600]!,
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: defaultPadding, vertical: 10),
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      context.push(CreateTaskView.routeName);
-                    },
-                    icon: const Icon(Icons.add),
-                    label: const Text('Add Task'),
-                  ),
+                CardButton(
+                  onPressed: () {
+                    context.push(CreateProcessView.routeName);
+                  },
+                  icon: Icons.settings,
+                  label: 'Add Process',
+                  textColor: Colors.white,
+                  iconColor: Colors.white,
+                  backgroundColor: vibrantBlue,
+                ),
+                CardButton(
+                  onPressed: () {
+                    // Go to Add Client
+                    context.push(CreateClientView.routeName);
+                  },
+                  icon: Icons.corporate_fare,
+                  label: 'Add Client',
+                  textColor: Colors.white,
+                  iconColor: Colors.white,
+                  backgroundColor: Colors.purple[600]!,
                 ),
               ],
             ),

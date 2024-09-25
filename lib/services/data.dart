@@ -1,6 +1,7 @@
 import 'package:flow/pages/employee_profile_view.dart';
 import 'package:flow/pages/entries_view.dart';
 import 'package:flow/pages/hr_view.dart';
+import 'package:flow/pages/leave_tracker_view.dart';
 import 'package:flow/pages/reports_view.dart';
 import 'package:flow/pages/setter.dart';
 
@@ -62,5 +63,10 @@ List<PageGroup> allPages = [
     groupName: 'Clients & HR',
     pages: [],
     route: HrView.routeName,
+  ),
+  PageGroup(
+    groupName: 'Leave Tracker',
+    pages: [],
+    route: LeaveTrackerView.routeName,
   ),
 ];

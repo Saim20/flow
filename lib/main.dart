@@ -5,12 +5,14 @@ import 'package:flow/services/router.dart';
 import 'package:flow/services/auth_controller.dart';
 import 'package:flow/services/data_controller.dart';
 import 'package:flow/services/settings_service.dart';
+import 'package:url_strategy/url_strategy.dart';
 
 import 'app.dart';
 import 'services/settings_controller.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  setPathUrlStrategy();
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -30,6 +32,7 @@ void main() async {
   authController.registerAuthListener();
 
   final appRouter = AppRouter();
+
 
   // Run the app and pass in the SettingsController. The app listens to the
   // SettingsController for changes, then passes it further down to the

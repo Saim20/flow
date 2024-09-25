@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart' as fb_storage;
+import 'package:flow/models/leave_request.dart';
 import 'package:flow/models/notice.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flow/services/auth_controller.dart';
@@ -694,17 +695,19 @@ class DataController with ChangeNotifier {
 
   Future<String> addNotice(Notice notice,List<Uint8List> attachments,List<String> fileNames) async {
     try {
-      final doc = await companyDoc!.collection('notices').add(notice.toMap());
+      String id = Timestamp.fromDate(DateTime.now()).millisecondsSinceEpoch.toString()+_authController!.user!.uid.substring(0,4);
       for (var i = 0; i < attachments.length; i++) {
         final ref = fb_storage.FirebaseStorage.instance
             .ref()
-            .child('notice/${doc.id}/${fileNames[i]}');
+            .child('notice/$id/${fileNames[i]}');
         await ref.putData(attachments[i]);
         final url = await ref.getDownloadURL();
         notice.attachmentLinks.add(url);
         notice.attachmentNames.add(fileNames[i]);
       }
-      await companyDoc!.collection('notices').doc(doc.id).update(notice.toMap());
+      final finalNotice = notice.toMap();
+      finalNotice.remove('id');
+      await companyDoc!.collection('notices').doc(id).set(finalNotice);
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -752,6 +755,83 @@ class DataController with ChangeNotifier {
     } catch (e) {
       log(e.toString());
       return 'Failed to update notice';
+    }
+  }
+
+  Future<String> addLeaveRequest(LeaveRequest leaveRequest,Uint8List? attachment ) async {
+    try {
+      String id = Timestamp.fromDate(DateTime.now()).millisecondsSinceEpoch.toString()+_authController!.user!.uid.substring(0,4);
+      // Upload attachment
+      if (attachment != null) {
+        final ref = fb_storage.FirebaseStorage.instance
+            .ref()
+            .child('leave_requests/$id/${leaveRequest.attachmentName}');
+        await ref.putData(attachment);
+        final url = await ref.getDownloadURL();
+        leaveRequest.attachmentUrl = url;
+      }
+      await companyDoc!.collection('leave_requests').doc(id).set(leaveRequest.toMap());
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to add leave request';
+    }
+  }
+
+  Future<String> deleteLeaveRequest(LeaveRequest leaveRequest) async {
+    try {
+      // Delete attachment
+      if (leaveRequest.attachmentUrl != null) {
+        final ref = fb_storage.FirebaseStorage.instance
+            .ref()
+            .child('leave_requests/${leaveRequest.id}/${leaveRequest.attachmentName}');
+        await ref.delete();
+      }
+      await companyDoc!.collection('leave_requests').doc(leaveRequest.id).delete();
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to delete leave request';
+    }
+  }
+
+  Future<List<LeaveRequest>> getLeaveRequests() async {
+    try {
+      List<LeaveRequest> leaveRequests = [];
+      final leaveRequestsCollection = await companyDoc!.collection('leave_requests').get();
+      if (leaveRequestsCollection.docs.isNotEmpty) {
+        for (var doc in leaveRequestsCollection.docs) {
+          leaveRequests.add(LeaveRequest.fromMap(doc.data(), doc.id));
+        }
+      }
+      return leaveRequests;
+    } catch (e) {
+      log(e.toString());
+      return [];
+    }
+  }
+
+  Future<String> approveLeaveRequest(LeaveRequest leaveRequest) async {
+    try {
+      await companyDoc!.collection('leave_requests').doc(leaveRequest.id).update({
+        'status': 'Approved',
+      });
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to approve leave request';
+    }
+  }
+
+  Future<String> rejectLeaveRequest(LeaveRequest leaveRequest) async {
+    try {
+      await companyDoc!.collection('leave_requests').doc(leaveRequest.id).update({
+        'status': 'Rejected',
+      });
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to reject leave request';
     }
   }
 

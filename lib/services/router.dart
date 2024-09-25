@@ -1,3 +1,4 @@
+import 'package:flow/models/leave_request.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/models/notice.dart';
 import 'package:flow/pages/add_notice_view.dart';
@@ -5,6 +6,9 @@ import 'package:flow/pages/client_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
 import 'package:flow/pages/employee_profile_view.dart';
 import 'package:flow/pages/hr_view.dart';
+import 'package:flow/pages/leave_application_details_view.dart';
+import 'package:flow/pages/leave_application_view.dart';
+import 'package:flow/pages/leave_tracker_view.dart';
 import 'package:flow/pages/notice_details_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -195,6 +199,26 @@ class AppRouter {
               path: AddNoticeView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
                 child: AddNoticeView(),
+              ),
+            ),
+            GoRoute(
+              path: LeaveApplicationView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: LeaveApplicationView(),
+              ),
+            ),
+            GoRoute(
+              path: LeaveTrackerView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: LeaveTrackerView(),
+              ),
+            ),
+            GoRoute(
+              path: LeaveApplicationDetailsView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: LeaveApplicationDetailsView(
+                  leaveRequest: state.extra as LeaveRequest,
+                ),
               ),
             ),
             GoRoute(
