@@ -3,7 +3,7 @@ import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/pages/leave_application_details_view.dart';
 import 'package:flow/pages/leave_application_view.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/widgets/card_button.dart';
 import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
@@ -23,9 +23,9 @@ class LeaveTrackerView extends StatelessWidget {
           Row(
             children: [
               CardButton(
-                textColor: Colors.white,
-                iconColor: Colors.white,
-                backgroundColor: vibrantBlue,
+                textColor: blue6,
+                iconColor: blue6,
+                backgroundColor: Colors.white,
                 onPressed: () {
                   // Go to Leave Application
                   context.push(LeaveApplicationView.routeName);
@@ -93,7 +93,7 @@ class LeaveTrackerView extends StatelessWidget {
                                   ? Colors.red
                                   : Colors.green,
                           fontWeight: FontWeight.bold,
-                          fontSize: 25,
+                          fontSize: 20,
                         ),
                       ),
                     );

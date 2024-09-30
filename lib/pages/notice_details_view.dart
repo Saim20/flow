@@ -1,7 +1,7 @@
 import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/models/notice.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/widgets/loading_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';

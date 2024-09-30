@@ -1,7 +1,7 @@
 import 'package:flow/helpers/styles.dart';
-import 'package:flow/pages/client_details_view.dart';
+import 'package:flow/pages/lead_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -155,12 +155,12 @@ class _HrViewState extends State<HrView> {
                   ],
                 ),
               ),
-              // * view all clients
+              // * view all leads
               const SizedBox(height: 20),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: defaultPadding),
                 child: Text(
-                  'Clients',
+                  'Leads',
                   style: TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.bold,
@@ -170,16 +170,16 @@ class _HrViewState extends State<HrView> {
               const SizedBox(height: 20),
               ListView.builder(
                 shrinkWrap: true,
-                itemCount: dataController.clients.length,
+                itemCount: dataController.leads.length,
                 itemBuilder: (BuildContext context, int index) {
-                  final client = dataController.clients.values.elementAt(index);
+                  final leads = dataController.leads.values.elementAt(index);
                   return ListTile(
-                    title: Text(client.name),
-                    subtitle: Text(client.industry ?? 'No industry'),
+                    title: Text(leads.name),
+                    subtitle: Text(leads.industry ?? 'No industry'),
                     onTap: () {
                       context.push(
-                        ClientDetailsView.routeName,
-                        extra: client,
+                        LeadDetailsView.routeName,
+                        extra: leads,
                       );
                     },
                   );

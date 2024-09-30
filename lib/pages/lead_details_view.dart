@@ -3,43 +3,43 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
-import 'package:flow/models/client.dart';
+import 'package:flow/models/lead.dart';
 import 'package:flow/models/comment.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/widgets/comment_card.dart';
-import 'package:flow/services/auth_controller.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/auth/auth_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flow/widgets/text_field_button.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class ClientDetailsView extends StatefulWidget {
-  const ClientDetailsView({
+class LeadDetailsView extends StatefulWidget {
+  const LeadDetailsView({
     super.key,
-    required this.client,
+    required this.lead,
   });
 
-  static const routeName = '/client-details';
-  final Client client;
+  static const routeName = '/lead-details';
+  final Lead lead;
 
   @override
-  State<ClientDetailsView> createState() => _ClientDetailsViewState();
+  State<LeadDetailsView> createState() => _LeadDetailsViewState();
 }
 
-class _ClientDetailsViewState extends State<ClientDetailsView> {
+class _LeadDetailsViewState extends State<LeadDetailsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.client.name),
+        title: Text(widget.lead.name),
       ),
       body: Padding(
         padding: const EdgeInsets.all(defaultPadding),
         child: ListView(
           children: [
-            DetailsSection(client: widget.client),
-            CommentsSection(client: widget.client)
+            DetailsSection(lead: widget.lead),
+            CommentsSection(lead: widget.lead)
           ],
         ),
       ),
@@ -50,15 +50,15 @@ class _ClientDetailsViewState extends State<ClientDetailsView> {
 class CommentsSection extends StatelessWidget {
   const CommentsSection({
     super.key,
-    required this.client,
+    required this.lead,
   });
 
-  final Client client;
+  final Lead lead;
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
-      future: dataController.getClientComments(client),
+      future: dataController.getClientComments(lead),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
@@ -80,10 +80,10 @@ class CommentsSection extends StatelessWidget {
 class DetailsSection extends StatefulWidget {
   const DetailsSection({
     super.key,
-    required this.client,
+    required this.lead,
   });
 
-  final Client client;
+  final Lead lead;
 
   @override
   State<DetailsSection> createState() => _DetailsSectionState();
@@ -101,7 +101,7 @@ class _DetailsSectionState extends State<DetailsSection> {
     return Column(
       children: [
         Text(
-          widget.client.name,
+          widget.lead.name,
           style: const TextStyle(
             fontSize: 25,
             fontWeight: FontWeight.bold,
@@ -109,7 +109,7 @@ class _DetailsSectionState extends State<DetailsSection> {
         ),
         const SizedBox(height: 10),
         Text(
-          widget.client.description,
+          widget.lead.description,
           style: const TextStyle(
             fontSize: 18,
           ),
@@ -120,7 +120,7 @@ class _DetailsSectionState extends State<DetailsSection> {
             const Text('Industry:',
                 style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(width: 10),
-            Text(widget.client.industry ?? 'Unspecified'),
+            Text(widget.lead.industry ?? 'Unspecified'),
           ],
         ),
         const SizedBox(height: 10),
@@ -129,9 +129,9 @@ class _DetailsSectionState extends State<DetailsSection> {
             const Text('Process:',
                 style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(width: 10),
-            Text(dataController.processes[widget.client.processId] == null
+            Text(dataController.processes[widget.lead.processId] == null
                 ? 'None'
-                : dataController.processes[widget.client.processId]!.name),
+                : dataController.processes[widget.lead.processId]!.name),
           ],
         ),
         const SizedBox(height: 10),
@@ -140,7 +140,7 @@ class _DetailsSectionState extends State<DetailsSection> {
             const Text('Current Stage:',
                 style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(width: 10),
-            Text(widget.client.currentStage ?? 'None'),
+            Text(widget.lead.currentStage ?? 'None'),
           ],
         ),
         const SizedBox(height: 10),
@@ -185,8 +185,8 @@ class _DetailsSectionState extends State<DetailsSection> {
           LoadingButton(
             onPressed: () async {
               // Upload file
-              String result = await dataController.uploadFileToClient(
-                  client: widget.client, file: file!, name: name);
+              String result = await dataController.uploadFileToLead(
+                  lead: widget.lead, file: file!, name: name);
 
               resultProcessor(
                 result: result,
@@ -207,7 +207,7 @@ class _DetailsSectionState extends State<DetailsSection> {
           builder: (context, child) {
             return Column(
               children: [
-                for (var file in widget.client.files.entries)
+                for (var file in widget.lead.files.entries)
                   InkWell(
                     onTap: () {
                       launchUrl(Uri.parse(file.value));
@@ -226,7 +226,7 @@ class _DetailsSectionState extends State<DetailsSection> {
                             IconButton(
                               onPressed: () async {
                                 String result = await dataController.deleteFile(
-                                    client: widget.client, name: file.key);
+                                    lead: widget.lead, name: file.key);
 
                                 resultProcessor(
                                   result: result,
@@ -267,7 +267,7 @@ class _DetailsSectionState extends State<DetailsSection> {
                           ),
                           comment: commentController.text,
                           time: DateTime.now(),
-                          clientId: widget.client.id,
+                          leadId: widget.lead.id,
                         );
 
                         String result =

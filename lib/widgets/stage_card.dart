@@ -1,9 +1,9 @@
 import 'package:flow/data/theme.dart';
-import 'package:flow/pages/client_details_view.dart';
+import 'package:flow/pages/lead_details_view.dart';
 import 'package:flow/pages/task_details_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/pages/stage_details_view.dart';
 
@@ -64,20 +64,20 @@ class StageCard extends StatelessWidget {
                     const SizedBox(
                       height: 8,
                     ),
-                    ...stage.getClients(dataController).map(
-                          (client) => Padding(
+                    ...stage.getLeads(dataController).map(
+                          (lead) => Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: InkWell(
                               onTap: () {
-                                context.push(ClientDetailsView.routeName,
-                                    extra: client);
+                                context.push(LeadDetailsView.routeName,
+                                    extra: lead);
                               },
                               child: Card(
                                 color: blue1,
                                 child: Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Text(
-                                    client.name,
+                                    lead.name,
                                     style: const TextStyle(
                                       fontSize: 15,
                                     ),

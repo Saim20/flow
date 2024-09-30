@@ -1,4 +1,4 @@
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/member.dart';
 
 class Comment {
@@ -7,7 +7,7 @@ class Comment {
   bool starred;
   DateTime time;
   String? taskId;
-  String? clientId;
+  String? leadId;
 
   Comment({
     required this.commenter,
@@ -15,7 +15,7 @@ class Comment {
     required this.time,
     this.starred = false,
     this.taskId,
-    this.clientId,
+    this.leadId,
   });
 
   Map<String, dynamic> toMap() {
@@ -25,7 +25,7 @@ class Comment {
       'taskId': taskId,
       'time': time,
       'starred': starred,
-      'clientId': clientId,
+      'leadId': leadId,
     };
   }
 
@@ -41,7 +41,7 @@ class Comment {
       time: map['time'].toDate(),
       taskId: map['taskId'],
       starred: map['starred'],
-      clientId: map['clientId'],
+      leadId: map['leadId'],
     );
   }
 }

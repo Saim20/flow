@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 //Color colorSchemeSeed = const Color.fromARGB(255, 0xFF, 0xC7, 0x00);
 const Color darkBlue = Color.fromARGB(255, 25, 45, 70);
-const Color colorSchemeSeed = Colors.blue;
+
 const Color buttonColor = Color.fromARGB(255, 0xFF, 0xC7, 0x00);
 const Color textButtonColor = Color.fromARGB(255, 0xff, 0xab, 0x2c);
 const Color textColor = Color.fromARGB(255, 0x00, 0x25, 0x68);
@@ -17,13 +17,13 @@ const Color blue6 = Color.fromARGB(255, 0x00, 0x25, 0x68);
 const Color blue7 = Color.fromARGB(255, 0x00, 0x17, 0x31);
 const Color progressColor = Color.fromARGB(255, 71, 75, 77);
 const Color vibrantBlue = Color.fromARGB(255, 0x1d, 0x65, 0xe9);
-const Color cardColor = Color.fromARGB(255, 228, 235, 250);
+const Color cardColor = Color.fromARGB(255, 229, 233, 239);
 List<Color> gradientColors = [
   const Color.fromARGB(255, 0x0b, 0x1d, 0x33),
   const Color.fromARGB(255, 0x00, 0x23, 0x66),
 ];
 
-ColorScheme colorScheme = ColorScheme.fromSeed(seedColor: colorSchemeSeed);
+ColorScheme colorScheme = ColorScheme.fromSeed(seedColor: blue5);
 
 InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
   fillColor: blue1,

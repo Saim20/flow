@@ -1,6 +1,6 @@
 import 'package:flow/widgets/process_details.dart';
 import 'package:flutter/material.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/widgets/project_details.dart';
 

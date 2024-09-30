@@ -1,26 +1,26 @@
-import 'package:flow/pages/client_details_view.dart';
+import 'package:flow/pages/lead_details_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/data_controller.dart';
-import 'package:flow/models/client.dart';
+import 'package:flow/services/data/data_controller.dart';
+import 'package:flow/models/lead.dart';
 import 'package:flow/models/process.dart';
-import 'package:flow/pages/create_client_view.dart';
+import 'package:flow/pages/create_lead_view.dart';
 
 class ClientCard extends StatelessWidget {
   const ClientCard({
     super.key,
-    required this.client,
+    required this.lead,
     this.process,
   });
 
-  final Client client;
+  final Lead lead;
   final Process? process;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.push(ClientDetailsView.routeName, extra: client);
+        context.push(LeadDetailsView.routeName, extra: lead);
       },
       child: Card(
         child: Padding(
@@ -32,7 +32,7 @@ class ClientCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      client.name,
+                      lead.name,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 20,
@@ -40,7 +40,7 @@ class ClientCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      "Industry: ${client.industry}",
+                      "Industry: ${lead.industry}",
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       style: const TextStyle(fontSize: 15),
@@ -52,8 +52,8 @@ class ClientCard extends StatelessWidget {
               IconButton.filled(
                 color: Colors.white,
                 onPressed: () {
-                  context.push(CreateClientView.routeName,
-                      extra: {'client': client, 'process': process});
+                  context.push(CreateLeadView.routeName,
+                      extra: {'lead': lead, 'process': process});
                 },
                 icon: const Icon(Icons.edit),
               ),
@@ -78,7 +78,7 @@ class ClientCard extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: () {
-                                dataController.deleteClient(client);
+                                dataController.deleteClient(lead);
                                 // Pop the dialog
                                 Navigator.of(context).pop();
                               },

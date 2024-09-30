@@ -2,11 +2,11 @@ import 'package:flow/pages/create_task_view.dart';
 import 'package:flow/widgets/stage_task_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/process.dart';
-import 'package:flow/pages/create_client_view.dart';
-import 'package:flow/widgets/client_card.dart';
+import 'package:flow/pages/create_lead_view.dart';
+import 'package:flow/widgets/lead_card.dart';
 
 class StageDetailsView extends StatefulWidget {
   const StageDetailsView({
@@ -56,12 +56,12 @@ class _StageDetailsViewState extends State<StageDetailsView> {
               children: [
                 ElevatedButton.icon(
                   onPressed: () {
-                    context.push(CreateClientView.routeName, extra: {
+                    context.push(CreateLeadView.routeName, extra: {
                       'process': widget.process,
                       'stage': widget.stage,
                     });
                   },
-                  label: const Text('Add Client'),
+                  label: const Text('Add Lead'),
                   icon: const Icon(Icons.add),
                 ),
                 const SizedBox(width: 10),
@@ -96,13 +96,13 @@ class _StageDetailsViewState extends State<StageDetailsView> {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  ...widget.stage.getClients(dataController).map(
-                    (client) {
+                  ...widget.stage.getLeads(dataController).map(
+                    (lead) {
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(defaultPadding,
                             defaultPadding10, defaultPadding, 0),
                         child: ClientCard(
-                          client: client,
+                          lead: lead,
                           process: widget.process,
                         ),
                       );

@@ -1,8 +1,8 @@
 import 'package:flow/models/process.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/auth_controller.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/auth/auth_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/member.dart';
@@ -56,7 +56,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
       nameController.text = widget.task!.name;
       descriptionController.text = widget.task!.description;
       selectedMilestone = widget.task!.milestone;
-      selectedPriority = widget.task!.priority;
       selectedDeadline = widget.task!.deadline;
       selectedStart = widget.task!.start;
       selectedAssignees = widget.task!.assignees;
@@ -238,7 +237,6 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     projectId: widget.project == null
                         ? widget.task?.projectId
                         : widget.project!.id,
-                    priority: selectedPriority,
                     start: selectedStart,
                     department: selectedDepartment,
                     uid: authController.user!.uid,

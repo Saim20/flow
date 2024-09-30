@@ -2,7 +2,8 @@ import 'package:flow/models/leave_request.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/models/notice.dart';
 import 'package:flow/pages/add_notice_view.dart';
-import 'package:flow/pages/client_details_view.dart';
+import 'package:flow/pages/attendance_view.dart';
+import 'package:flow/pages/lead_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
 import 'package:flow/pages/employee_profile_view.dart';
 import 'package:flow/pages/hr_view.dart';
@@ -12,12 +13,12 @@ import 'package:flow/pages/leave_tracker_view.dart';
 import 'package:flow/pages/notice_details_view.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/models/client.dart';
+import 'package:flow/models/lead.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/models/project.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/pages/all_tasks_view.dart';
-import 'package:flow/pages/create_client_view.dart';
+import 'package:flow/pages/create_lead_view.dart';
 import 'package:flow/pages/create_process_view.dart';
 import 'package:flow/pages/create_project_view.dart';
 import 'package:flow/pages/create_task_view.dart';
@@ -124,13 +125,13 @@ class AppRouter {
               ),
             ),
             GoRoute(
-              path: CreateClientView.routeName,
+              path: CreateLeadView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
-                child: CreateClientView(
+                child: CreateLeadView(
                   process: (state.extra as Map<String, dynamic>?)?['process']
                       as Process,
-                  client: (state.extra as Map<String, dynamic>?)?['client']
-                      as Client?,
+                  lead:
+                      (state.extra as Map<String, dynamic>?)?['lead'] as Lead?,
                 ),
               ),
             ),
@@ -180,10 +181,10 @@ class AppRouter {
               ),
             ),
             GoRoute(
-              path: ClientDetailsView.routeName,
+              path: LeadDetailsView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
-                child: ClientDetailsView(
-                  client: state.extra as Client,
+                child: LeadDetailsView(
+                  lead: state.extra as Lead,
                 ),
               ),
             ),
@@ -211,6 +212,12 @@ class AppRouter {
               path: LeaveTrackerView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
                 child: LeaveTrackerView(),
+              ),
+            ),
+            GoRoute(
+              path: AttendanceView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: AttendanceView(),
               ),
             ),
             GoRoute(

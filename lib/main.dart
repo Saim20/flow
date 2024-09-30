@@ -2,13 +2,13 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/data/firebase_options.dart';
 import 'package:flow/services/router.dart';
-import 'package:flow/services/auth_controller.dart';
-import 'package:flow/services/data_controller.dart';
-import 'package:flow/services/settings_service.dart';
+import 'package:flow/services/auth/auth_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
+import 'package:flow/services/settings/settings_service.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 import 'app.dart';
-import 'services/settings_controller.dart';
+import 'services/settings/settings_controller.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

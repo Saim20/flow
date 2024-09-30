@@ -1,32 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/auth_controller.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/auth/auth_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
-import 'package:flow/models/client.dart';
+import 'package:flow/models/lead.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flow/widgets/multi_select_chip.dart';
 
-class CreateClientView extends StatefulWidget {
-  const CreateClientView({
+class CreateLeadView extends StatefulWidget {
+  const CreateLeadView({
     super.key,
-    this.client,
+    this.lead,
     required this.process,
   });
 
-  static const routeName = '/create-client';
+  static const routeName = '/create-lead';
 
-  final Client? client;
+  final Lead? lead;
   final Process process;
 
   @override
-  State<CreateClientView> createState() => _CreateClientViewState();
+  State<CreateLeadView> createState() => _CreateLeadViewState();
 }
 
-class _CreateClientViewState extends State<CreateClientView> {
+class _CreateLeadViewState extends State<CreateLeadView> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController industryController = TextEditingController();
@@ -38,13 +38,13 @@ class _CreateClientViewState extends State<CreateClientView> {
 
   @override
   void initState() {
-    if (widget.client != null) {
-      nameController.text = widget.client!.name;
-      descriptionController.text = widget.client!.description;
-      industryController.text = widget.client!.industry ?? '';
-      selectedStage = widget.client!.currentStage;
-      selectedLead = widget.client!.lead;
-      selectedEmployees = widget.client!.employees;
+    if (widget.lead != null) {
+      nameController.text = widget.lead!.name;
+      descriptionController.text = widget.lead!.description;
+      industryController.text = widget.lead!.industry ?? '';
+      selectedStage = widget.lead!.currentStage;
+      selectedLead = widget.lead!.lead;
+      selectedEmployees = widget.lead!.employees;
       if (selectedLead != null) {
         selectedEmployees.add(selectedLead!);
       }
@@ -58,7 +58,7 @@ class _CreateClientViewState extends State<CreateClientView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.client == null ? 'Create Client' : 'Update Client'),
+        title: Text(widget.lead == null ? 'Create Lead' : 'Update Lead'),
       ),
       body: Form(
         key: formKey,
@@ -67,10 +67,10 @@ class _CreateClientViewState extends State<CreateClientView> {
           children: [
             TextFormField(
               controller: nameController,
-              decoration: const InputDecoration(hintText: 'Client Name'),
+              decoration: const InputDecoration(hintText: 'Lead Name'),
               validator: (value) {
                 if (value?.isEmpty ?? true) {
-                  return 'Please enter a Client name';
+                  return 'Please enter a Lead name';
                 }
                 return null;
               },
@@ -125,7 +125,7 @@ class _CreateClientViewState extends State<CreateClientView> {
             const SizedBox(height: 20),
             DropdownButtonFormField<String>(
               value: selectedLead?.id,
-              decoration: const InputDecoration(hintText: 'Client Lead'),
+              decoration: const InputDecoration(hintText: 'Lead Lead'),
               items: selectedEmployees.map((entry) {
                 return DropdownMenuItem(
                   value: entry.id,
@@ -144,7 +144,7 @@ class _CreateClientViewState extends State<CreateClientView> {
             LoadingButton(
               style: defaultBlueElevatedButtonStyle,
               onPressed: () async {
-                if (widget.client == null) {
+                if (widget.lead == null) {
                   await submit(context);
                 } else {
                   // ? Ask for confirmation before updating the project
@@ -153,7 +153,7 @@ class _CreateClientViewState extends State<CreateClientView> {
                     builder: (context) => AlertDialog(
                       title: const Text('Confirm Update'),
                       content: const Text(
-                          'Are you sure you want to update this client?'),
+                          'Are you sure you want to update this lead?'),
                       actions: [
                         TextButton(
                           onPressed: () => context.pop(),
@@ -184,8 +184,8 @@ class _CreateClientViewState extends State<CreateClientView> {
       if (selectedLead != null) {
         selectedEmployees.remove(selectedLead);
       }
-      Client client = Client(
-        id: widget.client?.id,
+      Lead lead = Lead(
+        id: widget.lead?.id,
         name: nameController.text.trim(),
         description: descriptionController.text.trim(),
         employees: selectedEmployees,
@@ -198,28 +198,28 @@ class _CreateClientViewState extends State<CreateClientView> {
       );
 
       String result;
-      if (widget.client == null) {
-        result = await dataController.uploadClient(client);
+      if (widget.lead == null) {
+        result = await dataController.uploadLead(lead);
         if (result == 'failed') {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Failed to create client'),
+              content: Text('Failed to create lead'),
             ),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Client created successfully'),
+              content: Text('Lead created successfully'),
             ),
           );
           context.pop();
         }
       } else {
-        result = await dataController.updateClient(client);
+        result = await dataController.updateLead(lead);
         resultProcessor(
           result: result,
           context: context,
-          successMessage: 'Client updated successfully',
+          successMessage: 'Lead updated successfully',
         );
         context.pop();
       }

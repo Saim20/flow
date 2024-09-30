@@ -5,8 +5,8 @@ import 'package:firebase_storage/firebase_storage.dart' as fb_storage;
 import 'package:flow/models/leave_request.dart';
 import 'package:flow/models/notice.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flow/services/auth_controller.dart';
-import 'package:flow/models/client.dart';
+import 'package:flow/services/auth/auth_controller.dart';
+import 'package:flow/models/lead.dart';
 import 'package:flow/models/comment.dart';
 import 'package:flow/models/daily_account.dart';
 import 'package:flow/models/member.dart';
@@ -30,7 +30,7 @@ class DataController with ChangeNotifier {
   Map<String, Task> processTasks = {};
   Map<String, Task> departmentTasks = {};
   Map<String, Project> projects = {};
-  Map<String, Client> clients = {};
+  Map<String, Lead> leads = {};
   Map<String, Process> processes = {};
 
   List<String> departments = [];
@@ -42,14 +42,21 @@ class DataController with ChangeNotifier {
     _authController = authController;
   }
 
-  companyPostLogin() {
+  companyPostLogin() async {
     companyDoc =
         _store.collection('companies').doc(_authController!.user!.company!);
-    initializeCompanyData();
-    retrieveCompanyTasks();
-    retrieveCompanyProjects();
-    retrieveCompanyClients();
-    retrieveCompanyProcesses();
+    // (await SharedPreferences.getInstance()).clear();
+    await initializeCompanyData().then((value) {
+      if (value == 'success') {
+        log('Company data initialized');
+        retrieveCompanyTasks();
+      } else {
+        log('Failed to initialize company data');
+      }
+    });
+    await retrieveCompanyProjects();
+    await retrieveCompanyLeads();
+    await retrieveCompanyProcesses();
   }
 
   void userPostLogin() {}
@@ -177,7 +184,9 @@ class DataController with ChangeNotifier {
 
   Future<String> uploadTask(Task task) async {
     try {
-      final doc = await companyDoc!.collection('tasks').add(task.toMap());
+      final data = task.toMap();
+      data['updated'] = DateTime.now();
+      final doc = await companyDoc!.collection('tasks').add(data);
       notifyListeners();
       return doc.id;
     } catch (e) {
@@ -196,18 +205,18 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> uploadFileToClient(
-      {required Client client,
+  Future<String> uploadFileToLead(
+      {required Lead lead,
       required Uint8List file,
       required String name}) async {
     try {
       final ref = fb_storage.FirebaseStorage.instance
           .ref()
-          .child('clients/${client.id}/$name');
+          .child('leads/${lead.id}/$name');
       await ref.putData(file);
       final url = await ref.getDownloadURL();
-      client.files[name] = url;
-      await updateClient(client);
+      lead.files[name] = url;
+      await updateLead(lead);
       return 'success';
     } on FirebaseException catch (e) {
       log(e.toString());
@@ -239,7 +248,7 @@ class DataController with ChangeNotifier {
     try {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       // prefs.clear();
-      final DateTime? lastChecked = prefs.getString('lastChecked') == null
+      DateTime? lastChecked = prefs.getString('lastChecked') == null
           ? null
           : DateTime.parse(prefs.getString('lastChecked')!);
       if (lastChecked == null) {
@@ -285,6 +294,7 @@ class DataController with ChangeNotifier {
             notifyListeners();
           }
         });
+        prefs.setString('lastChecked', DateTime.now().toString());
       }
 
       // ? Fetch company data
@@ -304,27 +314,78 @@ class DataController with ChangeNotifier {
 
   Future<String> retrieveCompanyTasks() async {
     try {
-      final tasksStream = companyDoc!.collection('tasks').snapshots();
-      tasksStream.listen((event) async {
-        if (event.docs.isNotEmpty) {
-          departmentTasks.clear();
-          projectTasks.clear();
-          processTasks.clear();
-          for (var doc in event.docs) {
-            Task task = Task.fromMap(doc.data(), this, doc.id);
-            if (task.department != null) {
-              departmentTasks[doc.id] = task;
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      // prefs.clear();
+      final DateTime? lastChecked = prefs.getString('lastChecked') == null
+          ? null
+          : DateTime.parse(prefs.getString('lastChecked')!);
+
+      if (lastChecked == null) {
+        final tasksStream = companyDoc!.collection('tasks').snapshots();
+        tasksStream.listen((event) async {
+          if (event.docs.isNotEmpty) {
+            departmentTasks.clear();
+            projectTasks.clear();
+            processTasks.clear();
+            List<String> taskStrings = [];
+            for (var doc in event.docs) {
+              Task task = Task.fromMap(doc.data(), this, doc.id);
+              taskStrings.add(task.toJson());
+              if (task.department != null) {
+                departmentTasks[doc.id] = task;
+              }
+              if (task.projectId != null) {
+                projectTasks[doc.id] = task;
+              }
+              if (task.processId != null) {
+                processTasks[doc.id] = task;
+              }
             }
-            if (task.projectId != null) {
-              projectTasks[doc.id] = task;
-            }
-            if (task.processId != null) {
-              processTasks[doc.id] = task;
-            }
+            prefs.setStringList('tasks', taskStrings);
+            notifyListeners();
           }
-          notifyListeners();
+        });
+        prefs.setString('lastChecked', DateTime.now().toString());
+      } else {
+        List<String> taskStrings = prefs.getStringList('tasks')!;
+        for (var element in taskStrings) {
+          Task task = Task.fromJson(element);
+          if (task.department != null) {
+            departmentTasks[task.id!] = task;
+          }
+          if (task.projectId != null) {
+            projectTasks[task.id!] = task;
+          }
+          if (task.processId != null) {
+            processTasks[task.id!] = task;
+          }
         }
-      });
+        final tasksStream = companyDoc!
+            .collection('tasks')
+            .where('updated', isGreaterThan: lastChecked)
+            .snapshots();
+        tasksStream.listen((event) async {
+          if (event.docs.isNotEmpty) {
+            List<String> taskStrings = [];
+            for (var doc in event.docs) {
+              Task task = Task.fromMap(doc.data(), this, doc.id);
+              taskStrings.add(task.toJson());
+              if (task.department != null) {
+                departmentTasks[doc.id] = task;
+              }
+              if (task.projectId != null) {
+                projectTasks[doc.id] = task;
+              }
+              if (task.processId != null) {
+                processTasks[doc.id] = task;
+              }
+            }
+            prefs.setStringList('tasks', taskStrings);
+            notifyListeners();
+          }
+        });
+        prefs.setString('lastChecked', DateTime.now().toString());
+      }
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -351,13 +412,13 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> retrieveCompanyClients() async {
+  Future<String> retrieveCompanyLeads() async {
     try {
-      final clientsStream = companyDoc!.collection('clients').snapshots();
-      clientsStream.listen((event) async {
+      final leadsStream = companyDoc!.collection('leads').snapshots();
+      leadsStream.listen((event) async {
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
-            clients[doc.id] = Client.fromMap(doc.data(), this, doc.id);
+            leads[doc.id] = Lead.fromMap(doc.data(), this, doc.id);
           }
           notifyListeners();
         }
@@ -365,7 +426,7 @@ class DataController with ChangeNotifier {
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to retrieve clients';
+      return 'Failed to retrieve leads';
     }
   }
 
@@ -405,7 +466,9 @@ class DataController with ChangeNotifier {
 
   Future<String> updateTask(Task task) async {
     try {
-      await companyDoc!.collection('tasks').doc(task.id).update(task.toMap());
+      final data = task.toMap();
+      data['updated'] = DateTime.now();
+      await companyDoc!.collection('tasks').doc(task.id).update(data);
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -436,13 +499,13 @@ class DataController with ChangeNotifier {
           .collection('processes')
           .doc(process.id)
           .update(process.toMap());
-      // * Update all client stages
+      // * Update all lead stages
       for (var stage in tracker) {
         if (stage['changed']) {
-          List<Client> clientsToChange = getClientsOfStageByName(stage['name']);
-          for (var client in clientsToChange) {
-            client.currentStage = stage['newName'];
-            await updateClient(client);
+          List<Lead> leadsToChange = getClientsOfStageByName(stage['name']);
+          for (var lead in leadsToChange) {
+            lead.currentStage = stage['newName'];
+            await updateLead(lead);
           }
         }
       }
@@ -454,8 +517,8 @@ class DataController with ChangeNotifier {
     }
   }
 
-  List<Client> getClientsOfStageByName(String stageName) {
-    return clients.values.where((e) => e.currentStage == stageName).toList();
+  List<Lead> getClientsOfStageByName(String stageName) {
+    return leads.values.where((e) => e.currentStage == stageName).toList();
   }
 
   Future<String> deleteTask(Task task) async {
@@ -499,9 +562,9 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> uploadClient(Client client) async {
+  Future<String> uploadLead(Lead lead) async {
     try {
-      final doc = await companyDoc!.collection('clients').add(client.toMap());
+      final doc = await companyDoc!.collection('leads').add(lead.toMap());
       notifyListeners();
       return doc.id;
     } catch (e) {
@@ -510,29 +573,26 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> updateClient(Client client) async {
+  Future<String> updateLead(Lead lead) async {
     try {
-      await companyDoc!
-          .collection('clients')
-          .doc(client.id)
-          .update(client.toMap());
+      await companyDoc!.collection('leads').doc(lead.id).update(lead.toMap());
       notifyListeners();
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to update client';
+      return 'Failed to update lead';
     }
   }
 
-  Future<String> deleteClient(Client client) async {
+  Future<String> deleteClient(Lead lead) async {
     try {
-      await companyDoc!.collection('clients').doc(client.id).delete();
-      clients.remove(client.id);
+      await companyDoc!.collection('leads').doc(lead.id).delete();
+      leads.remove(lead.id);
       notifyListeners();
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to delete client';
+      return 'Failed to delete lead';
     }
   }
 
@@ -564,14 +624,13 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> deleteFile(
-      {required Client client, required String name}) async {
+  Future<String> deleteFile({required Lead lead, required String name}) async {
     try {
-      client.files.remove(name);
-      await updateClient(client);
+      lead.files.remove(name);
+      await updateLead(lead);
       final ref = fb_storage.FirebaseStorage.instance
           .ref()
-          .child('clients/${client.id}/$name');
+          .child('leads/${lead.id}/$name');
       await ref.delete();
       return 'success';
     } catch (e) {
@@ -580,12 +639,12 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<List<Comment>> getClientComments(Client client) async {
+  Future<List<Comment>> getClientComments(Lead lead) async {
     try {
       List<Comment> comments = [];
       final commentsCollection = await companyDoc!
           .collection('comments')
-          .where('clientId', isEqualTo: client.id)
+          .where('leadId', isEqualTo: lead.id)
           .get();
       if (commentsCollection.docs.isNotEmpty) {
         for (var doc in commentsCollection.docs) {
@@ -693,9 +752,12 @@ class DataController with ChangeNotifier {
     return tasksWithIssues;
   }
 
-  Future<String> addNotice(Notice notice,List<Uint8List> attachments,List<String> fileNames) async {
+  Future<String> addNotice(Notice notice, List<Uint8List> attachments,
+      List<String> fileNames) async {
     try {
-      String id = Timestamp.fromDate(DateTime.now()).millisecondsSinceEpoch.toString()+_authController!.user!.uid.substring(0,4);
+      String id =
+          Timestamp.fromDate(DateTime.now()).millisecondsSinceEpoch.toString() +
+              _authController!.user!.uid.substring(0, 4);
       for (var i = 0; i < attachments.length; i++) {
         final ref = fb_storage.FirebaseStorage.instance
             .ref()
@@ -731,7 +793,7 @@ class DataController with ChangeNotifier {
       return 'Failed to delete notice';
     }
   }
-  
+
   Future<List<Notice>> getNotices() async {
     try {
       List<Notice> news = [];
@@ -750,7 +812,10 @@ class DataController with ChangeNotifier {
 
   Future<String> updateNotice(Notice notice) async {
     try {
-      await companyDoc!.collection('notices').doc(notice.id).update(notice.toMap());
+      await companyDoc!
+          .collection('notices')
+          .doc(notice.id)
+          .update(notice.toMap());
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -758,9 +823,12 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> addLeaveRequest(LeaveRequest leaveRequest,Uint8List? attachment ) async {
+  Future<String> addLeaveRequest(
+      LeaveRequest leaveRequest, Uint8List? attachment) async {
     try {
-      String id = Timestamp.fromDate(DateTime.now()).millisecondsSinceEpoch.toString()+_authController!.user!.uid.substring(0,4);
+      String id =
+          Timestamp.fromDate(DateTime.now()).millisecondsSinceEpoch.toString() +
+              _authController!.user!.uid.substring(0, 4);
       // Upload attachment
       if (attachment != null) {
         final ref = fb_storage.FirebaseStorage.instance
@@ -770,7 +838,10 @@ class DataController with ChangeNotifier {
         final url = await ref.getDownloadURL();
         leaveRequest.attachmentUrl = url;
       }
-      await companyDoc!.collection('leave_requests').doc(id).set(leaveRequest.toMap());
+      await companyDoc!
+          .collection('leave_requests')
+          .doc(id)
+          .set(leaveRequest.toMap());
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -782,12 +853,14 @@ class DataController with ChangeNotifier {
     try {
       // Delete attachment
       if (leaveRequest.attachmentUrl != null) {
-        final ref = fb_storage.FirebaseStorage.instance
-            .ref()
-            .child('leave_requests/${leaveRequest.id}/${leaveRequest.attachmentName}');
+        final ref = fb_storage.FirebaseStorage.instance.ref().child(
+            'leave_requests/${leaveRequest.id}/${leaveRequest.attachmentName}');
         await ref.delete();
       }
-      await companyDoc!.collection('leave_requests').doc(leaveRequest.id).delete();
+      await companyDoc!
+          .collection('leave_requests')
+          .doc(leaveRequest.id)
+          .delete();
       return 'success';
     } catch (e) {
       log(e.toString());
@@ -798,7 +871,8 @@ class DataController with ChangeNotifier {
   Future<List<LeaveRequest>> getLeaveRequests() async {
     try {
       List<LeaveRequest> leaveRequests = [];
-      final leaveRequestsCollection = await companyDoc!.collection('leave_requests').get();
+      final leaveRequestsCollection =
+          await companyDoc!.collection('leave_requests').get();
       if (leaveRequestsCollection.docs.isNotEmpty) {
         for (var doc in leaveRequestsCollection.docs) {
           leaveRequests.add(LeaveRequest.fromMap(doc.data(), doc.id));
@@ -813,7 +887,10 @@ class DataController with ChangeNotifier {
 
   Future<String> approveLeaveRequest(LeaveRequest leaveRequest) async {
     try {
-      await companyDoc!.collection('leave_requests').doc(leaveRequest.id).update({
+      await companyDoc!
+          .collection('leave_requests')
+          .doc(leaveRequest.id)
+          .update({
         'status': 'Approved',
       });
       return 'success';
@@ -825,7 +902,10 @@ class DataController with ChangeNotifier {
 
   Future<String> rejectLeaveRequest(LeaveRequest leaveRequest) async {
     try {
-      await companyDoc!.collection('leave_requests').doc(leaveRequest.id).update({
+      await companyDoc!
+          .collection('leave_requests')
+          .doc(leaveRequest.id)
+          .update({
         'status': 'Rejected',
       });
       return 'success';
@@ -834,5 +914,4 @@ class DataController with ChangeNotifier {
       return 'Failed to reject leave request';
     }
   }
-
 }

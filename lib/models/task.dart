@@ -1,4 +1,7 @@
-import 'package:flow/services/data_controller.dart';
+import 'dart:convert';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/member.dart';
 
 enum Priority { low, medium, high }
@@ -13,7 +16,6 @@ class Task {
   String? department; // optional
   String status;
   List<Member> assignees;
-  Priority priority;
   DateTime deadline;
   String uid;
   DateTime start; // if null > DateTime.now()
@@ -31,7 +33,6 @@ class Task {
     this.status = 'Not Started',
     this.milestone,
     this.projectId,
-    this.priority = Priority.low,
     this.id,
     this.department,
     this.processId,
@@ -43,7 +44,6 @@ class Task {
       'name': name,
       'assignees': assignees.map((e) => e.id).toList(),
       'deadline': deadline,
-      'priority': priority.index,
       'description': description,
       'projectId': projectId,
       'start': start,
@@ -67,8 +67,7 @@ class Task {
           .toList(),
       deadline: map['deadline'].toDate(),
       description: map['description'],
-      priority: Priority.values[map['priority']],
-      start: map['start'] == null ? DateTime.now() : map['start'].toDate(),
+      start: map['start'].toDate(),
       uid: map['uid'] ?? '',
       id: id,
       reposted: map['reposted'] ?? 0,
@@ -79,5 +78,19 @@ class Task {
       currentStage: map['currentStage'],
       status: map['status'],
     );
+  }
+
+  String toJson() {
+    final map = toMap();
+    map['deadline'] = deadline.toString();
+    map['start'] = start.toString();
+    return jsonEncode(map);
+  }
+
+  factory Task.fromJson(String source) {
+    final map = jsonDecode(source);
+    map['deadline'] = Timestamp.fromDate(DateTime.parse(map['deadline']));
+    map['start'] = Timestamp.fromDate(DateTime.parse(map['start']));
+    return Task.fromMap(map, dataController, map['id']);
   }
 }

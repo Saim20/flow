@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/auth_controller.dart';
+import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/pages/setter.dart';
 
 class ProfileView extends StatefulWidget {

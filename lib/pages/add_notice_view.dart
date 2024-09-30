@@ -5,7 +5,7 @@ import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/notice.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/widgets/date_time_picker.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flutter/material.dart';

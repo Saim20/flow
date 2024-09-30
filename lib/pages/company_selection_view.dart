@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flow/helpers/styles.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/widgets/loading_button.dart';
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/auth_controller.dart';
+import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/pages/profile_view.dart';
 import 'package:flow/data/theme.dart';

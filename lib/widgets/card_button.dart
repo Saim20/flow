@@ -27,8 +27,8 @@ class CardButton extends StatelessWidget {
         child: Card(
           color: onPressed == null ? Colors.grey : backgroundColor,
           child: SizedBox(
-            height: 300,
-            width: 400,
+            height: 150,
+            width: 200,
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
@@ -38,13 +38,13 @@ class CardButton extends StatelessWidget {
                   Icon(
                     icon,
                     color: onPressed == null ? Colors.white : iconColor,
-                    size: 60,
+                    size: 40,
                   ),
                   const SizedBox(width: 10),
                   Text(
                     label,
                     style: TextStyle(
-                      fontSize: 25,
+                      fontSize: 18,
                       color: onPressed == null ? Colors.white : textColor,
                     ),
                   ),

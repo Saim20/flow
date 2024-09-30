@@ -1,7 +1,7 @@
 import 'package:flow/helpers/colors.dart';
 import 'package:flow/helpers/result_processor.dart';
-import 'package:flow/services/auth_controller.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/auth/auth_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/widgets/comment_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/helpers/date_time_helpers.dart';

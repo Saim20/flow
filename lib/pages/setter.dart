@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flow/pages/company_selection_view.dart';
-import 'package:flow/services/auth_controller.dart';
+import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/pages/home_view.dart';
 import 'package:flow/pages/login_view.dart';
 

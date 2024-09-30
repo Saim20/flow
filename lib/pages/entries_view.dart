@@ -1,11 +1,11 @@
-import 'package:flow/pages/create_client_view.dart';
+import 'package:flow/pages/create_lead_view.dart';
 import 'package:flow/pages/create_task_view.dart';
 import 'package:flow/widgets/card_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/pages/create_process_view.dart';
 import 'package:flow/pages/create_project_view.dart';
-import 'package:flow/services/data_controller.dart';
+import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/pages/account_entry_view.dart';
 import 'package:flow/data/theme.dart';
@@ -75,9 +75,9 @@ class _EntriesViewState extends State<EntriesView> {
                   },
                   icon: Icons.schedule_send,
                   label: 'Add Project',
-                  textColor: Colors.white,
-                  iconColor: Colors.white,
-                  backgroundColor: Colors.orange[600]!,
+                  textColor: blue6,
+                  iconColor: blue6,
+                  backgroundColor: Colors.white,
                 ),
                 CardButton(
                   onPressed: () {
@@ -85,9 +85,9 @@ class _EntriesViewState extends State<EntriesView> {
                   },
                   icon: Icons.calendar_month,
                   label: 'Add Task',
-                  textColor: Colors.white,
-                  iconColor: Colors.white,
-                  backgroundColor: Colors.green[600]!,
+                  textColor: blue6,
+                  iconColor: blue6,
+                  backgroundColor: Colors.white,
                 ),
                 CardButton(
                   onPressed: () {
@@ -95,20 +95,19 @@ class _EntriesViewState extends State<EntriesView> {
                   },
                   icon: Icons.settings,
                   label: 'Add Process',
-                  textColor: Colors.white,
-                  iconColor: Colors.white,
-                  backgroundColor: vibrantBlue,
+                  textColor: blue6,
+                  iconColor: blue6,
+                  backgroundColor: Colors.white,
                 ),
                 CardButton(
                   onPressed: () {
-                    // Go to Add Client
-                    context.push(CreateClientView.routeName);
+                    context.push(CreateLeadView.routeName);
                   },
                   icon: Icons.corporate_fare,
-                  label: 'Add Client',
-                  textColor: Colors.white,
-                  iconColor: Colors.white,
-                  backgroundColor: Colors.purple[600]!,
+                  label: 'Add Lead',
+                  textColor: blue6,
+                  iconColor: blue6,
+                  backgroundColor: Colors.white,
                 ),
               ],
             ),

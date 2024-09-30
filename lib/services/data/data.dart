@@ -1,3 +1,4 @@
+import 'package:flow/pages/attendance_view.dart';
 import 'package:flow/pages/employee_profile_view.dart';
 import 'package:flow/pages/entries_view.dart';
 import 'package:flow/pages/hr_view.dart';
@@ -68,5 +69,10 @@ List<PageGroup> allPages = [
     groupName: 'Leave Tracker',
     pages: [],
     route: LeaveTrackerView.routeName,
+  ),
+  PageGroup(
+    groupName: 'Attendance',
+    pages: [],
+    route: AttendanceView.routeName,
   ),
 ];

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/helpers/image_error_builder.dart';
-import 'package:flow/services/auth_controller.dart';
+import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';

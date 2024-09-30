@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/auth_controller.dart';
+import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/validators.dart';
 import 'package:flow/pages/setter.dart';
