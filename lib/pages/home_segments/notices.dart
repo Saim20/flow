@@ -109,7 +109,7 @@ class _NewsTileState extends State<NewsTile> {
               widget.news.title,
               maxLines: 1,
               style: TextStyle(
-                color: textColor,
+                color: blue5,
                 fontWeight: isRead ? null : FontWeight.bold,
               ),
             ),

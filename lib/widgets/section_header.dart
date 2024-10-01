@@ -1,3 +1,4 @@
+import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flutter/material.dart';
 
@@ -14,8 +15,9 @@ class SectionHeader extends StatelessWidget {
         title,
         style: const TextStyle(
           fontSize: 25,
-          color: Colors.black,
           fontWeight: FontWeight.bold,
+          fontFamily: 'Inter',
+          color: blue5,
         ),
       ),
     );

@@ -23,8 +23,8 @@ class LeaveTrackerView extends StatelessWidget {
           Row(
             children: [
               CardButton(
-                textColor: blue6,
-                iconColor: blue6,
+                textColor: blue5,
+                iconColor: blue5,
                 backgroundColor: Colors.white,
                 onPressed: () {
                   // Go to Leave Application

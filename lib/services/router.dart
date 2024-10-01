@@ -2,6 +2,7 @@ import 'package:flow/models/leave_request.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/models/notice.dart';
 import 'package:flow/pages/add_notice_view.dart';
+import 'package:flow/pages/admin_entry_view.dart';
 import 'package:flow/pages/attendance_view.dart';
 import 'package:flow/pages/lead_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
@@ -161,9 +162,9 @@ class AppRouter {
               ),
             ),
             GoRoute(
-              path: HrView.routeName,
+              path: Tables.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
-                child: HrView(),
+                child: Tables(),
               ),
             ),
             GoRoute(
@@ -218,6 +219,12 @@ class AppRouter {
               path: AttendanceView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
                 child: AttendanceView(),
+              ),
+            ),
+            GoRoute(
+              path: AdminEntryView.routeName,
+              pageBuilder: (context, state) => const NoTransitionPage(
+                child: AdminEntryView(),
               ),
             ),
             GoRoute(

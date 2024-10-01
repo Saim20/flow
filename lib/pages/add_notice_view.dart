@@ -111,7 +111,7 @@ class _AddNoticeViewState extends State<AddNoticeView> {
               }
             },
             style: const ButtonStyle(
-              backgroundColor: WidgetStatePropertyAll(textColor),
+              backgroundColor: WidgetStatePropertyAll(blue5),
               foregroundColor: WidgetStatePropertyAll(Colors.white),
             ),
             label: const Text('Add Attachments'),

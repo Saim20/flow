@@ -1,4 +1,4 @@
-import 'package:flow/pages/attendance_view.dart';
+import 'package:flow/pages/admin_entry_view.dart';
 import 'package:flow/pages/employee_profile_view.dart';
 import 'package:flow/pages/entries_view.dart';
 import 'package:flow/pages/hr_view.dart';
@@ -53,26 +53,21 @@ List<PageGroup> allPages = [
     route: EntriesView.routeName,
   ),
   PageGroup(
+    groupName: 'Admin Entry',
+    pages: [],
+    route: AdminEntryView.routeName,
+  ),
+  PageGroup(
+    groupName: 'Tables',
+    pages: [],
+    route: Tables.routeName,
+  ),
+  PageGroup(
     groupName: 'Reports',
     pages: [
       'Tasks',
       'Reports',
     ],
     route: ReportsView.routeName,
-  ),
-  PageGroup(
-    groupName: 'Clients & HR',
-    pages: [],
-    route: HrView.routeName,
-  ),
-  PageGroup(
-    groupName: 'Leave Tracker',
-    pages: [],
-    route: LeaveTrackerView.routeName,
-  ),
-  PageGroup(
-    groupName: 'Attendance',
-    pages: [],
-    route: AttendanceView.routeName,
   ),
 ];

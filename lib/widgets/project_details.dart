@@ -1,3 +1,4 @@
+import 'package:flow/data/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/data/data_controller.dart';
@@ -39,6 +40,7 @@ class ProjectDetails extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 25,
                         fontWeight: FontWeight.bold,
+                        color: blue5,
                       ),
                     ),
                     const SizedBox(width: 10),

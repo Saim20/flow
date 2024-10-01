@@ -59,7 +59,7 @@ class _AccountEntryViewState extends State<AccountEntryView> {
                   },
                   style: const ButtonStyle(
                     backgroundColor: MaterialStatePropertyAll(
-                      textColor,
+                      blue5,
                     ),
                     foregroundColor: MaterialStatePropertyAll(
                       Colors.white,

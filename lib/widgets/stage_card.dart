@@ -44,6 +44,7 @@ class StageCard extends StatelessWidget {
                           style: const TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 19,
+                            color: blue5,
                           ),
                         ),
                       ],

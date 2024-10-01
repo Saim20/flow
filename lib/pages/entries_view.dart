@@ -46,20 +46,9 @@ class _EntriesViewState extends State<EntriesView> {
 
   @override
   Widget build(BuildContext context) {
-    const edgeInsets = EdgeInsets.fromLTRB(40, 10, 40, 0);
     return Center(
       child: ListView(
         children: [
-          const Padding(
-            padding: edgeInsets,
-            child: Text(
-              'Data Entry Made Easy!',
-              style: TextStyle(
-                fontSize: 30,
-                color: vibrantBlue,
-              ),
-            ),
-          ),
           const Padding(
             padding: EdgeInsets.only(top: 10),
             child: SectionHeader(title: 'Scheduler'),
@@ -75,8 +64,8 @@ class _EntriesViewState extends State<EntriesView> {
                   },
                   icon: Icons.schedule_send,
                   label: 'Add Project',
-                  textColor: blue6,
-                  iconColor: blue6,
+                  textColor: blue5,
+                  iconColor: blue5,
                   backgroundColor: Colors.white,
                 ),
                 CardButton(
@@ -85,8 +74,8 @@ class _EntriesViewState extends State<EntriesView> {
                   },
                   icon: Icons.calendar_month,
                   label: 'Add Task',
-                  textColor: blue6,
-                  iconColor: blue6,
+                  textColor: blue5,
+                  iconColor: blue5,
                   backgroundColor: Colors.white,
                 ),
                 CardButton(
@@ -95,8 +84,8 @@ class _EntriesViewState extends State<EntriesView> {
                   },
                   icon: Icons.settings,
                   label: 'Add Process',
-                  textColor: blue6,
-                  iconColor: blue6,
+                  textColor: blue5,
+                  iconColor: blue5,
                   backgroundColor: Colors.white,
                 ),
                 CardButton(
@@ -105,8 +94,8 @@ class _EntriesViewState extends State<EntriesView> {
                   },
                   icon: Icons.corporate_fare,
                   label: 'Add Lead',
-                  textColor: blue6,
-                  iconColor: blue6,
+                  textColor: blue5,
+                  iconColor: blue5,
                   backgroundColor: Colors.white,
                 ),
               ],

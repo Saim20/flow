@@ -2,19 +2,20 @@ import 'package:flow/helpers/styles.dart';
 import 'package:flow/pages/lead_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
 import 'package:flow/services/data/data_controller.dart';
+import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class HrView extends StatefulWidget {
-  const HrView({super.key});
+class Tables extends StatefulWidget {
+  const Tables({super.key});
 
-  static const routeName = '/hr';
+  static const routeName = '/tables';
 
   @override
-  State<HrView> createState() => _HrViewState();
+  State<Tables> createState() => _TablesState();
 }
 
-class _HrViewState extends State<HrView> {
+class _TablesState extends State<Tables> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -59,16 +60,7 @@ class _HrViewState extends State<HrView> {
                     ));
               }),
               const SizedBox(height: 20.0),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: defaultPadding),
-                child: Text(
-                  'Employees',
-                  style: TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
+              SectionHeader(title: 'Employees'),
               Padding(
                 padding: const EdgeInsets.all(defaultPadding),
                 child: Table(
@@ -157,16 +149,7 @@ class _HrViewState extends State<HrView> {
               ),
               // * view all leads
               const SizedBox(height: 20),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: defaultPadding),
-                child: Text(
-                  'Leads',
-                  style: TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
+              SectionHeader(title: 'Leads'),
               const SizedBox(height: 20),
               ListView.builder(
                 shrinkWrap: true,

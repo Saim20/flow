@@ -1,3 +1,4 @@
+import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
@@ -74,10 +75,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Process Name:',
-                  style: blueHeadingStyle,
-                ),
+                SectionHeader(title: 'Process Name'),
                 const SizedBox(height: 10),
                 TextFormField(
                   controller: nameController,
@@ -93,10 +91,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                   },
                 ),
                 const SizedBox(height: 20),
-                const Text(
-                  'Process Description:',
-                  style: blueHeadingStyle,
-                ),
+                SectionHeader(title: 'Process Description'),
                 const SizedBox(height: 10),
                 TextFormField(
                   controller: descriptionController,
@@ -190,7 +185,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Stages:', style: blueHeadingStyle),
+                        SectionHeader(title: 'Stages'),
                         const SizedBox(width: 10),
                         ElevatedButton.icon(
                           onPressed: () {
@@ -261,8 +256,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text('Stage ${index + 1}:',
-                                    style: boldTextStyle),
+                                SectionHeader(title: 'Stage ${index + 1}'),
                                 IconButton(
                                   onPressed: () {
                                     setState(() {
@@ -298,7 +292,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                               ),
                             ),
                             const SizedBox(height: 10),
-                            const Text('Description:', style: boldTextStyle),
+                            SectionHeader(title: 'Description'),
                             const SizedBox(width: 20),
                             // Stage Description
                             TextFormField(

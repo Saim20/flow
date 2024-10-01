@@ -24,31 +24,47 @@ class CardButton extends StatelessWidget {
       padding: const EdgeInsets.only(right: 10, bottom: 10),
       child: InkWell(
         onTap: onPressed,
-        child: Card(
-          color: onPressed == null ? Colors.grey : backgroundColor,
-          child: SizedBox(
-            height: 150,
-            width: 200,
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Icon(
-                    icon,
-                    color: onPressed == null ? Colors.white : iconColor,
-                    size: 40,
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: onPressed == null ? Colors.white : textColor,
+        child: Container(
+          decoration: BoxDecoration(boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.2),
+              spreadRadius: 0,
+              blurRadius: 8,
+            ),
+          ]),
+          child: Card(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+              side: BorderSide.none,
+            ),
+            elevation: 0,
+            color: onPressed == null ? Colors.grey : backgroundColor,
+            child: SizedBox(
+              height: 140,
+              width: 180,
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(
+                      icon,
+                      color: onPressed == null ? Colors.white : iconColor,
+                      size: 40,
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 10),
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w300,
+                        color: onPressed == null ? Colors.white : textColor,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

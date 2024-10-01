@@ -57,16 +57,6 @@ class _ReportsViewState extends State<ReportsView> {
     return ListView(
       children: [
         const Padding(
-          padding: edgeInsets,
-          child: Text(
-            'Let Data Maximize Your Profits!',
-            style: TextStyle(
-              fontSize: 30,
-              color: vibrantBlue,
-            ),
-          ),
-        ),
-        const Padding(
           padding: EdgeInsets.only(top: 10),
           child: SectionHeader(title: 'Tasks'),
         ),

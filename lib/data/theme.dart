@@ -5,7 +5,6 @@ const Color darkBlue = Color.fromARGB(255, 25, 45, 70);
 
 const Color buttonColor = Color.fromARGB(255, 0xFF, 0xC7, 0x00);
 const Color textButtonColor = Color.fromARGB(255, 0xff, 0xab, 0x2c);
-const Color textColor = Color.fromARGB(255, 0x00, 0x25, 0x68);
 const Color iconColor = Color.fromARGB(255, 143, 143, 143);
 const Color secondarybackgroundColor = Color.fromARGB(100, 0xe3, 0xf3, 0xff);
 const Color blue1 = Color.fromARGB(255, 227, 243, 255);
@@ -28,7 +27,6 @@ ColorScheme colorScheme = ColorScheme.fromSeed(seedColor: blue5);
 InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
   fillColor: blue1,
   filled: true,
-  hintStyle: const TextStyle(color: textColor),
   floatingLabelStyle: TextStyle(
     backgroundColor: Colors.grey[300],
   ),
@@ -48,21 +46,24 @@ InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
 ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
   style: ButtonStyle(
     backgroundColor: WidgetStateProperty.all(buttonColor),
-    foregroundColor: const WidgetStatePropertyAll(textColor),
+    foregroundColor: const WidgetStatePropertyAll(blue5),
     elevation: const WidgetStatePropertyAll(0),
   ),
 );
 
 TextButtonThemeData textButtonTheme = TextButtonThemeData(
   style: ButtonStyle(
-    foregroundColor: WidgetStateProperty.all(textColor), //changed to blue
+    foregroundColor: WidgetStateProperty.all(blue5), //changed to blue
   ),
 );
 
 IconThemeData iconTheme = const IconThemeData(color: iconColor);
 
-TextTheme textTheme =
-    const TextTheme().apply(bodyColor: textColor, displayColor: textColor);
+TextTheme textTheme = const TextTheme().apply(
+  bodyColor: blue5,
+  displayColor: blue5,
+  fontFamily: 'Inter',
+);
 
 BottomNavigationBarThemeData bottomNavigationBarTheme =
     const BottomNavigationBarThemeData(

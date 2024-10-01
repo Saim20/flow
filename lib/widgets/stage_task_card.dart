@@ -1,3 +1,4 @@
+import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/colors.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +9,6 @@ import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/pages/create_task_view.dart';
 import 'package:flow/pages/task_details_view.dart';
-import 'package:flow/data/theme.dart';
 import 'package:flow/widgets/loading_icon_button.dart';
 
 class StageTaskCard extends StatelessWidget {
@@ -156,7 +156,7 @@ class StageTaskCard extends StatelessWidget {
                               fontSize: 13,
                               color: task.deadline.isBefore(DateTime.now())
                                   ? Colors.red[400]
-                                  : textColor,
+                                  : blue5,
                             ),
                           ),
                         ],

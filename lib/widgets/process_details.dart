@@ -1,3 +1,4 @@
+import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/pages/create_process_view.dart';
@@ -30,6 +31,7 @@ class ProcessDetails extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 25,
                   fontWeight: FontWeight.bold,
+                  color: blue5,
                 ),
               ),
               const SizedBox(width: 10),

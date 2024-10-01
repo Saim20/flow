@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flow/models/features.dart';
@@ -48,13 +49,13 @@ class UpUser {
         profilePicture: map['profile_picture_url'] == null
             ? const AssetImage('assets/images/default_user.png')
                 as ImageProvider
-            : NetworkImage(
+            : CachedNetworkImageProvider(
                 map['profile_picture_url'],
               ) as ImageProvider,
         features: features,
         address: map['address'],
         department: map['department'],
-        designation: map['designation'],  
+        designation: map['designation'],
       );
     } catch (e) {
       rethrow;
