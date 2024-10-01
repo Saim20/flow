@@ -1,8 +1,7 @@
 import 'package:flow/pages/admin_entry_view.dart';
 import 'package:flow/pages/employee_profile_view.dart';
 import 'package:flow/pages/entries_view.dart';
-import 'package:flow/pages/hr_view.dart';
-import 'package:flow/pages/leave_tracker_view.dart';
+import 'package:flow/pages/tables_view.dart';
 import 'package:flow/pages/reports_view.dart';
 import 'package:flow/pages/setter.dart';
 

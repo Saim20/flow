@@ -1,7 +1,6 @@
 import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/pages/attendance_view.dart';
-import 'package:flow/pages/leave_application_view.dart';
 import 'package:flow/pages/leave_tracker_view.dart';
 import 'package:flow/widgets/card_button.dart';
 import 'package:flow/widgets/section_header.dart';

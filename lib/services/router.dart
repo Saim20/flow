@@ -7,7 +7,7 @@ import 'package:flow/pages/attendance_view.dart';
 import 'package:flow/pages/lead_details_view.dart';
 import 'package:flow/pages/employee_edit_view.dart';
 import 'package:flow/pages/employee_profile_view.dart';
-import 'package:flow/pages/hr_view.dart';
+import 'package:flow/pages/tables_view.dart';
 import 'package:flow/pages/leave_application_details_view.dart';
 import 'package:flow/pages/leave_application_view.dart';
 import 'package:flow/pages/leave_tracker_view.dart';
