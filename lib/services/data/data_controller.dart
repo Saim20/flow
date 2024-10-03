@@ -15,7 +15,6 @@ import 'package:flow/models/process.dart';
 import 'package:flow/models/project.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/models/up_user.dart';
-import 'package:geocode/geocode.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final dataController = DataController();

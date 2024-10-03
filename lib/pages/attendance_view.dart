@@ -71,7 +71,7 @@ class AttendanceView extends StatelessWidget {
                                 String state = address.region ?? 'N/A';
                                 String country = address.countryName ?? 'N/A';
                                 String concatenatedAddress =
-                                    '${streetAddress == null ? '' : '$streetAddress, '}$city, $state, $country';
+                                    '${address.streetAddress == null ? '' : '$streetAddress, '}$city, $state, $country';
                                 Color accuracyColor = Colors.green;
                                 if (position.accuracy > 200) {
                                   accuracyColor = Colors.yellow;

@@ -115,7 +115,7 @@ class _EntriesViewState extends State<EntriesView> {
                 ...inAppEntries.map(
                   (entry) => EntryButton(
                     title: entry,
-                    backgroundColor: vibrantBlue,
+                    backgroundColor: blue5,
                     foregroundColor: Colors.white,
                     onPressed: () {
                       GoRouter.of(context).go(
