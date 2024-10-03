@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_storage/firebase_storage.dart' as fb_storage;
+import 'package:flow/models/check_in.dart';
 import 'package:flow/models/leave_request.dart';
 import 'package:flow/models/notice.dart';
 import 'package:flutter/foundation.dart';
@@ -14,6 +15,7 @@ import 'package:flow/models/process.dart';
 import 'package:flow/models/project.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/models/up_user.dart';
+import 'package:geocode/geocode.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final dataController = DataController();
@@ -919,5 +921,48 @@ class DataController with ChangeNotifier {
       log(e.toString());
       return 'Failed to reject leave request';
     }
+  }
+
+  Future<List<CheckIn>> getTodaysCheckIns() {
+    final today = DateTime.now();
+    final calculatedToday = DateTime(today.year, today.month, today.day);
+    final result = companyDoc!
+        .collection('daily_accounts')
+        .where('uid', isEqualTo: authController.user!.uid)
+        .where('date', isEqualTo: calculatedToday)
+        .get();
+    return result.then((value) {
+      List<CheckIn> checkIns = [];
+      for (var doc in value.docs) {
+        checkIns.add(CheckIn.fromMap(doc.data()));
+      }
+      return checkIns;
+    });
+  }
+
+  Future<String> checkIn({
+    required double latitude,
+    required double longitude,
+    required String site,
+    required double distance,
+    String? address,
+  }) {
+    final today = DateTime.now();
+    final calculatedToday = DateTime(today.year, today.month, today.day);
+    final data = {
+      'uid': authController.user!.uid,
+      'checkInTime': DateTime.now(),
+      'latitude': latitude,
+      'longitude': longitude,
+      'date': calculatedToday,
+      'site': site,
+      'distance': distance,
+      'address': address,
+    };
+    return companyDoc!.collection('daily_accounts').add(data).then((value) {
+      return 'success';
+    }).catchError((e) {
+      return 'Failed to check in';
+    });
   }
 }

@@ -1,24 +1,23 @@
 import 'dart:developer';
 
 import 'package:flow/helpers/calculators.dart';
+import 'package:flow/helpers/date_time_helpers.dart';
+import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
+import 'package:flow/models/check_in.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/services/location_controller.dart';
 import 'package:flow/widgets/error_component.dart';
+import 'package:flow/widgets/loading_button.dart';
 import 'package:flutter/material.dart';
 import 'package:geocode/geocode.dart';
 import 'package:geolocator/geolocator.dart';
 
-class AttendanceView extends StatefulWidget {
+class AttendanceView extends StatelessWidget {
   const AttendanceView({super.key});
 
   static const routeName = '/attendance';
 
-  @override
-  State<AttendanceView> createState() => _AttendanceViewState();
-}
-
-class _AttendanceViewState extends State<AttendanceView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,6 +29,7 @@ class _AttendanceViewState extends State<AttendanceView> {
           padding: const EdgeInsets.symmetric(
               horizontal: defaultPadding, vertical: defaultPadding10),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
               FutureBuilder(
@@ -70,6 +70,8 @@ class _AttendanceViewState extends State<AttendanceView> {
                                 String city = address.city ?? 'N/A';
                                 String state = address.region ?? 'N/A';
                                 String country = address.countryName ?? 'N/A';
+                                String concatenatedAddress =
+                                    '${streetAddress == null ? '' : '$streetAddress, '}$city, $state, $country';
                                 Color accuracyColor = Colors.green;
                                 if (position.accuracy > 200) {
                                   accuracyColor = Colors.yellow;
@@ -96,7 +98,7 @@ class _AttendanceViewState extends State<AttendanceView> {
                                             ),
                                             const SizedBox(width: 10),
                                             Text(
-                                              'Deviation: ${position.accuracy.round()} metres',
+                                              'In range: ${position.accuracy.round()} metres',
                                             ),
                                           ],
                                         ),
@@ -174,6 +176,7 @@ class _AttendanceViewState extends State<AttendanceView> {
                                         child: DistanceWidget(
                                           lat1: position.latitude,
                                           lon1: position.longitude,
+                                          address: concatenatedAddress,
                                         ),
                                       ),
                                     ),
@@ -187,7 +190,69 @@ class _AttendanceViewState extends State<AttendanceView> {
                     }
                   }),
               const SizedBox(height: 20),
-              const Text('No attendance data available'),
+              FutureBuilder(
+                future: dataController.getTodaysCheckIns(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const CircularProgressIndicator();
+                  } else if (snapshot.hasError) {
+                    log(snapshot.error.toString());
+                    return ErrorComponent(
+                      icon: Icons.error,
+                      text: 'Could not fetch check-ins!',
+                    );
+                  } else {
+                    final checkIns = snapshot.data as List<CheckIn>;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Today\'s Check-Ins',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 22,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        if (checkIns.isEmpty)
+                          const Text('No check-ins yet!')
+                        else
+                          Column(
+                            children: checkIns
+                                .map(
+                                  (checkIn) => Card(
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 15, vertical: 10),
+                                      child: Row(
+                                        children: [
+                                          Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                'Time: ${dateTimeToDDMMMMYYYY(checkIn.checkInTime)}',
+                                              ),
+                                              Text(
+                                                'Site: ${checkIn.site}',
+                                              ),
+                                              Text(
+                                                'Distance: ${checkIn.distance}',
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                      ],
+                    );
+                  }
+                },
+              ),
             ],
           ),
         ),
@@ -201,10 +266,12 @@ class DistanceWidget extends StatefulWidget {
     super.key,
     required this.lat1,
     required this.lon1,
+    this.address,
   });
 
   final double lat1;
   final double lon1;
+  final String? address;
 
   @override
   State<DistanceWidget> createState() => _DistanceWidgetState();
@@ -272,8 +339,21 @@ class _DistanceWidgetState extends State<DistanceWidget> {
                 ),
               ),
               const SizedBox(width: 20),
-              ElevatedButton(
-                onPressed: () {},
+              LoadingButton(
+                onPressed: () async {
+                  final result = await dataController.checkIn(
+                    latitude: widget.lat1,
+                    longitude: widget.lon1,
+                    site: selectedSite,
+                    distance: distance.toDouble(),
+                    address: widget.address,
+                  );
+                  resultProcessor(
+                    result: result,
+                    successMessage: 'Checked in',
+                    context: context,
+                  );
+                },
                 child: const Text('Check In'),
               ),
             ],
