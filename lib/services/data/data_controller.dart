@@ -33,6 +33,8 @@ class DataController with ChangeNotifier {
   Map<String, Lead> leads = {};
   Map<String, Process> processes = {};
 
+  Map<String, GeoPoint> sites = {};
+
   List<String> departments = [];
   List<String> designations = [];
 
@@ -49,11 +51,11 @@ class DataController with ChangeNotifier {
     await initializeCompanyData().then((value) {
       if (value == 'success') {
         log('Company data initialized');
-        retrieveCompanyTasks();
       } else {
         log('Failed to initialize company data');
       }
     });
+    await retrieveCompanyTasks();
     await retrieveCompanyProjects();
     await retrieveCompanyLeads();
     await retrieveCompanyProcesses();
@@ -303,6 +305,10 @@ class DataController with ChangeNotifier {
           final data = value.data()!;
           departments = List.from(data['departments']);
           designations = List.from(data['designations']);
+          final sites = data['sites'];
+          for (var site in sites.keys) {
+            this.sites[site] = sites[site];
+          }
         }
       });
       return 'success';

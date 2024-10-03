@@ -75,13 +75,13 @@ BottomNavigationBarThemeData bottomNavigationBarTheme =
 );
 
 CardTheme cardTheme = const CardTheme(
-  elevation: 5,
+  elevation: 4,
   color: cardColor,
   shape: RoundedRectangleBorder(
     borderRadius: BorderRadius.all(Radius.circular(15)),
     side: BorderSide(
       color: Colors.grey,
-      width: 0.5,
+      width: 0.2,
     ),
   ),
 );
