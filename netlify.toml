@@ -7,7 +7,7 @@
 
 [build]
 
-command = "flutter build web --release"
+command = "flutter build web --wasm --release"
 publish = "build/web"
 
 [[headers]]
