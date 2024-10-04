@@ -264,13 +264,30 @@ class _CheckInsState extends State<CheckIns> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Time: ${dateTimeToDDMMMMYYYY(checkIn.checkInTime)}',
+                                      'Time: ${dateTimeToDDMMMMYYYYWithTimeInAmPm(checkIn.checkInTime)}',
                                     ),
                                     Text(
                                       'Site: ${checkIn.site}',
                                     ),
                                     Text(
                                       'Distance: ${checkIn.distance}',
+                                    ),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          'Type: ',
+                                        ),
+                                        Text(
+                                          checkIn.type == 'checkIn'
+                                              ? 'Check In'
+                                              : 'Check Out',
+                                          style: TextStyle(
+                                            color: checkIn.type == 'checkIn'
+                                                ? Colors.green
+                                                : Colors.red,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),

@@ -68,3 +68,8 @@ String dateTimeToDDMMMMYYYY(DateTime date) {
   // DateTime to MonthName YYYY
   return '${date.day} ${monthName(date.month)}, ${date.year}';
 }
+
+String dateTimeToDDMMMMYYYYWithTimeInAmPm(DateTime date) {
+  // DateTime to MonthName YYYY
+  return '${date.day} ${monthName(date.month)}, ${date.year} ${date.hour%12}:${date.minute} ${date.hour>12?"PM":"AM"}';
+}
