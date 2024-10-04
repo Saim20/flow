@@ -1,5 +1,6 @@
 class CheckIn {
   String uid;
+  String type;
   DateTime checkInTime;
   DateTime date;
   double latitude;
@@ -17,7 +18,22 @@ class CheckIn {
     required this.site,
     required this.distance,
     this.address,
+    this.type = 'checkIn',
   });
+
+  Map<String, dynamic> toMap() {
+    return {
+      'uid': uid,
+      'date': date,
+      'checkInTime': checkInTime,
+      'latitude': latitude,
+      'longitude': longitude,
+      'site': site,
+      'distance': distance,
+      'address': address,
+      'type': type,
+    };
+  }
 
   factory CheckIn.fromMap(Map<String, dynamic> data) {
     return CheckIn(
@@ -29,6 +45,7 @@ class CheckIn {
       site: data['site'],
       distance: data['distance'],
       address: data['address'],
+      type: data['type'],
     );
   }
 }

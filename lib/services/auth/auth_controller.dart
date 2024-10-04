@@ -1,14 +1,12 @@
 import 'dart:developer';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flow/services/data/data_controller.dart';
+import 'package:flutter/material.dart';
 import 'package:flow/models/up_user.dart';
 import 'package:flow/services/auth/auth_service.dart';
 
-final authController = AuthController(AuthService(
-  dataController,
-));
+final authController = AuthController(AuthService());
 
 class AuthController with ChangeNotifier {
   final AuthService _authService;
@@ -45,9 +43,9 @@ class AuthController with ChangeNotifier {
 
   void postLoginRoutine() {
     if (user!.company != null) {
-      _authService.companyPostLogin();
+      dataController.companyPostLogin();
     } else {
-      _authService.userPostLogin();
+      dataController.userPostLogin();
     }
     notifyListeners();
   }
@@ -100,9 +98,9 @@ class AuthController with ChangeNotifier {
         uid: currentUser.uid,
       );
       if (user!.company == null) {
-        _authService.userPostLogin();
+        dataController.userPostLogin();
       } else {
-        _authService.companyPostLogin();
+        dataController.companyPostLogin();
       }
       notifyListeners();
       return 'success';

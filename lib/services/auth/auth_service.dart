@@ -8,10 +8,8 @@ import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/up_user.dart';
 
 class AuthService {
-  final DataController _dataController;
   final _auth = FirebaseAuth.instance;
 
-  AuthService(this._dataController);
 
   void authListener(Function(User?) listener) {
     _auth.authStateChanges().listen(
@@ -25,14 +23,7 @@ class AuthService {
     );
   }
 
-  companyPostLogin() {
-    _dataController.companyPostLogin();
-  }
 
-  userPostLogin() {
-    // * Use if required
-    _dataController.userPostLogin();
-  }
 
   Future<User?> signUp(String email, String password, String fullName,
       String phoneNumber) async {
@@ -119,7 +110,7 @@ class AuthService {
 
   Future<UpUser?> listenToUser(
       {required String id, required Function(UpUser user) listener}) async {
-    return await _dataController.listenToUser(id: id, listener: listener);
+    return await dataController.listenToUser(id: id, listener: listener);
   }
 
   void sendPasswordResetEmail(String email) {
@@ -138,7 +129,7 @@ class AuthService {
     String? profilePictureUrl,
   }) {
     // * Create user in database if user does not exist
-    _dataController.createUser(
+    dataController.createUser(
       email: email,
       fullName: fullName,
       phoneNumber: phoneNumber,

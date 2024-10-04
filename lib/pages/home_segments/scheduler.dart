@@ -1,40 +1,144 @@
+import 'package:flow/helpers/responsiveness.dart';
+import 'package:flow/helpers/styles.dart';
+import 'package:flow/models/project.dart';
 import 'package:flow/widgets/process_details.dart';
+import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/widgets/project_details.dart';
 
-class Scheduler extends StatelessWidget {
+class Scheduler extends StatefulWidget {
   const Scheduler({super.key});
 
   @override
+  State<Scheduler> createState() => _SchedulerState();
+}
+
+class _SchedulerState extends State<Scheduler> {
+  String? selectedProcess;
+  String? selectedProject;
+
+  TextEditingController projectController = TextEditingController();
+  TextEditingController processController = TextEditingController();
+
+  @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-        listenable: dataController,
-        builder: (context, child) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ...dataController.processes.values.map(
-                (process) {
-                  return ProcessDetails(
-                    process: process,
-                  );
-                },
-              ),
-              const Divider(
-                height: 15,
-                thickness: 4,
-              ),
-              const SizedBox(height: 10),
-              ...dataController.projects.values.map((project) {
-                return ProjectDetails(
-                  project: project,
-                );
-              }),
-            ],
-          );
-        });
+    return Column(
+      children: [
+        ListenableBuilder(
+          listenable: dataController,
+          builder: (context, child) {
+            if (selectedProcess == null) {
+              if (dataController.processes.isNotEmpty) {
+                selectedProcess = dataController.processes.values.first.id;
+              } else {
+                return const Center(child: Text('No processes available'));
+              }
+            }
+            Process process = dataController.processes[selectedProcess]!;
+            processController.text = process.name;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Row(
+                    children: [
+                      SectionHeader(title: 'Process: '),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: DropdownMenu<String>(
+                          width: screenWidth(context),
+                          dropdownMenuEntries: [
+                            for (var process in dataController.processes.values)
+                              DropdownMenuEntry<String>(
+                                value: process.id!,
+                                label: process.name,
+                              )
+                          ],
+                          label: Text('Selected Process'),
+                          controller: processController,
+                          onSelected: (value) {
+                            setState(() {
+                              selectedProcess = value!;
+                            });
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ProcessDetails(process: process),
+              ],
+            );
+          },
+        ),
+        const Divider(
+          height: 15,
+          thickness: 4,
+        ),
+        const SizedBox(height: 10),
+        ListenableBuilder(
+          listenable: dataController,
+          builder: (context, child) {
+            if (selectedProject == null) {
+              if (dataController.projects.isNotEmpty) {
+                selectedProject = dataController.projects.values.first.id;
+              } else {
+                return const Center(child: Text('No projects available'));
+              }
+            }
+            Project project = dataController.projects[selectedProject]!;
+            projectController.text = project.name;
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Row(
+                    children: [
+                      SectionHeader(title: 'Project: '),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: DropdownMenu<String>(
+                          width: screenWidth(context),
+                          dropdownMenuEntries: [
+                            for (var project in dataController.projects.values)
+                              DropdownMenuEntry<String>(
+                                value: project.id!,
+                                label: project.name,
+                              )
+                          ],
+                          label: Text('Selected Project'),
+                          controller: projectController,
+                          onSelected: (value) {
+                            setState(() {
+                              selectedProject = value!;
+                            });
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      ElevatedButton(
+                        onPressed: () {},
+                        child: const Text('Sort & Filter'),
+                      ),
+                      const SizedBox(width: defaultPadding),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ProjectDetails(project: project),
+              ],
+            );
+          },
+        ),
+      ],
+    );
   }
 }
 

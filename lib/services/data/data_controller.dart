@@ -929,6 +929,7 @@ class DataController with ChangeNotifier {
         .collection('daily_accounts')
         .where('uid', isEqualTo: authController.user!.uid)
         .where('date', isEqualTo: calculatedToday)
+        .orderBy('checkInTime', descending: true)
         .get();
     return result.then((value) {
       List<CheckIn> checkIns = [];
@@ -940,25 +941,9 @@ class DataController with ChangeNotifier {
   }
 
   Future<String> checkIn({
-    required double latitude,
-    required double longitude,
-    required String site,
-    required double distance,
-    String? address,
+    required CheckIn checkIn,
   }) {
-    final today = DateTime.now();
-    final calculatedToday = DateTime(today.year, today.month, today.day);
-    final data = {
-      'uid': authController.user!.uid,
-      'checkInTime': DateTime.now(),
-      'latitude': latitude,
-      'longitude': longitude,
-      'date': calculatedToday,
-      'site': site,
-      'distance': distance,
-      'address': address,
-    };
-    return companyDoc!.collection('daily_accounts').add(data).then((value) {
+    return companyDoc!.collection('daily_accounts').add(checkIn.toMap()).then((value) {
       return 'success';
     }).catchError((e) {
       return 'Failed to check in';
