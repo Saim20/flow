@@ -116,9 +116,13 @@ class _NewsTileState extends State<NewsTile> {
             subtitle: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  maxLines: 2,
-                  widget.news.description,
+                Expanded(
+                  child: Text(
+                    widget.news.description,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    // style: const TextStyle(color: Colors.grey),
+                  ),
                 ),
                 const SizedBox(
                   width: 10,

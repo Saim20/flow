@@ -24,14 +24,6 @@ class StageTaskCard extends StatelessWidget {
     return ListenableBuilder(
         listenable: dataController,
         builder: (context, child) {
-          late Task task;
-          if (this.task.projectId != null) {
-            task = dataController.projectTasks[this.task.id]!;
-          } else if (this.task.processId != null) {
-            task = dataController.processTasks[this.task.id]!;
-          } else {
-            task = dataController.departmentTasks[this.task.id]!;
-          }
           return InkWell(
             onTap: () {
               context.push(TaskDetailsView.routeName, extra: task);
@@ -88,7 +80,6 @@ class StageTaskCard extends StatelessWidget {
                               ),
                               // ? Popup menu
                               PopupMenuButton(
-                                color: Colors.grey[600],
                                 itemBuilder: (context) {
                                   return const [
                                     PopupMenuItem(

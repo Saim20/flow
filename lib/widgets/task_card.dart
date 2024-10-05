@@ -39,7 +39,6 @@ class TaskCard extends StatelessWidget {
             child: SizedBox(
               width: isWideScreen(context) ? 430 : screenWidth(context),
               child: Card(
-                color: getTaskStatusColor(task),
                 child: Padding(
                   padding: const EdgeInsets.all(10.0),
                   child: Column(
@@ -155,8 +154,16 @@ class TaskCard extends StatelessWidget {
                         ],
                       ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              color: getTaskStatusColor(task),
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                            width: 70,
+                            height: 10,
+                          ),
                           Text(
                             'Deadline: ${dateTimeToFormattedString(task.deadline)}',
                             style: TextStyle(

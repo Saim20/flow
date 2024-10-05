@@ -254,27 +254,29 @@ class DataController with ChangeNotifier {
       DateTime? lastChecked = prefs.getString('lastChecked') == null
           ? null
           : DateTime.parse(prefs.getString('lastChecked')!);
-      if (lastChecked == null) {
+      List<String>? memberStrings = prefs.getStringList('members');
+      if (lastChecked == null || memberStrings == null) {
         _store
             .collection('users')
             .where('company', isEqualTo: _authController!.user!.company!)
             .snapshots()
             .listen((event) async {
           if (event.docs.isNotEmpty) {
-            List<String> memberStrings = [];
             for (var doc in event.docs) {
               Member member = Member.fromMap(doc.data(), doc.id);
               members[doc.id] = member;
+            }
+            List<String> memberStrings = [];
+            for (var member in members.values) {
               memberStrings.add(member.toJson());
             }
             prefs.setStringList('members', memberStrings);
-            prefs.setString('lastChecked', DateTime.now().toString());
             notifyListeners();
           }
+          prefs.setString('lastChecked', DateTime.now().toString());
         });
       } else {
-        List<String> memberStrings = prefs.getStringList('members')!;
-        for (var element in memberStrings) {
+        for (var element in memberStrings!) {
           Member member = Member.fromJson(element);
           members[member.id] = member;
         }
@@ -296,8 +298,8 @@ class DataController with ChangeNotifier {
             prefs.setStringList('members', memberStrings);
             notifyListeners();
           }
+          prefs.setString('lastChecked', DateTime.now().toString());
         });
-        prefs.setString('lastChecked', DateTime.now().toString());
       }
 
       // ? Fetch company data
@@ -334,10 +336,8 @@ class DataController with ChangeNotifier {
             departmentTasks.clear();
             projectTasks.clear();
             processTasks.clear();
-            List<String> taskStrings = [];
             for (var doc in event.docs) {
               Task task = Task.fromMap(doc.data(), this, doc.id);
-              taskStrings.add(task.toJson());
               if (task.department != null) {
                 departmentTasks[doc.id] = task;
               }
@@ -347,6 +347,16 @@ class DataController with ChangeNotifier {
               if (task.processId != null) {
                 processTasks[doc.id] = task;
               }
+            }
+            List<String> taskStrings = [];
+            for (var task in departmentTasks.values) {
+              taskStrings.add(task.toJson());
+            }
+            for (var task in projectTasks.values) {
+              taskStrings.add(task.toJson());
+            }
+            for (var task in processTasks.values) {
+              taskStrings.add(task.toJson());
             }
             prefs.setStringList('tasks', taskStrings);
             notifyListeners();
@@ -373,10 +383,8 @@ class DataController with ChangeNotifier {
             .snapshots();
         tasksStream.listen((event) async {
           if (event.docs.isNotEmpty) {
-            List<String> taskStrings = [];
             for (var doc in event.docs) {
               Task task = Task.fromMap(doc.data(), this, doc.id);
-              taskStrings.add(task.toJson());
               if (task.department != null) {
                 departmentTasks[doc.id] = task;
               }
@@ -386,6 +394,16 @@ class DataController with ChangeNotifier {
               if (task.processId != null) {
                 processTasks[doc.id] = task;
               }
+            }
+            List<String> taskStrings = [];
+            for (var task in departmentTasks.values) {
+              taskStrings.add(task.toJson());
+            }
+            for (var task in projectTasks.values) {
+              taskStrings.add(task.toJson());
+            }
+            for (var task in processTasks.values) {
+              taskStrings.add(task.toJson());
             }
             prefs.setStringList('tasks', taskStrings);
             notifyListeners();
@@ -531,6 +549,15 @@ class DataController with ChangeNotifier {
   Future<String> deleteTask(Task task) async {
     try {
       await companyDoc!.collection('tasks').doc(task.id).delete();
+      if (task.department != null) {
+        departmentTasks.remove(task.id);
+      }
+      if (task.projectId != null) {
+        projectTasks.remove(task.id);
+      }
+      if (task.processId != null) {
+        processTasks.remove(task.id);
+      }
       notifyListeners();
       return 'success';
     } catch (e) {
@@ -943,7 +970,10 @@ class DataController with ChangeNotifier {
   Future<String> checkIn({
     required CheckIn checkIn,
   }) {
-    return companyDoc!.collection('daily_accounts').add(checkIn.toMap()).then((value) {
+    return companyDoc!
+        .collection('daily_accounts')
+        .add(checkIn.toMap())
+        .then((value) {
       return 'success';
     }).catchError((e) {
       return 'Failed to check in';

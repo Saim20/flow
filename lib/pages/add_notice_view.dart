@@ -66,7 +66,7 @@ class _AddNoticeViewState extends State<AddNoticeView> {
                     horizontal: defaultPadding, vertical: defaultPadding10),
                 child: TextFormField(
                   controller: descriptionController,
-                  maxLines: 3,
+                  maxLines: 10,
                   decoration: const InputDecoration(hintText: 'Description'),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -118,39 +118,39 @@ class _AddNoticeViewState extends State<AddNoticeView> {
             icon: const Icon(Icons.attach_file),
           ),
         ),
-        if(attachments.isNotEmpty)
-        // attachments list
-        Padding(
-          padding: const EdgeInsets.symmetric(
-              horizontal: defaultPadding, vertical: defaultPadding10),
-          child: Column(
-            children: [
-              for (var i = 0; i < attachments.length; i++)
-                Padding(
-                  padding: const EdgeInsets.all(10.0),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.attach_file, size: 30),
-                      Text(
-                        attachmentNames[i],
-                        style: const TextStyle(
-                          fontSize: 18,
+        if (attachments.isNotEmpty)
+          // attachments list
+          Padding(
+            padding: const EdgeInsets.symmetric(
+                horizontal: defaultPadding, vertical: defaultPadding10),
+            child: Column(
+              children: [
+                for (var i = 0; i < attachments.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.attach_file, size: 30),
+                        Text(
+                          attachmentNames[i],
+                          style: const TextStyle(
+                            fontSize: 18,
+                          ),
                         ),
-                      ),
-                      IconButton(
-                        onPressed: () {
-                          attachments.removeAt(i);
-                          attachmentNames.removeAt(i);
-                          setState(() {});
-                        },
-                        icon: const Icon(Icons.delete),
-                      ),
-                    ],
+                        IconButton(
+                          onPressed: () {
+                            attachments.removeAt(i);
+                            attachmentNames.removeAt(i);
+                            setState(() {});
+                          },
+                          icon: const Icon(Icons.delete),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
-        ),
         //add news button
         Padding(
           padding: const EdgeInsets.symmetric(
@@ -168,7 +168,8 @@ class _AddNoticeViewState extends State<AddNoticeView> {
                   attachmentNames: [],
                 );
 
-                final result = await dataController.addNotice(news,attachments,attachmentNames);
+                final result = await dataController.addNotice(
+                    news, attachments, attachmentNames);
                 resultProcessor(
                   result: result,
                   successMessage: 'Notice added!',
