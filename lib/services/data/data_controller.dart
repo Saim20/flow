@@ -276,7 +276,7 @@ class DataController with ChangeNotifier {
           prefs.setString('lastChecked', DateTime.now().toString());
         });
       } else {
-        for (var element in memberStrings!) {
+        for (var element in memberStrings) {
           Member member = Member.fromJson(element);
           members[member.id] = member;
         }
@@ -978,5 +978,17 @@ class DataController with ChangeNotifier {
     }).catchError((e) {
       return 'Failed to check in';
     });
+  }
+
+  Future<String> updateMember(Member member) async {
+    try {
+      final data = member.toMap();
+      data['updated'] = DateTime.now();
+      await _store.collection('users').doc(member.id).update(data);
+      return 'success';
+    } catch (e) {
+      log(e.toString());
+      return 'Failed to update member';
+    }
   }
 }

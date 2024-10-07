@@ -264,6 +264,7 @@ class _DetailsSectionState extends State<DetailsSection> {
                             id: authController.user!.uid,
                             name: authController.user!.fullname,
                             email: authController.user!.email,
+                            education: [],
                           ),
                           comment: commentController.text,
                           time: DateTime.now(),

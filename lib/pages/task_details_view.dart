@@ -116,6 +116,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                           id: authController.user!.uid,
                                           name: authController.user!.fullname,
                                           email: authController.user!.email,
+                                          education: [],
                                         ),
                                         comment: commentController.text,
                                         time: DateTime.now(),

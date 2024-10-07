@@ -1,8 +1,8 @@
-import 'package:flow/pages/home_segments/notices.dart';
-import 'package:flow/pages/home_segments/tasks_overview.dart';
+import 'package:flow/pages/home_view/notices.dart';
+import 'package:flow/pages/home_view/tasks_overview.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/services/auth/auth_controller.dart';
-import 'package:flow/pages/home_segments/scheduler.dart';
+import 'package:flow/pages/home_view/scheduler.dart';
 import 'package:flow/widgets/section_header.dart';
 
 class HomeView extends StatefulWidget {
