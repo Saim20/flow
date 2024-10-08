@@ -82,7 +82,6 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                               isSaving = true;
                             });
                             if (isEditing) {
-                            log(toUpdate.joiningDate!.toIso8601String());
                               final String result =
                                   await dataController.updateMember(toUpdate);
                               resultProcessor(
@@ -281,55 +280,56 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                         child: Text('Supervisor'),
                       ),
                       Text(' : '),
-                      SearchAnchor(
-                        builder: (BuildContext context,
-                            SearchController controller) {
-                          controller.text = member.supervisorId == null
-                              ? ''
-                              : dataController
-                                  .getMember(member.supervisorId!)!
-                                  .name;
-                          return SearchBar(
-                            enabled: isEditing,
-                            controller: controller,
-                            constraints: BoxConstraints(
-                              maxHeight: 50,
-                              maxWidth: 300,
-                            ),
-                            padding: const MaterialStatePropertyAll<EdgeInsets>(
-                                EdgeInsets.symmetric(horizontal: 10.0)),
-                            onTap: () {
-                              controller.openView();
-                            },
-                            onChanged: (_) {
-                              if (isEditing) controller.openView();
-                            },
-                            leading: const Icon(Icons.search),
-                            trailing: const <Widget>[],
-                          );
-                        },
-                        suggestionsBuilder: (BuildContext context,
-                            SearchController controller) {
-                          return dataController.members.values.where(
-                            (member) {
-                              return (member.name.toLowerCase().contains(
-                                        controller.text.toLowerCase(),
-                                      )) ||
-                                  (member.email.toLowerCase().contains(
-                                        controller.text.toLowerCase(),
-                                      ));
-                            },
-                          ).map(
-                            (e) => ListTile(
-                              title: Text(e.name),
-                              subtitle: Text(e.email),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: SearchAnchor(
+                          builder: (BuildContext context,
+                              SearchController controller) {
+                            controller.text = member.supervisorId == null
+                                ? ''
+                                : dataController
+                                    .getMember(member.supervisorId!)!
+                                    .name;
+                            return SearchBar(
+                              enabled: isEditing,
+                              controller: controller,
+                              constraints: BoxConstraints(
+                                maxHeight: 50,
+                                maxWidth: 300,
+                              ),
                               onTap: () {
-                                controller.closeView(e.name);
-                                toUpdate.supervisorId = e.id;
+                                controller.openView();
                               },
-                            ),
-                          );
-                        },
+                              onChanged: (_) {
+                                if (isEditing) controller.openView();
+                              },
+                              leading: const Icon(Icons.search),
+                              trailing: const <Widget>[],
+                            );
+                          },
+                          suggestionsBuilder: (BuildContext context,
+                              SearchController controller) {
+                            return dataController.members.values.where(
+                              (member) {
+                                return (member.name.toLowerCase().contains(
+                                          controller.text.toLowerCase(),
+                                        )) ||
+                                    (member.email.toLowerCase().contains(
+                                          controller.text.toLowerCase(),
+                                        ));
+                              },
+                            ).map(
+                              (e) => ListTile(
+                                title: Text(e.name),
+                                subtitle: Text(e.email),
+                                onTap: () {
+                                  controller.closeView(e.name);
+                                  toUpdate.supervisorId = e.id;
+                                },
+                              ),
+                            );
+                          },
+                        ),
                       ),
                     ],
                   ),

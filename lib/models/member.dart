@@ -144,10 +144,10 @@ class Member {
     Map<String, dynamic> map = jsonDecode(source);
     map['joining_date'] = map['joining_date'] == null
         ? null
-        : DateTime.parse(map['joining_date']);
+        : Timestamp.fromDate( DateTime.parse(map['joining_date']));
     map['date_of_birth'] = map['date_of_birth'] == null
         ? null
-        : DateTime.parse(map['date_of_birth']);
+        : Timestamp.fromDate(DateTime.parse(map['date_of_birth']));
     map['education'] = map['education'] == null
         ? []
         : (map['education'] as List).map((e) => Education.fromJson(e)).toList();
