@@ -46,7 +46,7 @@ InputDecorationTheme inputDecorationTheme = InputDecorationTheme(
 ElevatedButtonThemeData elevatedButtonTheme = ElevatedButtonThemeData(
   style: ButtonStyle(
     backgroundColor: WidgetStateProperty.all(buttonColor),
-    foregroundColor: const WidgetStatePropertyAll(blue5),
+    foregroundColor: const WidgetStatePropertyAll(blue7),
     elevation: const WidgetStatePropertyAll(0),
   ),
 );

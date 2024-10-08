@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class Member {
   String id;
   String? profilePictureUrl;
@@ -78,11 +80,11 @@ class Member {
       phone: map['phone'],
       jobStatus: map['job_status'],
       joiningDate: map['joining_date'] != null
-          ? DateTime.parse(map['joining_date'])
+          ? (map['joining_date'] as Timestamp).toDate()
           : null,
       supervisorId: map['supervisor_id'],
       dateOfBirth: map['date_of_birth'] != null
-          ? DateTime.parse(map['date_of_birth'])
+          ? (map['date_of_birth'] as Timestamp).toDate()
           : null,
       gender: map['gender'],
       religion: map['religion'],
