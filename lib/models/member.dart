@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flow/models/education.dart';
 
 class Member {
   String id;
@@ -144,7 +145,7 @@ class Member {
     Map<String, dynamic> map = jsonDecode(source);
     map['joining_date'] = map['joining_date'] == null
         ? null
-        : Timestamp.fromDate( DateTime.parse(map['joining_date']));
+        : Timestamp.fromDate(DateTime.parse(map['joining_date']));
     map['date_of_birth'] = map['date_of_birth'] == null
         ? null
         : Timestamp.fromDate(DateTime.parse(map['date_of_birth']));
@@ -152,55 +153,5 @@ class Member {
         ? []
         : (map['education'] as List).map((e) => Education.fromJson(e)).toList();
     return Member.fromMap(map, map['id']);
-  }
-}
-
-class Education {
-  String degree;
-  String institution;
-  DateTime from;
-  DateTime to;
-  double gpa;
-
-  Education({
-    required this.degree,
-    required this.institution,
-    required this.from,
-    required this.to,
-    required this.gpa,
-  });
-
-  factory Education.fromMap(Map<String, dynamic> map) {
-    return Education(
-      degree: map['degree'],
-      institution: map['institution'],
-      from: DateTime.parse(map['from']),
-      to: DateTime.parse(map['to']),
-      gpa: map['gpa'],
-    );
-  }
-
-  Map<String, dynamic> toMap() {
-    return {
-      'degree': degree,
-      'institution': institution,
-      'from': from,
-      'to': to,
-      'gpa': gpa,
-    };
-  }
-
-  String toJson() {
-    final data = toMap();
-    data['from'] = from.toIso8601String();
-    data['to'] = to.toIso8601String();
-    return jsonEncode(data);
-  }
-
-  factory Education.fromJson(String source) {
-    Map<String, dynamic> map = jsonDecode(source);
-    map['from'] = DateTime.parse(map['from']);
-    map['to'] = DateTime.parse(map['to']);
-    return Education.fromMap(map);
   }
 }

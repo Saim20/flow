@@ -48,7 +48,7 @@ class DataController with ChangeNotifier {
   companyPostLogin() async {
     companyDoc =
         _store.collection('companies').doc(_authController!.user!.company!);
-    // (await SharedPreferences.getInstance()).clear();
+    (await SharedPreferences.getInstance()).clear();
     await initializeCompanyData().then((value) {
       if (value == 'success') {
         log('Company data initialized');
