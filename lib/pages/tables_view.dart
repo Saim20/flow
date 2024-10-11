@@ -4,6 +4,7 @@ import 'package:flow/pages/employee_edit_view/employee_edit_view.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 class Tables extends StatefulWidget {
@@ -65,10 +66,10 @@ class _TablesState extends State<Tables> {
                 padding: const EdgeInsets.all(defaultPadding),
                 child: Table(
                   columnWidths: const {
-                    0: FlexColumnWidth(1),
-                    1: FlexColumnWidth(5),
-                    2: FlexColumnWidth(5),
-                    3: FlexColumnWidth(1),
+                    0: FlexColumnWidth(1.5),
+                    1: FlexColumnWidth(2),
+                    2: FlexColumnWidth(9),
+                    3: FlexColumnWidth(1.5),
                   },
                   children: [
                     const TableRow(
@@ -104,6 +105,21 @@ class _TablesState extends State<Tables> {
                         ),
                       ],
                     ),
+                    // * table row for padding space
+                    TableRow(children: [
+                      TableCell(
+                        child: const Text(''),
+                      ),
+                      TableCell(
+                        child: const Text(''),
+                      ),
+                      TableCell(
+                        child: const Text(''),
+                      ),
+                      TableCell(
+                        child: const Text(''),
+                      ),
+                    ]),
                     for (final member in dataController.members.values)
                       TableRow(
                         children: [
@@ -127,7 +143,20 @@ class _TablesState extends State<Tables> {
                           TableCell(
                             verticalAlignment:
                                 TableCellVerticalAlignment.middle,
-                            child: Text(member.email),
+                            child: Row(
+                              children: [
+                                Text(member.email),
+                                const SizedBox(width: 10),
+                                IconButton(
+                                  onPressed: () {
+                                    Clipboard.setData(
+                                      ClipboardData(text: member.email),
+                                    );
+                                  },
+                                  icon: Icon(Icons.copy),
+                                ),
+                              ],
+                            ),
                           ),
                           TableCell(
                             verticalAlignment:
