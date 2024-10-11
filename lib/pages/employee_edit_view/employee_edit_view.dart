@@ -3,6 +3,7 @@ import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/pages/employee_edit_view/basic_information_tab.dart';
+import 'package:flow/pages/employee_edit_view/personal_information_tab.dart';
 import 'package:flow/widgets/custom_tab.dart';
 import 'package:flutter/material.dart';
 
@@ -12,7 +13,7 @@ class EmployeeEditView extends StatefulWidget {
     required this.member,
   });
 
-  static const routeName = '/employee_edit';
+  static const routeName = '/employee-edit';
   final Member member;
 
   @override
@@ -79,7 +80,7 @@ class _EmployeeEditViewState extends State<EmployeeEditView> {
                     BasicInformationTab(
                       member: widget.member,
                     ),
-                    Text('2'),
+                    PersonalInformationTab(member: widget.member),
                     Text('3'),
                     Text('4'),
                     Text('5'),

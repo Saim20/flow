@@ -1,12 +1,10 @@
-import 'dart:developer';
-
 import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/member.dart';
+import 'package:flow/pages/employee_edit_view/widgets/edit_row.dart';
 import 'package:flow/services/data/data.dart';
 import 'package:flow/services/data/data_controller.dart';
-import 'package:flow/widgets/in_place_text_editor.dart';
 import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
 
@@ -103,19 +101,32 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                     ],
                   ),
                   SizedBox(height: 20),
-                  editRow('Name', nameController, (value) {
-                    toUpdate.name = value;
-                  }),
+                  editRow(
+                    'Name',
+                    nameController,
+                    (value) {
+                      toUpdate.name = value;
+                    },
+                    isEditing,
+                  ),
                   const SizedBox(height: 10),
-                  editRow('Employee ID', employeeIdController, (value) {
-                    toUpdate.employeeId = value;
-                  }),
+                  editRow(
+                    'Employee ID',
+                    employeeIdController,
+                    (value) {
+                      toUpdate.employeeId = value;
+                    },
+                    isEditing,
+                  ),
                   const SizedBox(height: 10),
                   Row(
                     children: [
                       SizedBox(
                         width: 100,
-                        child: Text('Designation'),
+                        child: Text(
+                          'Designation',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                       Text(' : '),
                       Expanded(
@@ -150,7 +161,10 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                     children: [
                       SizedBox(
                         width: 100,
-                        child: Text('Department'),
+                        child: Text(
+                          'Department',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                       Text(' : '),
                       Expanded(
@@ -185,19 +199,33 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  editRow('Phone', phoneController, (value) {
-                    toUpdate.phone = value;
-                  }),
+                  editRow(
+                    'Phone',
+                    phoneController,
+                    (value) {
+                      toUpdate.phone = value;
+                    },
+                    isEditing,
+                    isNumber: true,
+                  ),
                   const SizedBox(height: 10),
-                  editRow('Email', emailController, (value) {
-                    toUpdate.email = value;
-                  }),
+                  editRow(
+                    'Email',
+                    emailController,
+                    (value) {
+                      toUpdate.email = value;
+                    },
+                    isEditing,
+                  ),
                   const SizedBox(height: 10),
                   Row(
                     children: [
                       SizedBox(
                         width: 100,
-                        child: Text('Job Status'),
+                        child: Text(
+                          'Job Status',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                       Text(' : '),
                       Expanded(
@@ -232,7 +260,10 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                     children: [
                       SizedBox(
                         width: 100,
-                        child: Text('Joining Date'),
+                        child: Text(
+                          'Joining Date',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
                       ),
                       Text(' : '),
                       Text(
@@ -277,7 +308,10 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                     children: [
                       SizedBox(
                         width: 100,
-                        child: Text('Supervisor'),
+                        child: Text(
+                          'Supervisor',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
                       ),
                       Text(' : '),
                       Padding(
@@ -339,31 +373,6 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
           ),
         ],
       ),
-    );
-  }
-
-  Row editRow(String title, TextEditingController controller,
-      Function(String value)? onchanged) {
-    return Row(
-      children: [
-        SizedBox(
-          width: 100,
-          child: Text(title),
-        ),
-        Text(' : '),
-        Expanded(
-          child: InPlaceTextEditor(
-            controller: controller,
-            onChanged: isEditing
-                ? (value) {
-                    if (onchanged != null) {
-                      onchanged(value);
-                    }
-                  }
-                : null,
-          ),
-        ),
-      ],
     );
   }
 }
