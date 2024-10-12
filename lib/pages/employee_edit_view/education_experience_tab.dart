@@ -52,16 +52,16 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                         4: FlexColumnWidth(1),
                         5: FlexColumnWidth(1),
                       },
+                      border: TableBorder.all(color: Colors.grey[500]!),
                       children: [
                         TableRow(
                           decoration: BoxDecoration(
-                            color: Colors.grey[200],
-                            border: Border.all(color: Colors.grey[300]!),
+                            color: Colors.grey[300],
                           ),
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.all(15.0),
-                              child: TableCell(
+                            TableCell(
+                              child: Padding(
+                                padding: const EdgeInsets.all(15.0),
                                 child: Text(
                                   'Degree',
                                   textAlign: TextAlign.center,
@@ -69,9 +69,9 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(15.0),
-                              child: TableCell(
+                            TableCell(
+                              child: Padding(
+                                padding: const EdgeInsets.all(15.0),
                                 child: Text(
                                   textAlign: TextAlign.center,
                                   'Institution',
@@ -79,9 +79,9 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(15.0),
-                              child: TableCell(
+                            TableCell(
+                              child: Padding(
+                                padding: const EdgeInsets.all(15.0),
                                 child: Text(
                                   textAlign: TextAlign.center,
                                   'From',
@@ -89,9 +89,9 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(15.0),
-                              child: TableCell(
+                            TableCell(
+                              child: Padding(
+                                padding: const EdgeInsets.all(15.0),
                                 child: Text(
                                   textAlign: TextAlign.center,
                                   'To',
@@ -99,9 +99,9 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(15.0),
-                              child: TableCell(
+                            TableCell(
+                              child: Padding(
+                                padding: const EdgeInsets.all(15.0),
                                 child: Text(
                                   textAlign: TextAlign.center,
                                   'GPA',
@@ -109,9 +109,9 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(15.0),
-                              child: TableCell(
+                            TableCell(
+                              child: Padding(
+                                padding: const EdgeInsets.all(15.0),
                                 child: Text(
                                   textAlign: TextAlign.center,
                                   'Action',
@@ -123,45 +123,42 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                         ),
                         for (final education in member.education)
                           TableRow(
-                            decoration: BoxDecoration(
-                              border: Border.all(color: Colors.grey[300]!),
-                            ),
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.all(15.0),
-                                child: TableCell(
+                              TableCell(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(15.0),
                                   child: Text(education.degree),
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.all(15.0),
-                                child: TableCell(
+                              TableCell(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(15.0),
                                   child: Text(education.institution),
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.all(15.0),
-                                child: TableCell(
+                              TableCell(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(15.0),
                                   child: Text(
                                       dateTimeToDDMMMMYYYY(education.from)),
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.all(15.0),
-                                child: TableCell(
+                              TableCell(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(15.0),
                                   child:
                                       Text(dateTimeToDDMMMMYYYY(education.to)),
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.all(15.0),
-                                child: TableCell(
+                              TableCell(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(15.0),
                                   child: Text(education.gpa.toString()),
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.all(15.0),
-                                child: TableCell(
+                              TableCell(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(15.0),
                                   child: Row(
                                     children: [
                                       IconButton(
