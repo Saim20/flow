@@ -43,45 +43,170 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                   if (member.education.isEmpty)
                     Text('No education added yet')
                   else
-                    ...member.education.map((education) {
-                      return Card(
-                        elevation: 5,
-                        child: Padding(
-                          padding: const EdgeInsets.all(10.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                    Table(
+                      columnWidths: {
+                        0: FlexColumnWidth(2),
+                        1: FlexColumnWidth(3),
+                        2: FlexColumnWidth(2),
+                        3: FlexColumnWidth(2),
+                        4: FlexColumnWidth(1),
+                        5: FlexColumnWidth(1),
+                      },
+                      children: [
+                        TableRow(
+                          decoration: BoxDecoration(
+                            color: Colors.grey[200],
+                            border: Border.all(color: Colors.grey[300]!),
+                          ),
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: TableCell(
+                                child: Text(
+                                  'Degree',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: TableCell(
+                                child: Text(
+                                  textAlign: TextAlign.center,
+                                  'Institution',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: TableCell(
+                                child: Text(
+                                  textAlign: TextAlign.center,
+                                  'From',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: TableCell(
+                                child: Text(
+                                  textAlign: TextAlign.center,
+                                  'To',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: TableCell(
+                                child: Text(
+                                  textAlign: TextAlign.center,
+                                  'GPA',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: TableCell(
+                                child: Text(
+                                  textAlign: TextAlign.center,
+                                  'Action',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        for (final education in member.education)
+                          TableRow(
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.grey[300]!),
+                            ),
                             children: [
-                              Text(
-                                education.degree,
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                              Padding(
+                                padding: const EdgeInsets.all(15.0),
+                                child: TableCell(
+                                  child: Text(education.degree),
                                 ),
                               ),
-                              const SizedBox(height: 10),
-                              Text(
-                                education.institution,
-                                style: TextStyle(
-                                  fontSize: 16,
+                              Padding(
+                                padding: const EdgeInsets.all(15.0),
+                                child: TableCell(
+                                  child: Text(education.institution),
                                 ),
                               ),
-                              const SizedBox(height: 10),
-                              Text(
-                                'From: ${dateTimeToDDMMMMYYYY(education.from)}',
+                              Padding(
+                                padding: const EdgeInsets.all(15.0),
+                                child: TableCell(
+                                  child: Text(
+                                      dateTimeToDDMMMMYYYY(education.from)),
+                                ),
                               ),
-                              const SizedBox(height: 10),
-                              Text(
-                                'To: ${dateTimeToDDMMMMYYYY(education.to)}',
+                              Padding(
+                                padding: const EdgeInsets.all(15.0),
+                                child: TableCell(
+                                  child:
+                                      Text(dateTimeToDDMMMMYYYY(education.to)),
+                                ),
                               ),
-                              const SizedBox(height: 10),
-                              Text(
-                                'GPA: ${education.gpa}',
+                              Padding(
+                                padding: const EdgeInsets.all(15.0),
+                                child: TableCell(
+                                  child: Text(education.gpa.toString()),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(15.0),
+                                child: TableCell(
+                                  child: Row(
+                                    children: [
+                                      IconButton(
+                                        icon: Icon(Icons.edit),
+                                        onPressed: () {
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) {
+                                              return Dialog(
+                                                elevation: 10,
+                                                child: EducationUpdater(
+                                                  toUpdate: member,
+                                                  education: education,
+                                                  index: member.education
+                                                      .indexOf(education),
+                                                ),
+                                              );
+                                            },
+                                          );
+                                        },
+                                      ),
+                                      IconButton(
+                                        icon: Icon(Icons.delete),
+                                        onPressed: () async {
+                                          member.education.removeWhere((e) =>
+                                              e.degree == education.degree &&
+                                              e.institution ==
+                                                  education.institution);
+                                          final result = await dataController
+                                              .updateMember(member);
+                                          resultProcessor(
+                                              result: result,
+                                              successMessage:
+                                                  'Education deleted',
+                                              context: context);
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ],
                           ),
-                        ),
-                      );
-                    }).toList(),
+                      ],
+                    ),
                   SizedBox(height: 10),
                   Row(
                     children: [
@@ -98,7 +223,7 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                             builder: (context) {
                               return Dialog(
                                 elevation: 10,
-                                child: EducationAdder(toUpdate: member),
+                                child: EducationUpdater(toUpdate: member),
                               );
                             },
                           );
@@ -116,19 +241,23 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
   }
 }
 
-class EducationAdder extends StatefulWidget {
-  const EducationAdder({
+class EducationUpdater extends StatefulWidget {
+  const EducationUpdater({
     super.key,
     required this.toUpdate,
+    this.education,
+    this.index,
   });
 
   final Member toUpdate;
+  final Education? education;
+  final int? index;
 
   @override
-  State<EducationAdder> createState() => _EducationAdderState();
+  State<EducationUpdater> createState() => _EducationUpdaterState();
 }
 
-class _EducationAdderState extends State<EducationAdder> {
+class _EducationUpdaterState extends State<EducationUpdater> {
   final formKey = GlobalKey<FormState>();
   // Controllers
   final degreeController = TextEditingController();
@@ -136,6 +265,18 @@ class _EducationAdderState extends State<EducationAdder> {
   final gpaController = TextEditingController();
   DateTime from = DateTime.now();
   DateTime to = DateTime.now();
+
+  @override
+  void initState() {
+    if (widget.education != null) {
+      degreeController.text = widget.education!.degree;
+      institutionController.text = widget.education!.institution;
+      from = widget.education!.from;
+      to = widget.education!.to;
+      gpaController.text = widget.education!.gpa.toString();
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -239,7 +380,11 @@ class _EducationAdderState extends State<EducationAdder> {
                         to: to,
                         gpa: double.parse(gpaController.text),
                       );
-                      widget.toUpdate.education.add(education);
+                      if (widget.index != null) {
+                        widget.toUpdate.education[widget.index!] = education;
+                      } else {
+                        widget.toUpdate.education.add(education);
+                      }
                       final result =
                           await dataController.updateMember(widget.toUpdate);
                       resultProcessor(

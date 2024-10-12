@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/data/theme.dart';
 import 'package:flow/widgets/logo_white.dart';
-import '../services/data/data.dart';
+import '../data/data.dart';
 import 'flow_logo.dart';
 
 class CustomNavDrawer extends StatefulWidget {

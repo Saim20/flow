@@ -2,7 +2,7 @@ import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/pages/create_process_view.dart';
-import 'package:flow/services/data/data.dart';
+import 'package:flow/data/data.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/pages/home_view/scheduler.dart';
 import 'package:flow/widgets/stage_card.dart';

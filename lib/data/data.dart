@@ -7,42 +7,6 @@ import 'package:flow/pages/setter.dart';
 
 double sp = 30;
 
-List<String> jobStatuses = [
-  'Part Time',
-  'Full Time',
-  'Contract',
-  'Internship',
-  'Freelance',
-  'Temporary',
-  'Remote',
-  'Volunteer',
-  'Apprenticeship',
-];
-
-List<String> genders = [
-  'Male',
-  'Female',
-  'Other',
-];
-
-List<String> maritalStatuses = [
-  'Single',
-  'Married',
-  'Divorced',
-  'Widowed',
-];
-
-List<String> bloodGroups = [
-  'A+',
-  'A-',
-  'B+',
-  'B-',
-  'AB+',
-  'AB-',
-  'O+',
-  'O-',
-];
-
 class PageGroup {
   PageGroup({
     required this.groupName,
