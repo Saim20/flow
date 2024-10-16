@@ -5,6 +5,7 @@ import 'package:firebase_storage/firebase_storage.dart' as fb_storage;
 import 'package:flow/models/check_in.dart';
 import 'package:flow/models/leave_request.dart';
 import 'package:flow/models/notice.dart';
+import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/models/lead.dart';
@@ -13,7 +14,6 @@ import 'package:flow/models/daily_account.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/models/project.dart';
-import 'package:flow/models/task.dart';
 import 'package:flow/models/up_user.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,9 +27,6 @@ class DataController with ChangeNotifier {
   AuthController? _authController;
 
   Map<String, Member> members = {};
-  Map<String, Task> projectTasks = {};
-  Map<String, Task> processTasks = {};
-  Map<String, Task> departmentTasks = {};
   Map<String, Project> projects = {};
   Map<String, Lead> leads = {};
   Map<String, Process> processes = {};
@@ -56,7 +53,7 @@ class DataController with ChangeNotifier {
         log('Failed to initialize company data');
       }
     });
-    await retrieveCompanyTasks();
+    await tasksController.retrieveCompanyTasks();
     await retrieveCompanyProjects();
     await retrieveCompanyLeads();
     await retrieveCompanyProcesses();
@@ -185,19 +182,6 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> uploadTask(Task task) async {
-    try {
-      final data = task.toMap();
-      data['updated'] = DateTime.now();
-      final doc = await companyDoc!.collection('tasks').add(data);
-      notifyListeners();
-      return doc.id;
-    } catch (e) {
-      log(e.toString());
-      return 'failed';
-    }
-  }
-
   Future<String> uploadComment(Comment comment) async {
     try {
       companyDoc!.collection('comments').add(comment.toMap());
@@ -224,26 +208,6 @@ class DataController with ChangeNotifier {
     } on FirebaseException catch (e) {
       log(e.toString());
       return 'Failed to upload file';
-    }
-  }
-
-  Future<List<Comment>> getTaskComments(Task task) async {
-    try {
-      List<Comment> comments = [];
-      final commentsCollection = await companyDoc!
-          .collection('comments')
-          .where('taskId', isEqualTo: task.id)
-          .get();
-      if (commentsCollection.docs.isNotEmpty) {
-        for (var doc in commentsCollection.docs) {
-          final comment = Comment.fromMap(doc.data(), this);
-          comments.add(comment);
-        }
-      }
-      return comments;
-    } catch (e) {
-      log(e.toString());
-      return [];
     }
   }
 
@@ -321,103 +285,6 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> retrieveCompanyTasks() async {
-    try {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      // prefs.clear();
-      final DateTime? lastChecked = prefs.getString('lastChecked') == null
-          ? null
-          : DateTime.parse(prefs.getString('lastChecked')!);
-
-      if (lastChecked == null) {
-        final tasksStream = companyDoc!.collection('tasks').snapshots();
-        tasksStream.listen((event) async {
-          if (event.docs.isNotEmpty) {
-            departmentTasks.clear();
-            projectTasks.clear();
-            processTasks.clear();
-            for (var doc in event.docs) {
-              Task task = Task.fromMap(doc.data(), this, doc.id);
-              if (task.department != null) {
-                departmentTasks[doc.id] = task;
-              }
-              if (task.projectId != null) {
-                projectTasks[doc.id] = task;
-              }
-              if (task.processId != null) {
-                processTasks[doc.id] = task;
-              }
-            }
-            List<String> taskStrings = [];
-            for (var task in departmentTasks.values) {
-              taskStrings.add(task.toJson());
-            }
-            for (var task in projectTasks.values) {
-              taskStrings.add(task.toJson());
-            }
-            for (var task in processTasks.values) {
-              taskStrings.add(task.toJson());
-            }
-            prefs.setStringList('tasks', taskStrings);
-            notifyListeners();
-          }
-        });
-        prefs.setString('lastChecked', DateTime.now().toString());
-      } else {
-        List<String> taskStrings = prefs.getStringList('tasks')!;
-        for (var element in taskStrings) {
-          Task task = Task.fromJson(element);
-          if (task.department != null) {
-            departmentTasks[task.id!] = task;
-          }
-          if (task.projectId != null) {
-            projectTasks[task.id!] = task;
-          }
-          if (task.processId != null) {
-            processTasks[task.id!] = task;
-          }
-        }
-        final tasksStream = companyDoc!
-            .collection('tasks')
-            .where('updated', isGreaterThan: lastChecked)
-            .snapshots();
-        tasksStream.listen((event) async {
-          if (event.docs.isNotEmpty) {
-            for (var doc in event.docs) {
-              Task task = Task.fromMap(doc.data(), this, doc.id);
-              if (task.department != null) {
-                departmentTasks[doc.id] = task;
-              }
-              if (task.projectId != null) {
-                projectTasks[doc.id] = task;
-              }
-              if (task.processId != null) {
-                processTasks[doc.id] = task;
-              }
-            }
-            List<String> taskStrings = [];
-            for (var task in departmentTasks.values) {
-              taskStrings.add(task.toJson());
-            }
-            for (var task in projectTasks.values) {
-              taskStrings.add(task.toJson());
-            }
-            for (var task in processTasks.values) {
-              taskStrings.add(task.toJson());
-            }
-            prefs.setStringList('tasks', taskStrings);
-            notifyListeners();
-          }
-        });
-        prefs.setString('lastChecked', DateTime.now().toString());
-      }
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to retrieve tasks';
-    }
-  }
-
   Future<String> retrieveCompanyProjects() async {
     try {
       final projectsStream = companyDoc!.collection('projects').snapshots();
@@ -489,18 +356,6 @@ class DataController with ChangeNotifier {
     return members;
   }
 
-  Future<String> updateTask(Task task) async {
-    try {
-      final data = task.toMap();
-      data['updated'] = DateTime.now();
-      await companyDoc!.collection('tasks').doc(task.id).update(data);
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to update task';
-    }
-  }
 
   Future<String> updateProject(Project project) async {
     try {
@@ -546,34 +401,14 @@ class DataController with ChangeNotifier {
     return leads.values.where((e) => e.currentStage == stageName).toList();
   }
 
-  Future<String> deleteTask(Task task) async {
-    try {
-      await companyDoc!.collection('tasks').doc(task.id).delete();
-      if (task.department != null) {
-        departmentTasks.remove(task.id);
-      }
-      if (task.projectId != null) {
-        projectTasks.remove(task.id);
-      }
-      if (task.processId != null) {
-        processTasks.remove(task.id);
-      }
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to delete task';
-    }
-  }
-
   Future<String> deleteProject(Project project) async {
     try {
       await companyDoc!.collection('projects').doc(project.id).delete();
       projects.remove(project.id);
       // ? Remove all tasks that belong to this project
-      for (var task in projectTasks.values) {
+      for (var task in tasksController.projectTasks.values) {
         if (task.projectId == project.id) {
-          deleteTask(task);
+          tasksController.deleteTask(task);
         }
       }
       notifyListeners();
@@ -714,76 +549,6 @@ class DataController with ChangeNotifier {
       log(e.toString());
       return 'Failed to update profile';
     }
-  }
-
-  List<Task> getAllTasksOfUser() {
-    List<Task> tasks = [];
-    for (var task in departmentTasks.values) {
-      for (var member in task.assignees) {
-        if (member.id == _authController!.user!.uid) {
-          tasks.add(task);
-        }
-      }
-    }
-    for (var task in projectTasks.values) {
-      for (var member in task.assignees) {
-        if (member.id == _authController!.user!.uid) {
-          tasks.add(task);
-        }
-      }
-    }
-    for (var task in processTasks.values) {
-      for (var member in task.assignees) {
-        if (member.id == _authController!.user!.uid) {
-          tasks.add(task);
-        }
-      }
-    }
-    return tasks;
-  }
-
-  List<Task> getAllNotStartedTasks() {
-    List<Task> allTasks = getAllTasksOfUser();
-    List<Task> notStartedTasks = [];
-    for (var task in allTasks) {
-      if (task.status == "Not Started") {
-        notStartedTasks.add(task);
-      }
-    }
-    return notStartedTasks;
-  }
-
-  List<Task> getAllOngoingTasks() {
-    List<Task> allTasks = getAllTasksOfUser();
-    List<Task> ongoingTasks = [];
-    for (var task in allTasks) {
-      if (task.status == "Ongoing") {
-        ongoingTasks.add(task);
-      }
-    }
-    return ongoingTasks;
-  }
-
-  List<Task> getAllCompletedTasks() {
-    List<Task> allTasks = getAllTasksOfUser();
-    List<Task> completedTasks = [];
-    for (var task in allTasks) {
-      if (task.status == "Completed") {
-        completedTasks.add(task);
-      }
-    }
-    return completedTasks;
-  }
-
-  List<Task> getAllTasksWithIssues() {
-    List<Task> allTasks = getAllTasksOfUser();
-    List<Task> tasksWithIssues = [];
-    for (var task in allTasks) {
-      if (task.status == "Issue Raised") {
-        tasksWithIssues.add(task);
-      }
-    }
-    return tasksWithIssues;
   }
 
   Future<String> addNotice(Notice notice, List<Uint8List> attachments,

@@ -1,9 +1,9 @@
 import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/colors.dart';
 import 'package:flow/helpers/result_processor.dart';
+import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/models/task.dart';
@@ -22,7 +22,7 @@ class StageTaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-        listenable: dataController,
+        listenable: tasksController,
         builder: (context, child) {
           return InkWell(
             onTap: () {
@@ -69,7 +69,7 @@ class StageTaskCard extends StatelessWidget {
                                   task.status == 'Completed'
                                       ? task.status = 'Ongoing'
                                       : task.status = 'Completed';
-                                  dataController.updateTask(task);
+                                  tasksController.updateTask(task);
                                 },
                                 icon: Icon(
                                   task.status == 'Completed' ? Icons.cancel : Icons.check,
@@ -112,7 +112,7 @@ class StageTaskCard extends StatelessWidget {
                                                 TextButton(
                                                   onPressed: () async {
                                                     String result =
-                                                        await dataController
+                                                        await tasksController
                                                             .deleteTask(task);
                                                     resultProcessor(
                                                         result: result,

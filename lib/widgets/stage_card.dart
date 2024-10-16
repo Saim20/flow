@@ -88,7 +88,7 @@ class StageCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                    ...stage.getTasks(dataController).map(
+                    ...stage.getTasks().map(
                           (task) => Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: InkWell(

@@ -1,4 +1,5 @@
 import 'package:flow/data/theme.dart';
+import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/data/data_controller.dart';
@@ -165,7 +166,7 @@ class ProjectDetails extends StatelessWidget {
                 ),
                 ...project.milestones.map((milestone) {
                   List<Task> tasksInMilestone =
-                      dataController.projectTasks.values.where((task) {
+                      tasksController.projectTasks.values.where((task) {
                     return (task.milestone == milestone &&
                         task.projectId == project.id);
                   }).toList();

@@ -1,9 +1,9 @@
 import 'package:flow/data/theme.dart';
 import 'package:flow/helpers/colors.dart';
 import 'package:flow/helpers/result_processor.dart';
+import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/models/task.dart';
@@ -22,15 +22,15 @@ class TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-        listenable: dataController,
+        listenable: tasksController,
         builder: (context, child) {
           late Task task;
           if (this.task.projectId != null) {
-            task = dataController.projectTasks[this.task.id]!;
+            task = tasksController.projectTasks[this.task.id]!;
           } else if (this.task.processId != null) {
-            task = dataController.processTasks[this.task.id]!;
+            task = tasksController.processTasks[this.task.id]!;
           } else {
-            task = dataController.departmentTasks[this.task.id]!;
+            task = tasksController.departmentTasks[this.task.id]!;
           }
           return InkWell(
             onTap: () {
@@ -64,7 +64,7 @@ class TaskCard extends StatelessWidget {
                                   task.status == 'Issue Raised'
                                       ? task.status = 'Not Started'
                                       : task.status = 'Issue Raised';
-                                  dataController.updateTask(task);
+                                  tasksController.updateTask(task);
                                 },
                                 icon: Icon(
                                   task.status == 'Issue Raised'
@@ -80,7 +80,7 @@ class TaskCard extends StatelessWidget {
                                   task.status == 'Completed'
                                       ? task.status = 'Ongoing'
                                       : task.status = 'Completed';
-                                  dataController.updateTask(task);
+                                  tasksController.updateTask(task);
                                 },
                                 icon: Icon(
                                   task.status == 'Completed'
@@ -125,7 +125,7 @@ class TaskCard extends StatelessWidget {
                                                 TextButton(
                                                   onPressed: () async {
                                                     String result =
-                                                        await dataController
+                                                        await tasksController
                                                             .deleteTask(task);
                                                     resultProcessor(
                                                         result: result,

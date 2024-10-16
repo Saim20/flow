@@ -2,6 +2,7 @@ import 'package:flow/helpers/colors.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/services/data/data_controller.dart';
+import 'package:flow/services/tasks_controller.dart';
 import 'package:flow/widgets/comment_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/helpers/date_time_helpers.dart';
@@ -151,7 +152,7 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                 ),
                 const SizedBox(height: 10),
                 FutureBuilder(
-                  future: dataController.getTaskComments(widget.task),
+                  future: tasksController.getTaskComments(widget.task),
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return const Center(child: CircularProgressIndicator());

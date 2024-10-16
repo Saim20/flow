@@ -120,7 +120,7 @@ class _StageDetailsViewState extends State<StageDetailsView> {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  ...widget.stage.getTasks(dataController).map(
+                  ...widget.stage.getTasks().map(
                     (task) {
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(defaultPadding,

@@ -1,6 +1,7 @@
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/models/task.dart';
+import 'package:flow/services/tasks_controller.dart';
 
 class Lead {
   String? id;
@@ -67,8 +68,8 @@ class Lead {
     );
   }
 
-  List<Task> getTasks(DataController dataController) {
-    return dataController.projectTasks.values
+  List<Task> getTasks() {
+    return tasksController.projectTasks.values
         .where((task) => task.projectId == id)
         .toList();
   }

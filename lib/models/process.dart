@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flow/models/task.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/lead.dart';
+import 'package:flow/services/tasks_controller.dart';
 
 class Process {
   String? id;
@@ -94,8 +95,8 @@ class Stage {
     return leads;
   }
 
-  List<Task> getTasks(DataController dataController) {
-    List<Task> tasks = dataController.processTasks.values
+  List<Task> getTasks() {
+    List<Task> tasks = tasksController.processTasks.values
         .where((element) =>
             element.currentStage == name && element.processId == processId)
         .toList();

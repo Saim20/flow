@@ -1,12 +1,13 @@
 import 'dart:developer';
 
+import 'package:flow/models/comment.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-// final tasksController = TasksController();
+final tasksController = TasksController();
 
 class TasksController with ChangeNotifier {
   Map<String, Task> projectTasks = {};
@@ -179,16 +180,53 @@ class TasksController with ChangeNotifier {
     }
   }
 
-    Future<String> updateTask(Task task) async {
+  Future<String> updateTask(Task task) async {
     try {
       final data = task.toMap();
       data['updated'] = DateTime.now();
-      await dataController.companyDoc!.collection('tasks').doc(task.id).update(data);
+      await dataController.companyDoc!
+          .collection('tasks')
+          .doc(task.id)
+          .update(data);
       notifyListeners();
       return 'success';
     } catch (e) {
       log(e.toString());
       return 'Failed to update task';
+    }
+  }
+
+  Future<String> uploadTask(Task task) async {
+    try {
+      final data = task.toMap();
+      data['updated'] = DateTime.now();
+      final doc =
+          await dataController.companyDoc!.collection('tasks').add(data);
+      notifyListeners();
+      return doc.id;
+    } catch (e) {
+      log(e.toString());
+      return 'failed';
+    }
+  }
+
+  Future<List<Comment>> getTaskComments(Task task) async {
+    try {
+      List<Comment> comments = [];
+      final commentsCollection = await dataController.companyDoc!
+          .collection('comments')
+          .where('taskId', isEqualTo: task.id)
+          .get();
+      if (commentsCollection.docs.isNotEmpty) {
+        for (var doc in commentsCollection.docs) {
+          final comment = Comment.fromMap(doc.data(), dataController);
+          comments.add(comment);
+        }
+      }
+      return comments;
+    } catch (e) {
+      log(e.toString());
+      return [];
     }
   }
 }

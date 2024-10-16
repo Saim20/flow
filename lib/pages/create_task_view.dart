@@ -1,4 +1,5 @@
 import 'package:flow/models/process.dart';
+import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
@@ -250,7 +251,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
 
                   String result;
                   if (widget.task == null) {
-                    result = await dataController.uploadTask(task);
+                    result = await tasksController.uploadTask(task);
                     if (result == 'failed') {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text('Failed to create task')),
@@ -263,7 +264,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                       context.pop();
                     }
                   } else {
-                    result = await dataController.updateTask(task);
+                    result = await tasksController.updateTask(task);
                     resultProcessor(
                       result: result,
                       successMessage: 'Successfully updated Task',

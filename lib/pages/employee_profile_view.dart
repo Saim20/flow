@@ -3,6 +3,7 @@ import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/services/data/data_controller.dart';
+import 'package:flow/services/tasks_controller.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flow/widgets/task_card.dart';
 import 'package:flutter/material.dart';
@@ -195,9 +196,9 @@ class _EmployeeProfileViewState extends State<EmployeeProfileView> {
         ),
         const SizedBox(height: 20),
         ListenableBuilder(
-          listenable: dataController,
+          listenable: tasksController,
           builder: (context, child) {
-            final tasks = dataController.getAllOngoingTasks();
+            final tasks = tasksController.getAllOngoingTasks();
             return ListView.builder(
               shrinkWrap: true,
               itemCount: tasks.length,

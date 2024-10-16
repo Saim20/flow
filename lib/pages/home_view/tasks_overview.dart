@@ -3,7 +3,7 @@ import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/pages/task_details_view.dart';
-import 'package:flow/services/data/data_controller.dart';
+import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,28 +18,28 @@ class _TasksOverviewState extends State<TasksOverview> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-        listenable: dataController,
+        listenable: tasksController,
         builder: (context, child) {
           var children = [
             TaskColumn(
               title: 'Tasks Not Started',
               color: Colors.grey,
-              tasks: dataController.getAllNotStartedTasks(),
+              tasks: tasksController.getAllNotStartedTasks(),
             ),
             TaskColumn(
               title: 'Ongoing Tasks',
               color: Colors.blue,
-              tasks: dataController.getAllOngoingTasks(),
+              tasks: tasksController.getAllOngoingTasks(),
             ),
             TaskColumn(
               title: 'Completed Tasks',
               color: Colors.green,
-              tasks: dataController.getAllCompletedTasks(),
+              tasks: tasksController.getAllCompletedTasks(),
             ),
             TaskColumn(
               title: 'Tasks with issues',
               color: Colors.red,
-              tasks: dataController.getAllTasksWithIssues(),
+              tasks: tasksController.getAllTasksWithIssues(),
             ),
           ];
           return Padding(
