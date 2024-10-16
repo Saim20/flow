@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flow/pages/company_selection_view.dart';
 import 'package:flow/services/auth/auth_controller.dart';
-import 'package:flow/pages/home_view/home_view.dart';
+import 'package:flow/pages/home/home_view.dart';
 import 'package:flow/pages/login_view.dart';
 
 import 'package:flow/widgets/loading_screen.dart';

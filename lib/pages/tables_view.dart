@@ -1,6 +1,6 @@
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/pages/lead_details_view.dart';
-import 'package:flow/pages/employee_edit_view/employee_edit_view.dart';
+import 'package:flow/pages/employee/employee_edit_view.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/services/processes_controller.dart';
 import 'package:flow/widgets/section_header.dart';

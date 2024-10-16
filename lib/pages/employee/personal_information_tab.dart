@@ -4,7 +4,7 @@ import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/member.dart';
-import 'package:flow/pages/employee_edit_view/widgets/edit_row.dart';
+import 'package:flow/pages/employee/widgets/edit_row.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';

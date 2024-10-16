@@ -4,7 +4,7 @@ import 'package:flow/models/notice.dart';
 import 'package:flow/pages/add_notice_view.dart';
 import 'package:flow/pages/notice_details_view.dart';
 import 'package:flow/services/data/data_controller.dart';
-import 'package:flow/services/data/notices_status_controller.dart';
+import 'package:flow/services/notices_status_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flow/constants/theme.dart';
 import 'package:go_router/go_router.dart';
