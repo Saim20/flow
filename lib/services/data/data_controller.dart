@@ -5,15 +5,14 @@ import 'package:firebase_storage/firebase_storage.dart' as fb_storage;
 import 'package:flow/models/check_in.dart';
 import 'package:flow/models/leave_request.dart';
 import 'package:flow/models/notice.dart';
+import 'package:flow/services/processes_controller.dart';
 import 'package:flow/services/projects_controller.dart';
 import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flow/services/auth/auth_controller.dart';
-import 'package:flow/models/lead.dart';
 import 'package:flow/models/comment.dart';
 import 'package:flow/models/daily_account.dart';
 import 'package:flow/models/member.dart';
-import 'package:flow/models/process.dart';
 import 'package:flow/models/up_user.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,9 +26,6 @@ class DataController with ChangeNotifier {
   AuthController? _authController;
 
   Map<String, Member> members = {};
-
-  Map<String, Lead> leads = {};
-  Map<String, Process> processes = {};
 
   Map<String, GeoPoint> sites = {};
 
@@ -55,8 +51,8 @@ class DataController with ChangeNotifier {
     });
     await tasksController.retrieveCompanyTasks();
     await projectsController.retrieveCompanyProjects();
-    await retrieveCompanyLeads();
-    await retrieveCompanyProcesses();
+    await processesController.retrieveCompanyLeads();
+    await processesController.retrieveCompanyProcesses();
   }
 
   void userPostLogin() {}
@@ -158,18 +154,6 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> uploadProcess(Process process) async {
-    try {
-      final doc =
-          await companyDoc!.collection('processes').add(process.toMap());
-      notifyListeners();
-      return doc.id;
-    } catch (e) {
-      log(e.toString());
-      return 'failed';
-    }
-  }
-
   Future<String> uploadComment(Comment comment) async {
     try {
       companyDoc!.collection('comments').add(comment.toMap());
@@ -180,24 +164,6 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> uploadFileToLead(
-      {required Lead lead,
-      required Uint8List file,
-      required String name}) async {
-    try {
-      final ref = fb_storage.FirebaseStorage.instance
-          .ref()
-          .child('leads/${lead.id}/$name');
-      await ref.putData(file);
-      final url = await ref.getDownloadURL();
-      lead.files[name] = url;
-      await updateLead(lead);
-      return 'success';
-    } on FirebaseException catch (e) {
-      log(e.toString());
-      return 'Failed to upload file';
-    }
-  }
 
   Future<String> initializeCompanyData() async {
     try {
@@ -273,43 +239,6 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> retrieveCompanyLeads() async {
-    try {
-      final leadsStream = companyDoc!.collection('leads').snapshots();
-      leadsStream.listen((event) async {
-        if (event.docs.isNotEmpty) {
-          for (var doc in event.docs) {
-            leads[doc.id] = Lead.fromMap(doc.data(), this, doc.id);
-          }
-          notifyListeners();
-        }
-      });
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to retrieve leads';
-    }
-  }
-
-  Future<String> retrieveCompanyProcesses() async {
-    try {
-      final processesStream = companyDoc!.collection('processes').snapshots();
-      processesStream.listen(
-        (event) async {
-          if (event.docs.isNotEmpty) {
-            for (var doc in event.docs) {
-              processes[doc.id] = Process.fromMap(doc.data(), doc.id);
-            }
-            notifyListeners();
-          }
-        },
-      );
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to retrieve processes';
-    }
-  }
 
   Member? getMember(String id) {
     return members[id];
@@ -325,81 +254,7 @@ class DataController with ChangeNotifier {
     return members;
   }
 
-  Future<String> updateProcess(
-      {required Process process,
-      required List<Map<String, dynamic>> tracker}) async {
-    try {
-      await companyDoc!
-          .collection('processes')
-          .doc(process.id)
-          .update(process.toMap());
-      // * Update all lead stages
-      for (var stage in tracker) {
-        if (stage['changed']) {
-          List<Lead> leadsToChange = getClientsOfStageByName(stage['name']);
-          for (var lead in leadsToChange) {
-            lead.currentStage = stage['newName'];
-            await updateLead(lead);
-          }
-        }
-      }
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to update process';
-    }
-  }
 
-  List<Lead> getClientsOfStageByName(String stageName) {
-    return leads.values.where((e) => e.currentStage == stageName).toList();
-  }
-
-  Future<String> deleteProcess(Process process) async {
-    try {
-      await companyDoc!.collection('processes').doc(process.id).delete();
-      processes.remove(process.id);
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to delete process';
-    }
-  }
-
-  Future<String> uploadLead(Lead lead) async {
-    try {
-      final doc = await companyDoc!.collection('leads').add(lead.toMap());
-      notifyListeners();
-      return doc.id;
-    } catch (e) {
-      log(e.toString());
-      return 'failed';
-    }
-  }
-
-  Future<String> updateLead(Lead lead) async {
-    try {
-      await companyDoc!.collection('leads').doc(lead.id).update(lead.toMap());
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to update lead';
-    }
-  }
-
-  Future<String> deleteClient(Lead lead) async {
-    try {
-      await companyDoc!.collection('leads').doc(lead.id).delete();
-      leads.remove(lead.id);
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to delete lead';
-    }
-  }
 
   Future<String> bindCompany(String company, String code) async {
     try {
@@ -426,41 +281,6 @@ class DataController with ChangeNotifier {
     } catch (e) {
       log(e.toString());
       return 'Company not found';
-    }
-  }
-
-  Future<String> deleteFile({required Lead lead, required String name}) async {
-    try {
-      lead.files.remove(name);
-      await updateLead(lead);
-      final ref = fb_storage.FirebaseStorage.instance
-          .ref()
-          .child('leads/${lead.id}/$name');
-      await ref.delete();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to delete file';
-    }
-  }
-
-  Future<List<Comment>> getClientComments(Lead lead) async {
-    try {
-      List<Comment> comments = [];
-      final commentsCollection = await companyDoc!
-          .collection('comments')
-          .where('leadId', isEqualTo: lead.id)
-          .get();
-      if (commentsCollection.docs.isNotEmpty) {
-        for (var doc in commentsCollection.docs) {
-          final comment = Comment.fromMap(doc.data(), this);
-          comments.add(comment);
-        }
-      }
-      return comments;
-    } catch (e) {
-      log(e.toString());
-      return [];
     }
   }
 

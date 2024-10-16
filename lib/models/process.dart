@@ -1,8 +1,8 @@
 import 'dart:developer';
 
 import 'package:flow/models/task.dart';
-import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/lead.dart';
+import 'package:flow/services/processes_controller.dart';
 import 'package:flow/services/tasks_controller.dart';
 
 class Process {
@@ -51,12 +51,10 @@ class Process {
     );
   }
 
-  List<Lead> getLeads(DataController dataController) {
+  List<Lead> getLeads() {
     List<Lead> leads = [];
-    for (var stage in stages) {
-      leads.addAll(dataController.leads.values
-          .where((element) => element.currentStage == stage.name));
-    }
+      leads.addAll(processesController.leads.values
+          .where((element) => element.processId == id));
     return leads;
   }
 }
@@ -88,8 +86,8 @@ class Stage {
     );
   }
 
-  List<Lead> getLeads(DataController dataController) {
-    List<Lead> leads = dataController.leads.values
+  List<Lead> getLeads() {
+    List<Lead> leads = processesController.leads.values
         .where((element) => element.currentStage == name)
         .toList();
     return leads;

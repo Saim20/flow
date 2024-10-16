@@ -1,3 +1,4 @@
+import 'package:flow/services/processes_controller.dart';
 import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -342,7 +343,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                   );
                   String result;
                   if (widget.process == null) {
-                    result = await dataController.uploadProcess(process);
+                    result = await processesController.uploadProcess(process);
                     if (result == 'failed') {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
@@ -358,7 +359,7 @@ class _CreateProcessViewState extends State<CreateProcessView> {
                       context.pop();
                     }
                   } else {
-                    result = await dataController.updateProcess(
+                    result = await processesController.updateProcess(
                         process: process, tracker: stageTracker);
                     resultProcessor(
                       result: result,

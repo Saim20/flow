@@ -1,7 +1,7 @@
 import 'package:flow/pages/lead_details_view.dart';
+import 'package:flow/services/processes_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/lead.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/pages/create_lead_view.dart';
@@ -78,7 +78,7 @@ class ClientCard extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: () {
-                                dataController.deleteClient(lead);
+                                processesController.deleteClient(lead);
                                 // Pop the dialog
                                 Navigator.of(context).pop();
                               },

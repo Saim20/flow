@@ -2,14 +2,14 @@ import 'package:flow/models/notice.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-final LocalDataController localDataController = LocalDataController();
+final NoticeStatusController localDataController = NoticeStatusController();
 
-class LocalDataController with ChangeNotifier {
+class NoticeStatusController with ChangeNotifier {
   Map<String, Notice> starredNotices = {};
   Map<String, Notice> readNotices = {};
   SharedPreferences? preferences;
 
-  LocalDataController() {
+  NoticeStatusController() {
     init();
   }
 

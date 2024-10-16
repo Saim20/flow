@@ -2,6 +2,7 @@ import 'package:flow/helpers/styles.dart';
 import 'package:flow/pages/lead_details_view.dart';
 import 'package:flow/pages/employee_edit_view/employee_edit_view.dart';
 import 'package:flow/services/data/data_controller.dart';
+import 'package:flow/services/processes_controller.dart';
 import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -20,7 +21,7 @@ class _TablesState extends State<Tables> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-        listenable: dataController,
+        listenable: processesController,
         builder: (context, child) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -182,9 +183,9 @@ class _TablesState extends State<Tables> {
               const SizedBox(height: 20),
               ListView.builder(
                 shrinkWrap: true,
-                itemCount: dataController.leads.length,
+                itemCount: processesController.leads.length,
                 itemBuilder: (BuildContext context, int index) {
-                  final leads = dataController.leads.values.elementAt(index);
+                  final leads = processesController.leads.values.elementAt(index);
                   return ListTile(
                     title: Text(leads.name),
                     subtitle: Text(leads.industry ?? 'No industry'),

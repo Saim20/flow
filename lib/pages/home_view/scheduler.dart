@@ -1,11 +1,11 @@
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/project.dart';
+import 'package:flow/services/processes_controller.dart';
 import 'package:flow/services/projects_controller.dart';
 import 'package:flow/widgets/process_details.dart';
 import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
-import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/widgets/project_details.dart';
 
@@ -28,16 +28,16 @@ class _SchedulerState extends State<Scheduler> {
     return Column(
       children: [
         ListenableBuilder(
-          listenable: dataController,
+          listenable: processesController,
           builder: (context, child) {
             if (selectedProcess == null) {
-              if (dataController.processes.isNotEmpty) {
-                selectedProcess = dataController.processes.values.first.id;
+              if (processesController.processes.isNotEmpty) {
+                selectedProcess = processesController.processes.values.first.id;
               } else {
                 return const Center(child: Text('No processes available'));
               }
             }
-            Process process = dataController.processes[selectedProcess]!;
+            Process process = processesController.processes[selectedProcess]!;
             processController.text = process.name;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,7 +52,8 @@ class _SchedulerState extends State<Scheduler> {
                         child: DropdownMenu<String>(
                           width: screenWidth(context),
                           dropdownMenuEntries: [
-                            for (var process in dataController.processes.values)
+                            for (var process
+                                in processesController.processes.values)
                               DropdownMenuEntry<String>(
                                 value: process.id!,
                                 label: process.name,
@@ -77,11 +78,7 @@ class _SchedulerState extends State<Scheduler> {
             );
           },
         ),
-        const Divider(
-          height: 15,
-          thickness: 4,
-        ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 30),
         ListenableBuilder(
           listenable: projectsController,
           builder: (context, child) {
@@ -108,7 +105,8 @@ class _SchedulerState extends State<Scheduler> {
                         child: DropdownMenu<String>(
                           width: screenWidth(context),
                           dropdownMenuEntries: [
-                            for (var project in projectsController.projects.values)
+                            for (var project
+                                in projectsController.projects.values)
                               DropdownMenuEntry<String>(
                                 value: project.id!,
                                 label: project.name,

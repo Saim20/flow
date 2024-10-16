@@ -6,6 +6,7 @@ import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/lead.dart';
 import 'package:flow/models/comment.dart';
 import 'package:flow/models/member.dart';
+import 'package:flow/services/processes_controller.dart';
 import 'package:flow/widgets/comment_card.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/services/data/data_controller.dart';
@@ -58,7 +59,7 @@ class CommentsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
-      future: dataController.getClientComments(lead),
+      future: processesController.getClientComments(lead),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
@@ -129,9 +130,9 @@ class _DetailsSectionState extends State<DetailsSection> {
             const Text('Process:',
                 style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(width: 10),
-            Text(dataController.processes[widget.lead.processId] == null
+            Text(processesController.processes[widget.lead.processId] == null
                 ? 'None'
-                : dataController.processes[widget.lead.processId]!.name),
+                : processesController.processes[widget.lead.processId]!.name),
           ],
         ),
         const SizedBox(height: 10),
@@ -185,7 +186,7 @@ class _DetailsSectionState extends State<DetailsSection> {
           LoadingButton(
             onPressed: () async {
               // Upload file
-              String result = await dataController.uploadFileToLead(
+              String result = await processesController.uploadFileToLead(
                   lead: widget.lead, file: file!, name: name);
 
               resultProcessor(
@@ -203,7 +204,7 @@ class _DetailsSectionState extends State<DetailsSection> {
           ),
         if (file != null) const SizedBox(height: 10),
         ListenableBuilder(
-          listenable: dataController,
+          listenable: processesController,
           builder: (context, child) {
             return Column(
               children: [
@@ -225,7 +226,7 @@ class _DetailsSectionState extends State<DetailsSection> {
                             ),
                             IconButton(
                               onPressed: () async {
-                                String result = await dataController.deleteFile(
+                                String result = await processesController.deleteFile(
                                     lead: widget.lead, name: file.key);
 
                                 resultProcessor(

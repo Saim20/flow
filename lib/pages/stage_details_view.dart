@@ -89,14 +89,14 @@ class _StageDetailsViewState extends State<StageDetailsView> {
                     padding: EdgeInsets.fromLTRB(
                         defaultPadding, defaultPadding10, defaultPadding, 0),
                     child: Text(
-                      'Clients',
+                      'Leads',
                       style: TextStyle(
                         fontSize: 22,
                       ),
                     ),
                   ),
                   const SizedBox(height: 10),
-                  ...widget.stage.getLeads(dataController).map(
+                  ...widget.stage.getLeads().map(
                     (lead) {
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(defaultPadding,

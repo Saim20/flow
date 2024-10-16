@@ -3,8 +3,8 @@ import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/pages/create_process_view.dart';
 import 'package:flow/data/data.dart';
-import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/pages/home_view/scheduler.dart';
+import 'package:flow/services/processes_controller.dart';
 import 'package:flow/widgets/stage_card.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -62,7 +62,7 @@ class ProcessDetails extends StatelessWidget {
                             ),
                             TextButton(
                               onPressed: () {
-                                dataController.deleteProcess(process);
+                                processesController.deleteProcess(process);
                                 Navigator.pop(context);
                               },
                               child: const Text('Delete'),

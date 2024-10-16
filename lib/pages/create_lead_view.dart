@@ -1,3 +1,4 @@
+import 'package:flow/services/processes_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
@@ -199,7 +200,7 @@ class _CreateLeadViewState extends State<CreateLeadView> {
 
       String result;
       if (widget.lead == null) {
-        result = await dataController.uploadLead(lead);
+        result = await processesController.uploadLead(lead);
         if (result == 'failed') {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
@@ -215,7 +216,7 @@ class _CreateLeadViewState extends State<CreateLeadView> {
           context.pop();
         }
       } else {
-        result = await dataController.updateLead(lead);
+        result = await processesController.updateLead(lead);
         resultProcessor(
           result: result,
           context: context,
