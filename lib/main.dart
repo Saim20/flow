@@ -1,6 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:flow/data/firebase_options.dart';
+import 'package:flow/constants/firebase_options.dart';
 import 'package:flow/services/router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/services/data/data_controller.dart';

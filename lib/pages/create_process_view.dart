@@ -7,7 +7,7 @@ import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/process.dart';
-import 'package:flow/data/theme.dart';
+import 'package:flow/constants/theme.dart';
 import 'package:flow/widgets/loading_button.dart';
 
 class CreateProcessView extends StatefulWidget {

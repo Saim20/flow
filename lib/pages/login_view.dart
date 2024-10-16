@@ -9,7 +9,7 @@ import 'package:flow/helpers/styles.dart';
 import 'package:flow/helpers/validators.dart';
 import 'package:flow/pages/forgot_password_view.dart';
 import 'package:flow/pages/sign_up_view.dart';
-import 'package:flow/data/theme.dart';
+import 'package:flow/constants/theme.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flow/widgets/logo.dart';
 import 'package:flow/widgets/responsive_card.dart';

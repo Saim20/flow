@@ -10,7 +10,7 @@ import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/comment.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/models/task.dart';
-import 'package:flow/data/theme.dart';
+import 'package:flow/constants/theme.dart';
 
 enum Status { notStarted, inProgress, completed }
 

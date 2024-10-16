@@ -1,4 +1,4 @@
-import 'package:flow/data/constant_data.dart';
+import 'package:flow/constants/static_data.dart';
 import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/result_processor.dart';

@@ -7,7 +7,7 @@ import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/validators.dart';
 import 'package:flow/pages/setter.dart';
-import 'package:flow/data/theme.dart';
+import 'package:flow/constants/theme.dart';
 import 'package:flow/widgets/check_box_form_field.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flow/widgets/logo.dart';

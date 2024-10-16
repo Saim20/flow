@@ -8,7 +8,7 @@ import 'package:flow/pages/create_project_view.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/pages/account_entry_view.dart';
-import 'package:flow/data/theme.dart';
+import 'package:flow/constants/theme.dart';
 import 'package:flow/widgets/section_header.dart';
 
 import '../widgets/entry_button.dart';
