@@ -1,8 +1,8 @@
 import 'package:flow/data/theme.dart';
+import 'package:flow/services/projects_controller.dart';
 import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/models/project.dart';
@@ -74,7 +74,7 @@ class ProjectDetails extends StatelessWidget {
                                   ),
                                   TextButton(
                                     onPressed: () {
-                                      dataController.deleteProject(project);
+                                      projectsController.deleteProject(project);
                                       // Pop the dialog
                                       Navigator.of(context).pop();
                                     },

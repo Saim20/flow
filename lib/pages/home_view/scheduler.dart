@@ -1,6 +1,7 @@
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/project.dart';
+import 'package:flow/services/projects_controller.dart';
 import 'package:flow/widgets/process_details.dart';
 import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
@@ -82,16 +83,16 @@ class _SchedulerState extends State<Scheduler> {
         ),
         const SizedBox(height: 10),
         ListenableBuilder(
-          listenable: dataController,
+          listenable: projectsController,
           builder: (context, child) {
             if (selectedProject == null) {
-              if (dataController.projects.isNotEmpty) {
-                selectedProject = dataController.projects.values.first.id;
+              if (projectsController.projects.isNotEmpty) {
+                selectedProject = projectsController.projects.values.first.id;
               } else {
                 return const Center(child: Text('No projects available'));
               }
             }
-            Project project = dataController.projects[selectedProject]!;
+            Project project = projectsController.projects[selectedProject]!;
             projectController.text = project.name;
 
             return Column(
@@ -107,7 +108,7 @@ class _SchedulerState extends State<Scheduler> {
                         child: DropdownMenu<String>(
                           width: screenWidth(context),
                           dropdownMenuEntries: [
-                            for (var project in dataController.projects.values)
+                            for (var project in projectsController.projects.values)
                               DropdownMenuEntry<String>(
                                 value: project.id!,
                                 label: project.name,

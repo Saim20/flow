@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:flow/services/projects_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
@@ -331,7 +332,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
 
       String result;
       if (widget.project == null) {
-        result = await dataController.uploadProject(project);
+        result = await projectsController.uploadProject(project);
         if (result == 'failed') {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Failed to create project')),
@@ -343,7 +344,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
           context.pop();
         }
       } else {
-        result = await dataController.updateProject(project);
+        result = await projectsController.updateProject(project);
         resultProcessor(
           result: result,
           successMessage: 'Successfully updated Project',

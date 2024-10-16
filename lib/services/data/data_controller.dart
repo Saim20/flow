@@ -5,6 +5,7 @@ import 'package:firebase_storage/firebase_storage.dart' as fb_storage;
 import 'package:flow/models/check_in.dart';
 import 'package:flow/models/leave_request.dart';
 import 'package:flow/models/notice.dart';
+import 'package:flow/services/projects_controller.dart';
 import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flow/services/auth/auth_controller.dart';
@@ -13,7 +14,6 @@ import 'package:flow/models/comment.dart';
 import 'package:flow/models/daily_account.dart';
 import 'package:flow/models/member.dart';
 import 'package:flow/models/process.dart';
-import 'package:flow/models/project.dart';
 import 'package:flow/models/up_user.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,7 +27,7 @@ class DataController with ChangeNotifier {
   AuthController? _authController;
 
   Map<String, Member> members = {};
-  Map<String, Project> projects = {};
+
   Map<String, Lead> leads = {};
   Map<String, Process> processes = {};
 
@@ -54,7 +54,7 @@ class DataController with ChangeNotifier {
       }
     });
     await tasksController.retrieveCompanyTasks();
-    await retrieveCompanyProjects();
+    await projectsController.retrieveCompanyProjects();
     await retrieveCompanyLeads();
     await retrieveCompanyProcesses();
   }
@@ -170,18 +170,6 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> uploadProject(Project project) async {
-    try {
-      log('uploading project ${project.name}');
-      final doc = await companyDoc!.collection('projects').add(project.toMap());
-      notifyListeners();
-      return doc.id;
-    } catch (e) {
-      log(e.toString());
-      return "failed";
-    }
-  }
-
   Future<String> uploadComment(Comment comment) async {
     try {
       companyDoc!.collection('comments').add(comment.toMap());
@@ -285,25 +273,6 @@ class DataController with ChangeNotifier {
     }
   }
 
-  Future<String> retrieveCompanyProjects() async {
-    try {
-      final projectsStream = companyDoc!.collection('projects').snapshots();
-      projectsStream.listen((event) async {
-        projects.clear();
-        if (event.docs.isNotEmpty) {
-          for (var doc in event.docs) {
-            projects[doc.id] = Project.fromMap(doc.data(), this, doc.id);
-          }
-          notifyListeners();
-        }
-      });
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to retrieve projects';
-    }
-  }
-
   Future<String> retrieveCompanyLeads() async {
     try {
       final leadsStream = companyDoc!.collection('leads').snapshots();
@@ -356,21 +325,6 @@ class DataController with ChangeNotifier {
     return members;
   }
 
-
-  Future<String> updateProject(Project project) async {
-    try {
-      await companyDoc!
-          .collection('projects')
-          .doc(project.id)
-          .update(project.toMap());
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to update project';
-    }
-  }
-
   Future<String> updateProcess(
       {required Process process,
       required List<Map<String, dynamic>> tracker}) async {
@@ -399,24 +353,6 @@ class DataController with ChangeNotifier {
 
   List<Lead> getClientsOfStageByName(String stageName) {
     return leads.values.where((e) => e.currentStage == stageName).toList();
-  }
-
-  Future<String> deleteProject(Project project) async {
-    try {
-      await companyDoc!.collection('projects').doc(project.id).delete();
-      projects.remove(project.id);
-      // ? Remove all tasks that belong to this project
-      for (var task in tasksController.projectTasks.values) {
-        if (task.projectId == project.id) {
-          tasksController.deleteTask(task);
-        }
-      }
-      notifyListeners();
-      return 'success';
-    } catch (e) {
-      log(e.toString());
-      return 'Failed to delete project';
-    }
   }
 
   Future<String> deleteProcess(Process process) async {
