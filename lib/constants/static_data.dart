@@ -10,7 +10,7 @@ const List<String> leaveTypes = [
   'Others',
 ];
 
-List<String> jobStatuses = [
+const List<String> jobStatuses = [
   'Part Time',
   'Full Time',
   'Contract',
@@ -22,20 +22,20 @@ List<String> jobStatuses = [
   'Apprenticeship',
 ];
 
-List<String> genders = [
+const List<String> genders = [
   'Male',
   'Female',
   'Other',
 ];
 
-List<String> maritalStatuses = [
+const List<String> maritalStatuses = [
   'Single',
   'Married',
   'Divorced',
   'Widowed',
 ];
 
-List<String> bloodGroups = [
+const List<String> bloodGroups = [
   'A+',
   'A-',
   'B+',
@@ -44,4 +44,12 @@ List<String> bloodGroups = [
   'AB-',
   'O+',
   'O-',
+];
+
+const List<String> milestoneStatuses = [
+  'Not Started',
+  'In Progress',
+  'Completed',
+  'On Hold',
+  'Cancelled',
 ];

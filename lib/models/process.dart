@@ -51,10 +51,10 @@ class Process {
     );
   }
 
-  List<Lead> getLeads() {
+  List<Lead> get leads {
     List<Lead> leads = [];
-      leads.addAll(processesController.leads.values
-          .where((element) => element.processId == id));
+    leads.addAll(processesController.leads.values
+        .where((element) => element.processId == id));
     return leads;
   }
 }
@@ -86,14 +86,14 @@ class Stage {
     );
   }
 
-  List<Lead> getLeads() {
+  List<Lead> get leads {
     List<Lead> leads = processesController.leads.values
         .where((element) => element.currentStage == name)
         .toList();
     return leads;
   }
 
-  List<Task> getTasks() {
+  List<Task> get tasks {
     List<Task> tasks = tasksController.processTasks.values
         .where((element) =>
             element.currentStage == name && element.processId == processId)

@@ -1,12 +1,14 @@
 import 'package:flow/models/process.dart';
+import 'package:flow/services/projects_controller.dart';
 import 'package:flow/services/tasks_controller.dart';
+import 'package:flow/widgets/input_header.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/models/project.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/widgets/loading_button.dart';
@@ -37,12 +39,12 @@ class CreateTaskView extends StatefulWidget {
 class _CreateTaskViewState extends State<CreateTaskView> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
-  String? selectedMilestone;
+  String? selectedMilestoneId;
   Priority selectedPriority = Priority.medium;
   String? selectedDepartment;
   DateTime selectedDeadline = DateTime.now().add(const Duration(days: 7));
   DateTime selectedStart = DateTime.now();
-  List<Member> selectedAssignees = [];
+  List<Employee> selectedAssignees = [];
 
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
@@ -51,12 +53,12 @@ class _CreateTaskViewState extends State<CreateTaskView> {
     super.initState();
     if (widget.project != null) {
       if (widget.project!.milestones.isNotEmpty) {
-        selectedMilestone = widget.project!.milestones.first;
+        selectedMilestoneId = widget.project!.milestones.first.id;
       }
     } else if (widget.task != null) {
       nameController.text = widget.task!.name;
       descriptionController.text = widget.task!.description;
-      selectedMilestone = widget.task!.milestone;
+      selectedMilestoneId = widget.task!.milestoneId;
       selectedDeadline = widget.task!.deadline;
       selectedStart = widget.task!.start;
       selectedAssignees = widget.task!.assignees;
@@ -75,6 +77,8 @@ class _CreateTaskViewState extends State<CreateTaskView> {
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           children: [
+            InputHeader(title: 'Task Name'),
+            const SizedBox(height: 10),
             TextFormField(
               controller: nameController,
               decoration: const InputDecoration(hintText: 'Task Name'),
@@ -86,29 +90,30 @@ class _CreateTaskViewState extends State<CreateTaskView> {
               },
             ),
             const SizedBox(height: 20),
+            InputHeader(title: 'Description'),
+            const SizedBox(height: 10),
             TextFormField(
               controller: descriptionController,
               decoration: const InputDecoration(hintText: 'Description'),
               maxLines: 3,
             ),
             if (widget.project != null && widget.project!.milestones.isNotEmpty)
-              const Padding(
-                padding: EdgeInsets.fromLTRB(8, 20, 8, 8),
-                child: Text('Milestone', style: TextStyle(fontSize: 16)),
-              ),
+              InputHeader(title: 'Milestones'),
+            if (widget.project != null && widget.project!.milestones.isNotEmpty)
+              const SizedBox(height: 10),
             if (widget.project != null && widget.project!.milestones.isNotEmpty)
               DropdownButtonFormField<String>(
-                value: selectedMilestone,
+                value: selectedMilestoneId,
                 decoration: const InputDecoration(hintText: 'Milestone'),
                 items: widget.project!.milestones.map((milestone) {
                   return DropdownMenuItem(
-                    value: milestone,
-                    child: Text(milestone),
+                    value: milestone.id,
+                    child: Text(milestone.name),
                   );
                 }).toList(),
                 onChanged: (newValue) {
                   setState(() {
-                    selectedMilestone = newValue;
+                    selectedMilestoneId = newValue;
                   });
                 },
               ),
@@ -116,10 +121,11 @@ class _CreateTaskViewState extends State<CreateTaskView> {
             if (widget.project == null &&
                 widget.task == null &&
                 widget.process == null)
-              const Padding(
-                padding: EdgeInsets.fromLTRB(8, 8, 8, 8),
-                child: Text('Department', style: TextStyle(fontSize: 16)),
-              ),
+              InputHeader(title: 'Department'),
+            if (widget.project == null &&
+                widget.task == null &&
+                widget.process == null)
+              const SizedBox(height: 10),
             if (widget.project == null &&
                 widget.task == null &&
                 widget.process == null)
@@ -144,10 +150,8 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                   });
                 },
               ),
-            const Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Text('Priority', style: TextStyle(fontSize: 16)),
-            ),
+            InputHeader(title: 'Priority'),
+            const SizedBox(height: 10),
             DropdownButtonFormField<Priority>(
               value: selectedPriority,
               decoration: const InputDecoration(hintText: 'Priority'),
@@ -205,7 +209,10 @@ class _CreateTaskViewState extends State<CreateTaskView> {
             ),
             const SizedBox(height: 20),
             MultiSelectChip(
-              dataController.members.values.toList(),
+              (selectedMilestoneId == null
+                  ? dataController.employees.values.toList()
+                  : projectsController
+                      .milestones[selectedMilestoneId]!.employees),
               onSelectionChanged: (selectedList) {
                 selectedAssignees = selectedList;
               },
@@ -234,7 +241,7 @@ class _CreateTaskViewState extends State<CreateTaskView> {
                     description: descriptionController.text.trim(),
                     assignees: selectedAssignees,
                     deadline: selectedDeadline,
-                    milestone: selectedMilestone,
+                    milestoneId: selectedMilestoneId,
                     projectId: widget.project == null
                         ? widget.task?.projectId
                         : widget.project!.id,

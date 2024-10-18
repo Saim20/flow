@@ -1,8 +1,8 @@
 import 'package:flow/services/data/data_controller.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 
 class Comment {
-  Member commenter;
+  Employee commenter;
   String comment;
   bool starred;
   DateTime time;
@@ -29,9 +29,8 @@ class Comment {
     };
   }
 
-  factory Comment.fromMap(
-      Map<String, dynamic> map, DataController dataController) {
-    final commenter = dataController.getMember(map['commenter']);
+  factory Comment.fromMap(Map<String, dynamic> map) {
+    final commenter = dataController.getEmployee(map['commenter']);
     if (commenter == null) {
       throw Exception('Commenter not found');
     }

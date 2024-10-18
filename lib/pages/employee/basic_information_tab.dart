@@ -3,7 +3,7 @@ import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/pages/employee/widgets/edit_row.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/widgets/section_header.dart';
@@ -15,7 +15,7 @@ class BasicInformationTab extends StatefulWidget {
     required this.member,
   });
 
-  final Member member;
+  final Employee member;
 
   @override
   State<BasicInformationTab> createState() => _BasicInformationTabState();
@@ -40,7 +40,7 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
   bool isEditing = false;
   bool isSaving = false;
 
-  late Member toUpdate;
+  late Employee toUpdate;
   @override
   void initState() {
     toUpdate = widget.member;
@@ -57,7 +57,7 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
           ListenableBuilder(
             listenable: dataController,
             builder: (context, child) {
-              Member member = dataController.getMember(widget.member.id)!;
+              Employee member = dataController.getEmployee(widget.member.id)!;
               nameController.text = member.name;
               employeeIdController.text = member.employeeId ?? '';
               designation = member.designation ?? 'N/A';
@@ -82,7 +82,7 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                             });
                             if (isEditing) {
                               final String result =
-                                  await dataController.updateMember(toUpdate);
+                                  await dataController.updateEmployee(toUpdate);
                               resultProcessor(
                                 result: result,
                                 successMessage: 'Saved',
@@ -357,12 +357,13 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                                   child: SearchAnchor(
                                     builder: (BuildContext context,
                                         SearchController controller) {
-                                      controller.text = member.supervisorId ==
-                                              null
-                                          ? ''
-                                          : dataController
-                                              .getMember(member.supervisorId!)!
-                                              .name;
+                                      controller.text =
+                                          member.supervisorId == null
+                                              ? ''
+                                              : dataController
+                                                  .getEmployee(
+                                                      member.supervisorId!)!
+                                                  .name;
                                       return SearchBar(
                                         enabled: isEditing,
                                         controller: controller,
@@ -382,7 +383,7 @@ class _BasicInformationTabState extends State<BasicInformationTab> {
                                     },
                                     suggestionsBuilder: (BuildContext context,
                                         SearchController controller) {
-                                      return dataController.members.values
+                                      return dataController.employees.values
                                           .where(
                                         (member) {
                                           return (member.name

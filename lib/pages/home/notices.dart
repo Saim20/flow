@@ -105,23 +105,17 @@ class _NewsTileState extends State<NewsTile> {
               localDataController.readNotice(widget.news);
               context.push(NoticeDetailsView.routeName, extra: widget.news);
             },
-            title: Text(
-              widget.news.title,
-              maxLines: 1,
-              style: TextStyle(
-                color: blue5,
-                fontWeight: isRead ? null : FontWeight.bold,
-              ),
-            ),
-            subtitle: Row(
+            title: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
                   child: Text(
-                    widget.news.description,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    // style: const TextStyle(color: Colors.grey),
+                    widget.news.title,
+                    maxLines: 1,
+                    style: TextStyle(
+                      color: blue5,
+                      fontWeight: isRead ? null : FontWeight.bold,
+                    ),
                   ),
                 ),
                 const SizedBox(

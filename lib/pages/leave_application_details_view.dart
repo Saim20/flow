@@ -51,7 +51,7 @@ class _LeaveApplicationDetailsViewState
                         ),
                         Text(
                           dataController
-                              .getMember(widget.leaveRequest.employeeId)!
+                              .getEmployee(widget.leaveRequest.employeeId)!
                               .name,
                         ),
                       ],

@@ -29,7 +29,7 @@ class _AllTasksViewState extends State<AllTasksView> {
         builder: (context, child) {
           return ListView(
             children: [
-              for (var task in widget.project.getTasks())
+              for (var task in widget.project.tasks)
                 if (task.projectId == widget.project.id)
                   TaskCard(
                     task: task,

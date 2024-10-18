@@ -32,7 +32,7 @@ class TasksController with ChangeNotifier {
             processTasks.clear();
             List<String> taskStrings = [];
             for (var doc in event.docs) {
-              Task task = Task.fromMap(doc.data(), dataController, doc.id);
+              Task task = Task.fromMap(doc.data(), doc.id);
               taskStrings.add(task.toJson());
               if (task.department != null) {
                 departmentTasks[doc.id] = task;
@@ -71,7 +71,7 @@ class TasksController with ChangeNotifier {
           if (event.docs.isNotEmpty) {
             List<String> taskStrings = [];
             for (var doc in event.docs) {
-              Task task = Task.fromMap(doc.data(), dataController, doc.id);
+              Task task = Task.fromMap(doc.data(), doc.id);
               taskStrings.add(task.toJson());
               if (task.department != null) {
                 departmentTasks[doc.id] = task;
@@ -183,6 +183,7 @@ class TasksController with ChangeNotifier {
   Future<String> updateTask(Task task) async {
     try {
       final data = task.toMap();
+      data.remove('id');
       data['updated'] = DateTime.now();
       await dataController.companyDoc!
           .collection('tasks')
@@ -200,6 +201,7 @@ class TasksController with ChangeNotifier {
     try {
       final data = task.toMap();
       data['updated'] = DateTime.now();
+      data.remove('id');
       final doc =
           await dataController.companyDoc!.collection('tasks').add(data);
       notifyListeners();
@@ -219,7 +221,7 @@ class TasksController with ChangeNotifier {
           .get();
       if (commentsCollection.docs.isNotEmpty) {
         for (var doc in commentsCollection.docs) {
-          final comment = Comment.fromMap(doc.data(), dataController);
+          final comment = Comment.fromMap(doc.data());
           comments.add(comment);
         }
       }

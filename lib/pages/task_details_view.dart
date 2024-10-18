@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/comment.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/constants/theme.dart';
 
@@ -113,10 +113,11 @@ class _TaskDetailsViewState extends State<TaskDetailsView> {
                                   onPressed: () async {
                                     if (_formKey.currentState!.validate()) {
                                       Comment comment = Comment(
-                                        commenter: Member(
+                                        commenter: Employee(
                                           id: authController.user!.uid,
                                           name: authController.user!.fullname,
                                           email: authController.user!.email,
+                                          updated: DateTime.now(),
                                           education: [],
                                         ),
                                         comment: commentController.text,
@@ -292,7 +293,7 @@ class PriorityIndicator extends StatelessWidget {
 
 class UserHandle extends StatelessWidget {
   const UserHandle({super.key, required this.member});
-  final Member member;
+  final Employee member;
 
   @override
   Widget build(BuildContext context) {

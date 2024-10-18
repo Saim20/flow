@@ -98,7 +98,7 @@ class ProcessesController with ChangeNotifier {
       leadsStream.listen((event) async {
         if (event.docs.isNotEmpty) {
           for (var doc in event.docs) {
-            leads[doc.id] = Lead.fromMap(doc.data(), dataController, doc.id);
+            leads[doc.id] = Lead.fromMap(doc.data(), doc.id);
           }
           notifyListeners();
         }
@@ -193,7 +193,7 @@ class ProcessesController with ChangeNotifier {
           .get();
       if (commentsCollection.docs.isNotEmpty) {
         for (var doc in commentsCollection.docs) {
-          final comment = Comment.fromMap(doc.data(), dataController);
+          final comment = Comment.fromMap(doc.data());
           comments.add(comment);
         }
       }

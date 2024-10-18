@@ -12,7 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/models/comment.dart';
 import 'package:flow/models/daily_account.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/models/up_user.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,7 +25,7 @@ class DataController with ChangeNotifier {
 
   AuthController? _authController;
 
-  Map<String, Member> members = {};
+  Map<String, Employee> employees = {};
 
   Map<String, GeoPoint> sites = {};
 
@@ -51,6 +51,7 @@ class DataController with ChangeNotifier {
     });
     await tasksController.retrieveCompanyTasks();
     await projectsController.retrieveCompanyProjects();
+    await projectsController.retrieveCompanyMilestones();
     await processesController.retrieveCompanyLeads();
     await processesController.retrieveCompanyProcesses();
   }
@@ -86,9 +87,9 @@ class DataController with ChangeNotifier {
   }
 
   Future<String> editUser(
-      {required String id, required Member memberData}) async {
+      {required String id, required Employee employeeData}) async {
     try {
-      final data = memberData.toMap();
+      final data = employeeData.toMap();
       data.remove('id');
       data['updated'] = DateTime.now();
       await _store.collection('users').doc(id).update(data);
@@ -164,7 +165,6 @@ class DataController with ChangeNotifier {
     }
   }
 
-
   Future<String> initializeCompanyData() async {
     try {
       SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -172,8 +172,8 @@ class DataController with ChangeNotifier {
       DateTime? lastChecked = prefs.getString('lastChecked') == null
           ? null
           : DateTime.parse(prefs.getString('lastChecked')!);
-      List<String>? memberStrings = prefs.getStringList('members');
-      if (lastChecked == null || memberStrings == null) {
+      List<String>? employeeStrings = prefs.getStringList('employees');
+      if (lastChecked == null || employeeStrings == null) {
         _store
             .collection('users')
             .where('company', isEqualTo: _authController!.user!.company!)
@@ -181,11 +181,11 @@ class DataController with ChangeNotifier {
             .listen((event) async {
           if (event.docs.isNotEmpty) {
             for (var doc in event.docs) {
-              Member member = Member.fromMap(doc.data(), doc.id);
-              members[doc.id] = member;
+              Employee member = Employee.fromMap(doc.data(), doc.id);
+              employees[doc.id] = member;
             }
             List<String> memberStrings = [];
-            for (var member in members.values) {
+            for (var member in employees.values) {
               memberStrings.add(member.toJson());
             }
             prefs.setStringList('members', memberStrings);
@@ -194,9 +194,9 @@ class DataController with ChangeNotifier {
           prefs.setString('lastChecked', DateTime.now().toString());
         });
       } else {
-        for (var element in memberStrings) {
-          Member member = Member.fromJson(element);
-          members[member.id] = member;
+        for (var element in employeeStrings) {
+          Employee employee = Employee.fromJson(element);
+          employees[employee.id] = employee;
         }
         _store
             .collection('users')
@@ -206,14 +206,14 @@ class DataController with ChangeNotifier {
             .listen((event) async {
           if (event.docs.isNotEmpty) {
             for (var doc in event.docs) {
-              Member member = Member.fromMap(doc.data(), doc.id);
-              members[doc.id] = member;
+              Employee employee = Employee.fromMap(doc.data(), doc.id);
+              employees[doc.id] = employee;
             }
-            List<String> memberStrings = [];
-            for (var member in members.values) {
-              memberStrings.add(member.toJson());
+            List<String> employeeStrings = [];
+            for (var employee in employees.values) {
+              employeeStrings.add(employee.toJson());
             }
-            prefs.setStringList('members', memberStrings);
+            prefs.setStringList('employees', employeeStrings);
             notifyListeners();
           }
           prefs.setString('lastChecked', DateTime.now().toString());
@@ -235,26 +235,23 @@ class DataController with ChangeNotifier {
       return 'success';
     } catch (e) {
       log(e.toString());
-      return 'Failed to retrieve members';
+      return 'Failed to retrieve employees';
     }
   }
 
-
-  Member? getMember(String id) {
-    return members[id];
+  Employee? getEmployee(String id) {
+    return employees[id];
   }
 
-  List<Member> getMembers(List<dynamic> ids) {
-    List<Member> members = [];
+  List<Employee> getEmployees(List<dynamic> ids) {
+    List<Employee> employees = [];
     for (var id in ids) {
-      if (this.members[id] != null) {
-        members.add(this.members[id]!);
+      if (this.employees[id] != null) {
+        employees.add(this.employees[id]!);
       }
     }
-    return members;
+    return employees;
   }
-
-
 
   Future<String> bindCompany(String company, String code) async {
     try {
@@ -501,11 +498,11 @@ class DataController with ChangeNotifier {
     });
   }
 
-  Future<String> updateMember(Member member) async {
+  Future<String> updateEmployee(Employee employee) async {
     try {
-      final data = member.toMap();
+      final data = employee.toMap();
       data['updated'] = DateTime.now();
-      await _store.collection('users').doc(member.id).update(data);
+      await _store.collection('users').doc(employee.id).update(data);
       return 'success';
     } catch (e) {
       log(e.toString());

@@ -27,40 +27,43 @@ class _TablesState extends State<Tables> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SearchAnchor(
-                  builder: (BuildContext context, SearchController controller) {
-                return SearchBar(
-                  controller: controller,
-                  padding: const MaterialStatePropertyAll<EdgeInsets>(
-                      EdgeInsets.symmetric(horizontal: 16.0)),
-                  onTap: () {
-                    controller.openView();
-                  },
-                  onChanged: (_) {
-                    controller.openView();
-                  },
-                  leading: const Icon(Icons.search),
-                  trailing: const <Widget>[],
-                );
-              }, suggestionsBuilder:
-                      (BuildContext context, SearchController controller) {
-                return dataController.members.values.where((member) {
-                  return (member.name.toLowerCase().contains(
-                            controller.text.toLowerCase(),
-                          )) ||
-                      (member.email.toLowerCase().contains(
-                            controller.text.toLowerCase(),
-                          ));
-                }).map((member) => ListTile(
-                      title: Text(member.name),
-                      onTap: () {
-                        controller.closeView(member.name);
-                        context.push(
-                          EmployeeEditView.routeName,
-                          extra: member,
-                        );
-                      },
-                    ));
-              }),
+                builder: (BuildContext context, SearchController controller) {
+                  return SearchBar(
+                    controller: controller,
+                    padding: const MaterialStatePropertyAll<EdgeInsets>(
+                        EdgeInsets.symmetric(horizontal: 16.0)),
+                    onTap: () {
+                      controller.openView();
+                    },
+                    onChanged: (_) {
+                      controller.openView();
+                    },
+                    leading: const Icon(Icons.search),
+                    trailing: const <Widget>[],
+                  );
+                },
+                suggestionsBuilder:
+                    (BuildContext context, SearchController controller) {
+                  return dataController.employees.values.where((member) {
+                    return (member.name.toLowerCase().contains(
+                              controller.text.toLowerCase(),
+                            )) ||
+                        (member.email.toLowerCase().contains(
+                              controller.text.toLowerCase(),
+                            ));
+                  }).map((member) => ListTile(
+                        title: Text(member.name),
+                        subtitle: Text(member.email),
+                        onTap: () {
+                          controller.closeView(member.name);
+                          context.push(
+                            EmployeeEditView.routeName,
+                            extra: member,
+                          );
+                        },
+                      ));
+                },
+              ),
               const SizedBox(height: 20.0),
               SectionHeader(title: 'Employees'),
               Padding(
@@ -121,7 +124,7 @@ class _TablesState extends State<Tables> {
                         child: const Text(''),
                       ),
                     ]),
-                    for (final member in dataController.members.values)
+                    for (final member in dataController.employees.values)
                       TableRow(
                         children: [
                           TableCell(
@@ -185,7 +188,8 @@ class _TablesState extends State<Tables> {
                 shrinkWrap: true,
                 itemCount: processesController.leads.length,
                 itemBuilder: (BuildContext context, int index) {
-                  final leads = processesController.leads.values.elementAt(index);
+                  final leads =
+                      processesController.leads.values.elementAt(index);
                   return ListTile(
                     title: Text(leads.name),
                     subtitle: Text(leads.industry ?? 'No industry'),

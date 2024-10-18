@@ -136,19 +136,6 @@ class ProjectDetails extends StatelessWidget {
                           color: Theme.of(context).colorScheme.onPrimary),
                     ),
                   ),
-                ...project.employees.map(
-                  (e) => Padding(
-                    padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),
-                    child: Chip(
-                      label: Text(e.name),
-                      color: WidgetStatePropertyAll(
-                          Theme.of(context).colorScheme.secondary),
-                      labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.onSecondary,
-                      ),
-                    ),
-                  ),
-                ),
                 const SizedBox(
                   width: 20,
                 ),
@@ -165,62 +152,67 @@ class ProjectDetails extends StatelessWidget {
                   width: defaultPadding,
                 ),
                 ...project.milestones.map((milestone) {
-                  List<Task> tasksInMilestone =
-                      tasksController.projectTasks.values.where((task) {
-                    return (task.milestone == milestone &&
-                        task.projectId == project.id);
-                  }).toList();
                   return SizedBox(
                     width: 430,
                     height: 270,
                     child: Card(
                       color: Theme.of(context).colorScheme.secondary,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(20, 15, 17, 8),
-                            child: Text(
-                              milestone,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
-                                color:
-                                    Theme.of(context).colorScheme.onSecondary,
-                              ),
-                            ),
-                          ),
-                          ...(tasksInMilestone.length > 2
-                                  ? tasksInMilestone.sublist(0, 2)
-                                  : tasksInMilestone)
-                              .map(
-                            (task) => Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 5),
-                              child: TaskCard(task: task),
-                            ),
-                          ),
-                          if (tasksInMilestone.length > 2)
-                            Expanded(
-                              child: Center(
-                                child: TextButton(
-                                  onPressed: () {
-                                    context.push(
-                                      AllTasksView.routeName,
-                                      extra: project,
-                                    );
-                                  },
-                                  style: ButtonStyle(
-                                    foregroundColor: WidgetStatePropertyAll(
-                                      Theme.of(context).colorScheme.onSecondary,
+                      child: ListenableBuilder(
+                          listenable: tasksController,
+                          builder: (context, child) {
+                            List<Task> tasksInMilestone = milestone.tasks;
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.fromLTRB(20, 15, 17, 8),
+                                  child: Text(
+                                    milestone.name,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 20,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSecondary,
                                     ),
                                   ),
-                                  child: const Text('View All'),
                                 ),
-                              ),
-                            ),
-                        ],
-                      ),
+                                ...(tasksInMilestone.length > 2
+                                        ? tasksInMilestone.sublist(0, 2)
+                                        : tasksInMilestone)
+                                    .map(
+                                  (task) => Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 5),
+                                    child: TaskCard(task: task),
+                                  ),
+                                ),
+                                if (tasksInMilestone.length > 2)
+                                  Expanded(
+                                    child: Center(
+                                      child: TextButton(
+                                        onPressed: () {
+                                          context.push(
+                                            AllTasksView.routeName,
+                                            extra: project,
+                                          );
+                                        },
+                                        style: ButtonStyle(
+                                          foregroundColor:
+                                              WidgetStatePropertyAll(
+                                            Theme.of(context)
+                                                .colorScheme
+                                                .onSecondary,
+                                          ),
+                                        ),
+                                        child: const Text('View All'),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            );
+                          }),
                     ),
                   );
                 }),

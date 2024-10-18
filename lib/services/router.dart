@@ -1,5 +1,5 @@
 import 'package:flow/models/leave_request.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/models/notice.dart';
 import 'package:flow/pages/add_notice_view.dart';
 import 'package:flow/pages/admin_entry_view.dart';
@@ -171,7 +171,7 @@ class AppRouter {
               path: EmployeeEditView.routeName,
               pageBuilder: (context, state) => NoTransitionPage(
                 child: EmployeeEditView(
-                  member: state.extra as Member,
+                  member: state.extra as Employee,
                 ),
               ),
             ),

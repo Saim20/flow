@@ -64,53 +64,53 @@ class StageCard extends StatelessWidget {
                     const SizedBox(
                       height: 8,
                     ),
-                    ...stage.getLeads().map(
-                          (lead) => Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8),
-                            child: InkWell(
-                              onTap: () {
-                                context.push(LeadDetailsView.routeName,
-                                    extra: lead);
-                              },
-                              child: Card(
-                                color: blue1,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text(
-                                    lead.name,
-                                    style: const TextStyle(
-                                      fontSize: 15,
-                                    ),
-                                  ),
+                    ...stage.leads.map(
+                      (lead) => Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: InkWell(
+                          onTap: () {
+                            context.push(LeadDetailsView.routeName,
+                                extra: lead);
+                          },
+                          child: Card(
+                            color: blue1,
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(
+                                lead.name,
+                                style: const TextStyle(
+                                  fontSize: 15,
                                 ),
                               ),
                             ),
                           ),
                         ),
-                    ...stage.getTasks().map(
-                          (task) => Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8),
-                            child: InkWell(
-                              onTap: () {
-                                context.push(TaskDetailsView.routeName,
-                                    extra: task);
-                              },
-                              child: Card(
-                                color: blue6,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Text(
-                                    task.name,
-                                    style: const TextStyle(
-                                      fontSize: 15,
-                                      color: Colors.white,
-                                    ),
-                                  ),
+                      ),
+                    ),
+                    ...stage.tasks.map(
+                      (task) => Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: InkWell(
+                          onTap: () {
+                            context.push(TaskDetailsView.routeName,
+                                extra: task);
+                          },
+                          child: Card(
+                            color: blue6,
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(
+                                task.name,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  color: Colors.white,
                                 ),
                               ),
                             ),
                           ),
                         ),
+                      ),
+                    ),
                     const SizedBox(
                       height: 8,
                     ),

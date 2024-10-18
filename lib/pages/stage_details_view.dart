@@ -96,7 +96,7 @@ class _StageDetailsViewState extends State<StageDetailsView> {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  ...widget.stage.getLeads().map(
+                  ...widget.stage.leads.map(
                     (lead) {
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(defaultPadding,
@@ -120,7 +120,7 @@ class _StageDetailsViewState extends State<StageDetailsView> {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  ...widget.stage.getTasks().map(
+                  ...widget.stage.tasks.map(
                     (task) {
                       return Padding(
                         padding: const EdgeInsets.fromLTRB(defaultPadding,

@@ -1,13 +1,21 @@
 import 'dart:developer';
 
+import 'package:flow/constants/static_data.dart';
+import 'package:flow/constants/theme.dart';
+import 'package:flow/helpers/date_time_helpers.dart';
+import 'package:flow/helpers/responsiveness.dart';
+import 'package:flow/models/milestone.dart';
 import 'package:flow/services/projects_controller.dart';
+import 'package:flow/widgets/input_header.dart';
+import 'package:flow/widgets/section_header.dart';
+import 'package:flow/widgets/text_field_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/models/project.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flow/widgets/multi_select_chip.dart';
@@ -26,15 +34,13 @@ class CreateProjectView extends StatefulWidget {
 class _CreateProjectViewState extends State<CreateProjectView> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
-  final TextEditingController milestoneController = TextEditingController();
   String? selectedProcess;
   String? selectedStage;
   List<String> selectedDepartments = [];
   late List<String> allDepartments;
   String? selectedDepartment;
-  Member? selectedLead;
-  List<Member> selectedEmployees = [];
-  List<String> milestones = [];
+  Employee? selectedLead;
+  List<Milestone> milestones = [];
   Map<String, (DateTime, DateTime)> milestoneDeadlines = {};
   bool isLoading = false;
 
@@ -49,10 +55,6 @@ class _CreateProjectViewState extends State<CreateProjectView> {
       descriptionController.text = widget.project!.description;
       selectedDepartments = widget.project!.departments;
       selectedLead = widget.project!.lead;
-      selectedEmployees = widget.project!.employees;
-      if (selectedLead != null) {
-        selectedEmployees.add(selectedLead!);
-      }
       milestones = widget.project!.milestones;
 
       allDepartments.removeWhere((element) {
@@ -76,6 +78,8 @@ class _CreateProjectViewState extends State<CreateProjectView> {
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           children: [
+            InputHeader(title: 'Project Name'),
+            const SizedBox(height: 10),
             TextFormField(
               controller: nameController,
               decoration: const InputDecoration(hintText: 'Project Name'),
@@ -87,6 +91,8 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               },
             ),
             const SizedBox(height: 20),
+            InputHeader(title: 'Project Description'),
+            const SizedBox(height: 10),
             TextFormField(
               controller: descriptionController,
               decoration: const InputDecoration(hintText: 'Description'),
@@ -99,10 +105,8 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               },
             ),
             const SizedBox(height: 20),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(8, 8, 8, 8),
-              child: Text('Departments', style: TextStyle(fontSize: 16)),
-            ),
+            InputHeader(title: 'Departments'),
+            const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
@@ -166,82 +170,93 @@ class _CreateProjectViewState extends State<CreateProjectView> {
               }).toList(),
             ),
             const SizedBox(height: 20),
-            MultiSelectChip(
-              dataController.members.values.toList(),
-              onSelectionChanged: (selectedList) {
-                setState(() {
-                  selectedEmployees = selectedList;
-                  if (!selectedEmployees.contains(selectedLead)) {
-                    selectedLead = null;
-                  }
-                });
+            InputHeader(title: 'Project Lead'),
+            const SizedBox(height: 10),
+
+            SearchAnchor(
+              builder: (BuildContext context, SearchController controller) {
+                return SearchBar(
+                  hintText: 'Search lead',
+                  controller: controller,
+                  padding: const MaterialStatePropertyAll<EdgeInsets>(
+                      EdgeInsets.symmetric(horizontal: 16.0)),
+                  onTap: () {
+                    controller.openView();
+                  },
+                  onChanged: (_) {
+                    controller.openView();
+                  },
+                  leading: const Icon(Icons.search),
+                  trailing: const <Widget>[],
+                );
               },
-              selectedChoices: selectedEmployees,
-              text: "Select Employees",
+              suggestionsBuilder:
+                  (BuildContext context, SearchController controller) {
+                return dataController.employees.values.where((member) {
+                  return (member.name.toLowerCase().contains(
+                            controller.text.toLowerCase(),
+                          )) ||
+                      (member.email.toLowerCase().contains(
+                            controller.text.toLowerCase(),
+                          ));
+                }).map((member) => ListTile(
+                      title: Text(member.name),
+                      subtitle: Text(member.email),
+                      onTap: () {
+                        selectedLead = member;
+                        controller.closeView(member.name);
+                        setState(() {});
+                      },
+                    ));
+              },
             ),
             const SizedBox(height: 10),
             // ! Error text for no employees selected
-            if (selectedEmployees.isEmpty)
+            if (selectedLead == null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
                 child: Text(
-                  'Please select at least one employee',
+                  'Please select project lead',
                   style: TextStyle(fontSize: 12, color: Colors.red[800]),
                 ),
               ),
-            const SizedBox(height: 20),
-            DropdownButtonFormField<String>(
-              value: selectedLead?.id,
-              decoration:
-                  const InputDecoration(hintText: 'Project Lead (Optional)'),
-              items: selectedEmployees.map((member) {
-                return DropdownMenuItem(
-                  value: member.id,
-                  child: Text(member.name),
-                );
-              }).toList(),
-              onChanged: (String? newValue) {
-                setState(() {
-                  selectedLead = newValue != null
-                      ? dataController.members[newValue]
-                      : null;
-                });
-              },
-            ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: milestoneController,
-                    decoration: const InputDecoration(hintText: 'Milestone'),
-                    validator: (value) {
-                      if (milestones.isEmpty) {
-                        return 'Please enter at least one milestone';
-                      }
-                      return null;
-                    },
-                  ),
-                ),
-                const SizedBox(width: 10),
-                IconButton.filled(
-                  color: Colors.white,
+            if (selectedLead != null)
+              ListTile(
+                title: Text(selectedLead!.name),
+                subtitle: Text(selectedLead!.email),
+                leading: Icon(Icons.person),
+                trailing: IconButton(
                   onPressed: () {
-                    if (milestoneController.text.isEmpty) {
-                      formKey.currentState!.validate();
-                      return;
-                    }
                     setState(() {
-                      if (!milestones
-                          .contains(milestoneController.text.trim())) {
-                        milestones.add(milestoneController.text.trim());
-                      }
-                      milestoneController.clear();
+                      selectedLead = null;
                     });
                   },
-                  icon: const Icon(Icons.add),
+                  icon: const Icon(Icons.delete),
                 ),
-              ],
+              ),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              style: defaultBlueElevatedButtonStyle,
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) {
+                    return Dialog(
+                      elevation: 10,
+                      child: MilestoneUpdater(
+                        onCompletion: (milestone, index) {
+                          setState(() {
+                            milestones.add(milestone);
+                          });
+                          Navigator.pop(context);
+                        },
+                      ),
+                    );
+                  },
+                );
+              },
+              label: Text('Add Milestone'),
+              icon: const Icon(Icons.add),
             ),
             const SizedBox(height: 10),
             // List tiles for milestones
@@ -252,21 +267,29 @@ class _CreateProjectViewState extends State<CreateProjectView> {
                   newIndex--;
                 }
                 setState(() {
-                  String temp = milestones[newIndex];
+                  Milestone temp = milestones[newIndex];
                   milestones[newIndex] = milestones[oldIndex];
                   milestones[oldIndex] = temp;
                 });
               },
               shrinkWrap: true,
               children: milestones.map((milestone) {
-                return Milestone(
-                    key: ValueKey(milestone),
-                    milestone: milestone,
-                    onDelete: (value) {
-                      setState(() {
-                        milestones.remove(value);
-                      });
+                return MilestoneTile(
+                  key: ValueKey(milestone),
+                  index: milestones.indexOf(milestone),
+                  milestone: milestone,
+                  onDelete: (value) {
+                    setState(() {
+                      milestones
+                          .removeWhere((element) => element.name == value);
                     });
+                  },
+                  onUpdate: (milestone, index) {
+                    setState(() {
+                      milestones[index] = milestone;
+                    });
+                  },
+                );
               }).toList(),
             ),
             const SizedBox(height: 30),
@@ -313,21 +336,14 @@ class _CreateProjectViewState extends State<CreateProjectView> {
   }
 
   Future<void> submit(BuildContext context) async {
-    if (formKey.currentState!.validate() && selectedEmployees.isNotEmpty) {
-      if (selectedLead != null) {
-        selectedEmployees
-            .removeWhere((element) => element.id == selectedLead!.id);
-      }
+    if (formKey.currentState!.validate() && selectedLead != null) {
       Project project = Project(
         id: widget.project?.id,
         name: nameController.text.trim(),
         description: descriptionController.text.trim(),
-        employees: selectedEmployees,
         lead: selectedLead,
-        milestones: milestones,
         departments: selectedDepartments,
         uid: authController.user!.uid,
-        startDate: DateTime.now(),
       );
 
       String result;
@@ -338,6 +354,10 @@ class _CreateProjectViewState extends State<CreateProjectView> {
             const SnackBar(content: Text('Failed to create project')),
           );
         } else {
+          for (var milestone in milestones) {
+            milestone.projectId = result;
+            await projectsController.uploadMilestone(milestone);
+          }
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Project created successfully')),
           );
@@ -345,6 +365,18 @@ class _CreateProjectViewState extends State<CreateProjectView> {
         }
       } else {
         result = await projectsController.updateProject(project);
+        if (result == 'failed') {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Failed to update project')),
+          );
+        } else {
+          for (var milestone in milestones) {
+            if (milestone.projectId.isEmpty) {
+              milestone.projectId = project.id!;
+            }
+            await projectsController.updateMilestone(milestone);
+          }
+        }
         resultProcessor(
           result: result,
           successMessage: 'Successfully updated Project',
@@ -356,31 +388,306 @@ class _CreateProjectViewState extends State<CreateProjectView> {
   }
 }
 
-class Milestone extends StatefulWidget {
-  const Milestone({
+class MilestoneTile extends StatefulWidget {
+  const MilestoneTile({
     super.key,
     required this.milestone,
     required this.onDelete,
+    required this.onUpdate,
+    required this.index,
   });
 
-  final String milestone;
+  final Milestone milestone;
   final Function(String milestone) onDelete;
+  final Function(Milestone milestone, int index) onUpdate;
+  final int index;
 
   @override
-  State<Milestone> createState() => _MilestoneState();
+  State<MilestoneTile> createState() => _MilestoneTileState();
 }
 
-class _MilestoneState extends State<Milestone> {
+class _MilestoneTileState extends State<MilestoneTile> {
   @override
   Widget build(BuildContext context) {
     return ListTile(
       key: ValueKey(widget.milestone),
-      title: Text(widget.milestone),
+      title: Text(widget.milestone.name),
+      subtitle: Text(
+        '${dateTimeToDDMMMMYYYY(widget.milestone.startDate)} - ${dateTimeToDDMMMMYYYY(widget.milestone.endDate)}',
+      ),
+      tileColor: blue2,
+      leading: IconButton(
+        onPressed: () {
+          showDialog(
+            context: context,
+            builder: (context) {
+              return Dialog(
+                elevation: 10,
+                child: MilestoneUpdater(
+                  milestone: widget.milestone,
+                  index: null,
+                  onCompletion: (milestone, index) {
+                    widget.onUpdate(milestone, widget.index);
+                    Navigator.pop(context);
+                  },
+                ),
+              );
+            },
+          );
+        },
+        icon: const Icon(Icons.edit),
+      ),
       trailing: IconButton(
         onPressed: () {
-          widget.onDelete(widget.milestone);
+          widget.onDelete(widget.milestone.name);
         },
         icon: const Icon(Icons.delete),
+      ),
+    );
+  }
+}
+
+class MilestoneUpdater extends StatefulWidget {
+  const MilestoneUpdater({
+    super.key,
+    required this.onCompletion,
+    this.milestone,
+    this.index,
+  });
+
+  final Function(Milestone milestone, int? index) onCompletion;
+  final Milestone? milestone;
+  final int? index;
+
+  @override
+  State<MilestoneUpdater> createState() => _MilestoneUpdaterState();
+}
+
+class _MilestoneUpdaterState extends State<MilestoneUpdater> {
+  final formKey = GlobalKey<FormState>();
+  // Controllers
+  final nameController = TextEditingController();
+  final descriptionController = TextEditingController();
+  List<Employee> selectedEmployees = [];
+  late String status;
+  DateTime startDate = DateTime.now();
+  DateTime endDate = DateTime.now();
+
+  @override
+  void initState() {
+    if (widget.milestone != null) {
+      nameController.text = widget.milestone!.name;
+      descriptionController.text = widget.milestone!.description;
+      startDate = widget.milestone!.startDate;
+      endDate = widget.milestone!.endDate;
+      status = widget.milestone!.status;
+      selectedEmployees = widget.milestone!.employees;
+    } else {
+      status = milestoneStatuses[0];
+    }
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: isWideScreen(context) ? 200 : 20.0,
+        vertical: isWideScreen(context) ? 100 : 20.0,
+      ),
+      child: Form(
+        key: formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SectionHeader(title: 'Add Milestone'),
+            const SizedBox(height: 10),
+            TextFormField(
+              controller: nameController,
+              decoration: InputDecoration(
+                labelText: 'Name',
+              ),
+              validator: (value) {
+                if (value?.isEmpty ?? true) {
+                  return 'Please enter a name';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 10),
+            TextFormField(
+              controller: descriptionController,
+              decoration: InputDecoration(
+                labelText: 'Description',
+              ),
+              maxLines: 3,
+              validator: (value) {
+                if (value?.isEmpty ?? true) {
+                  return 'Please enter a description';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: 10),
+            SearchAnchor(
+              builder: (BuildContext context, SearchController controller) {
+                return SearchBar(
+                  hintText: 'Search employees',
+                  controller: controller,
+                  padding: const MaterialStatePropertyAll<EdgeInsets>(
+                      EdgeInsets.symmetric(horizontal: 16.0)),
+                  onTap: () {
+                    controller.openView();
+                  },
+                  onChanged: (_) {
+                    controller.openView();
+                  },
+                  leading: const Icon(Icons.search),
+                  trailing: const <Widget>[],
+                );
+              },
+              suggestionsBuilder:
+                  (BuildContext context, SearchController controller) {
+                return dataController.employees.values.where((member) {
+                  return (member.name.toLowerCase().contains(
+                                controller.text.toLowerCase(),
+                              ) ||
+                          member.email.toLowerCase().contains(
+                                controller.text.toLowerCase(),
+                              )) &&
+                      selectedEmployees.where((e) => e.id == member.id).isEmpty;
+                }).map((member) => ListTile(
+                      title: Text(member.name),
+                      subtitle: Text(member.email),
+                      onTap: () {
+                        selectedEmployees.add(member);
+                        controller.closeView('');
+                        controller.openView();
+                        setState(() {});
+                      },
+                    ));
+              },
+            ),
+            const SizedBox(height: 10),
+            // ! Error text for no employees selected
+            if (selectedEmployees.isEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                child: Text(
+                  'Please select at least one employee',
+                  style: TextStyle(fontSize: 12, color: Colors.red[800]),
+                ),
+              ),
+            if (selectedEmployees.isNotEmpty)
+              MultiSelectChip(
+                selectedEmployees,
+                onSelectionChanged: (selectedList) {
+                  setState(() {
+                    selectedEmployees = selectedList;
+                  });
+                },
+                selectedChoices: selectedEmployees,
+                text: "Select Employees",
+              ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                TextButton.icon(
+                  icon: Icon(Icons.calendar_today),
+                  onPressed: () async {
+                    final date = await showDatePicker(
+                      context: context,
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime(1900),
+                      lastDate: DateTime.now(),
+                    );
+                    if (date != null) {
+                      setState(() {
+                        startDate = date;
+                      });
+                    }
+                  },
+                  label: Text(
+                    'Start: ${dateTimeToDDMMMMYYYY(startDate)}',
+                  ),
+                ),
+                SizedBox(width: 10),
+                TextButton.icon(
+                  icon: Icon(Icons.calendar_today),
+                  onPressed: () async {
+                    final date = await showDatePicker(
+                      context: context,
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime(1900),
+                      lastDate: DateTime.now().add(Duration(days: 365)),
+                    );
+                    if (date != null) {
+                      setState(() {
+                        endDate = date;
+                      });
+                    }
+                  },
+                  label: Text(
+                    'End: ${dateTimeToDDMMMMYYYY(endDate)}',
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            DropdownButtonFormField<String>(
+              value: status,
+              decoration: const InputDecoration(
+                labelText: 'Status',
+              ),
+              items: milestoneStatuses.map((status) {
+                return DropdownMenuItem(
+                  value: status,
+                  child: Text(status),
+                );
+              }).toList(),
+              onChanged: (String? newValue) {
+                setState(() {
+                  status = newValue!;
+                });
+              },
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text('Cancel'),
+                ),
+                const SizedBox(width: 10),
+                LoadingButton(
+                  onPressed: () async {
+                    if (formKey.currentState!.validate() &&
+                        selectedEmployees.isNotEmpty) {
+                      // Add education
+                      final milestone = Milestone(
+                        name: nameController.text.trim(),
+                        description: descriptionController.text.trim(),
+                        status: status,
+                        startDate: startDate,
+                        endDate: endDate,
+                        employees: selectedEmployees,
+                        projectId: widget.milestone != null
+                            ? widget.milestone!.projectId
+                            : '',
+                      );
+                      widget.onCompletion(milestone, widget.index);
+                    }
+                  },
+                  child: Text('Save'),
+                ),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

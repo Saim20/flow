@@ -3,9 +3,10 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flow/models/education.dart';
 
-class Member {
+class Employee {
   String id;
   String? profilePictureUrl;
+  DateTime updated;
 
   // * Basic Information
   String name;
@@ -36,10 +37,11 @@ class Member {
   // * Educational Information
   List<Education> education = [];
 
-  Member({
+  Employee({
     required this.email,
     required this.name,
     required this.id,
+    required this.updated,
     this.department = 'Other',
     this.profilePictureUrl,
     this.designation,
@@ -64,13 +66,16 @@ class Member {
     required this.education,
   });
 
-  factory Member.fromMap(Map<String, dynamic> map, String id) {
+  factory Employee.fromMap(Map<String, dynamic> map, String id) {
     List<Education> education = [];
     if (map['education'] != null) {
       education =
           (map['education'] as List).map((e) => Education.fromJson(e)).toList();
     }
-    return Member(
+    return Employee(
+      updated: map['updated'] != null
+          ? (map['updated'] as Timestamp).toDate()
+          : DateTime.now(),
       email: map['email'],
       name: map['full_name'],
       department: map['department'] ?? 'Other',
@@ -141,7 +146,7 @@ class Member {
     return jsonEncode(data);
   }
 
-  factory Member.fromJson(String source) {
+  factory Employee.fromJson(String source) {
     Map<String, dynamic> map = jsonDecode(source);
     map['joining_date'] = map['joining_date'] == null
         ? null
@@ -152,6 +157,6 @@ class Member {
     map['education'] = map['education'] == null
         ? []
         : (map['education'] as List).map((e) => Education.fromJson(e)).toList();
-    return Member.fromMap(map, map['id']);
+    return Employee.fromMap(map, map['id']);
   }
 }

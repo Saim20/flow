@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flow/services/data/data_controller.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 
 enum Priority { low, medium, high }
 
@@ -10,12 +10,12 @@ class Task {
   String name;
   String description;
   String? projectId; // project Dropdown
+  String? milestoneId;
   String? processId;
   String? currentStage;
-  String? milestone; // project Text
   String? department; // optional
   String status;
-  List<Member> assignees;
+  List<Employee> assignees;
   DateTime deadline;
   String uid;
   DateTime start; // if null > DateTime.now()
@@ -31,11 +31,11 @@ class Task {
     required this.uid,
     required this.reposted,
     this.status = 'Not Started',
-    this.milestone,
     this.projectId,
     this.id,
     this.department,
     this.processId,
+    this.milestoneId,
     this.currentStage,
   });
 
@@ -48,22 +48,21 @@ class Task {
       'projectId': projectId,
       'start': start,
       'id': id,
-      'milestone': milestone,
       'department': department,
       'uid': uid,
       'reposted': reposted,
       'processId': processId,
       'currentStage': currentStage,
+      'milestoneId': milestoneId,
       'status': status,
     };
   }
 
-  factory Task.fromMap(
-      Map<String, dynamic> map, DataController dataController, String id) {
+  factory Task.fromMap(Map<String, dynamic> map, String id) {
     return Task(
       name: map['name'],
       assignees: map['assignees']
-          .map<Member>((e) => dataController.getMember(e)!)
+          .map<Employee>((e) => dataController.getEmployee(e)!)
           .toList(),
       deadline: map['deadline'].toDate(),
       description: map['description'],
@@ -73,7 +72,7 @@ class Task {
       reposted: map['reposted'] ?? 0,
       department: map['department'],
       projectId: map['projectId'],
-      milestone: map['milestone'],
+      milestoneId: map['milestoneId'],
       processId: map['processId'],
       currentStage: map['currentStage'],
       status: map['status'],
@@ -91,6 +90,6 @@ class Task {
     final map = jsonDecode(source);
     map['deadline'] = Timestamp.fromDate(DateTime.parse(map['deadline']));
     map['start'] = Timestamp.fromDate(DateTime.parse(map['start']));
-    return Task.fromMap(map, dataController, map['id']);
+    return Task.fromMap(map, map['id']);
   }
 }

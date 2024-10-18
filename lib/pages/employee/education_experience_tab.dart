@@ -4,11 +4,12 @@ import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/education.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flow/widgets/section_header.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class EducationExperienceTab extends StatefulWidget {
   const EducationExperienceTab({
@@ -16,7 +17,7 @@ class EducationExperienceTab extends StatefulWidget {
     required this.member,
   });
 
-  final Member member;
+  final Employee member;
 
   @override
   State<EducationExperienceTab> createState() => _EducationExperienceTabState();
@@ -33,7 +34,7 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
           ListenableBuilder(
             listenable: dataController,
             builder: (context, child) {
-              Member member = dataController.getMember(widget.member.id)!;
+              Employee member = dataController.getEmployee(widget.member.id)!;
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -188,7 +189,7 @@ class _EducationExperienceTabState extends State<EducationExperienceTab> {
                                               e.institution ==
                                                   education.institution);
                                           final result = await dataController
-                                              .updateMember(member);
+                                              .updateEmployee(member);
                                           resultProcessor(
                                               result: result,
                                               successMessage:
@@ -246,7 +247,7 @@ class EducationUpdater extends StatefulWidget {
     this.index,
   });
 
-  final Member toUpdate;
+  final Employee toUpdate;
   final Education? education;
   final int? index;
 
@@ -295,6 +296,12 @@ class _EducationUpdaterState extends State<EducationUpdater> {
               decoration: InputDecoration(
                 labelText: 'Degree',
               ),
+              validator: (value) {
+                if (value?.isEmpty ?? true) {
+                  return 'Please enter a degree';
+                }
+                return null;
+              },
             ),
             const SizedBox(height: 10),
             TextFormField(
@@ -302,6 +309,12 @@ class _EducationUpdaterState extends State<EducationUpdater> {
               decoration: InputDecoration(
                 labelText: 'Institution',
               ),
+              validator: (value) {
+                if (value?.isEmpty ?? true) {
+                  return 'Please enter an institution';
+                }
+                return null;
+              },
             ),
             const SizedBox(height: 10),
             Row(
@@ -333,7 +346,7 @@ class _EducationUpdaterState extends State<EducationUpdater> {
                       context: context,
                       initialDate: DateTime.now(),
                       firstDate: DateTime(1900),
-                      lastDate: DateTime.now(),
+                      lastDate: DateTime.now().add(Duration(days: 3000)),
                     );
                     if (date != null) {
                       setState(() {
@@ -351,9 +364,18 @@ class _EducationUpdaterState extends State<EducationUpdater> {
             TextFormField(
               controller: gpaController,
               keyboardType: TextInputType.number,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+              ],
               decoration: InputDecoration(
                 labelText: 'GPA',
               ),
+              validator: (value) {
+                if (value?.isEmpty ?? true) {
+                  return 'Please enter a GPA';
+                }
+                return null;
+              },
             ),
             const SizedBox(height: 10),
             Row(
@@ -383,7 +405,7 @@ class _EducationUpdaterState extends State<EducationUpdater> {
                         widget.toUpdate.education.add(education);
                       }
                       final result =
-                          await dataController.updateMember(widget.toUpdate);
+                          await dataController.updateEmployee(widget.toUpdate);
                       resultProcessor(
                           result: result,
                           successMessage: 'Education added',

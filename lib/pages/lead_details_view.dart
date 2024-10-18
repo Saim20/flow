@@ -5,7 +5,7 @@ import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/lead.dart';
 import 'package:flow/models/comment.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/services/processes_controller.dart';
 import 'package:flow/widgets/comment_card.dart';
 import 'package:flow/services/auth/auth_controller.dart';
@@ -226,8 +226,9 @@ class _DetailsSectionState extends State<DetailsSection> {
                             ),
                             IconButton(
                               onPressed: () async {
-                                String result = await processesController.deleteFile(
-                                    lead: widget.lead, name: file.key);
+                                String result =
+                                    await processesController.deleteFile(
+                                        lead: widget.lead, name: file.key);
 
                                 resultProcessor(
                                   result: result,
@@ -261,10 +262,11 @@ class _DetailsSectionState extends State<DetailsSection> {
                     onPressed: () async {
                       if (formKey.currentState!.validate()) {
                         Comment comment = Comment(
-                          commenter: Member(
+                          commenter: Employee(
                             id: authController.user!.uid,
                             name: authController.user!.fullname,
                             email: authController.user!.email,
+                            updated: DateTime.now(),
                             education: [],
                           ),
                           comment: commentController.text,

@@ -1,5 +1,5 @@
 import 'package:flow/services/data/data_controller.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/services/tasks_controller.dart';
 
@@ -11,9 +11,9 @@ class Lead {
   String description;
   String name;
   String uid;
-  Member? lead; // can be empty
+  Employee? lead; // can be empty
   Map<String, String> files;
-  List<Member> employees;
+  List<Employee> employees;
 
   Lead(
       {required this.name,
@@ -42,8 +42,7 @@ class Lead {
     };
   }
 
-  factory Lead.fromMap(
-      Map<String, dynamic> map, DataController dataController, String id) {
+  factory Lead.fromMap(Map<String, dynamic> map, String id) {
     Map<String, dynamic> files = {};
     if (map['files'] != null) {
       files = map['files'];
@@ -56,9 +55,10 @@ class Lead {
       id: id,
       name: map['name'],
       description: map['description'],
-      lead: map['lead'] == null ? null : dataController.getMember(map['lead']),
+      lead:
+          map['lead'] == null ? null : dataController.getEmployee(map['lead']),
       employees: map['members']
-          .map<Member>((e) => dataController.getMember(e)!)
+          .map<Employee>((e) => dataController.getEmployee(e)!)
           .toList(),
       processId: map['processId'],
       currentStage: map['currentStage'],
@@ -68,7 +68,7 @@ class Lead {
     );
   }
 
-  List<Task> getTasks() {
+  List<Task> get tasks {
     return tasksController.projectTasks.values
         .where((task) => task.projectId == id)
         .toList();

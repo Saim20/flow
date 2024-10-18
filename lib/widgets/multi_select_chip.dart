@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 
 class MultiSelectChip extends StatefulWidget {
   const MultiSelectChip(
@@ -10,10 +10,10 @@ class MultiSelectChip extends StatefulWidget {
     required this.selectedChoices,
   });
 
-  final List<Member> memberList;
-  final Function(List<Member>) onSelectionChanged;
+  final List<Employee> memberList;
+  final Function(List<Employee>) onSelectionChanged;
   final String text;
-  final List<Member> selectedChoices;
+  final List<Employee> selectedChoices;
 
   @override
   State<MultiSelectChip> createState() => _MultiSelectChipState();

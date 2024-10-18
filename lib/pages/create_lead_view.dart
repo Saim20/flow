@@ -6,7 +6,7 @@ import 'package:flow/services/data/data_controller.dart';
 import 'package:flow/helpers/result_processor.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/lead.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/models/process.dart';
 import 'package:flow/widgets/loading_button.dart';
 import 'package:flow/widgets/multi_select_chip.dart';
@@ -32,8 +32,8 @@ class _CreateLeadViewState extends State<CreateLeadView> {
   final TextEditingController descriptionController = TextEditingController();
   final TextEditingController industryController = TextEditingController();
   String? selectedStage;
-  Member? selectedLead;
-  List<Member> selectedEmployees = [];
+  Employee? selectedLead;
+  List<Employee> selectedEmployees = [];
   bool isLoading = false;
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
@@ -111,7 +111,7 @@ class _CreateLeadViewState extends State<CreateLeadView> {
             ),
             const SizedBox(height: 20),
             MultiSelectChip(
-              dataController.members.values.toList(),
+              dataController.employees.values.toList(),
               onSelectionChanged: (selectedList) {
                 setState(() {
                   selectedEmployees = selectedList;
@@ -136,7 +136,7 @@ class _CreateLeadViewState extends State<CreateLeadView> {
               onChanged: (String? newValue) {
                 setState(() {
                   selectedLead = newValue != null
-                      ? dataController.members[newValue]
+                      ? dataController.employees[newValue]
                       : null;
                 });
               },

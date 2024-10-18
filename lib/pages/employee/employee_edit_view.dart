@@ -1,7 +1,7 @@
 import 'package:flow/constants/theme.dart';
 import 'package:flow/helpers/responsiveness.dart';
 import 'package:flow/helpers/styles.dart';
-import 'package:flow/models/member.dart';
+import 'package:flow/models/employee.dart';
 import 'package:flow/pages/employee/basic_information_tab.dart';
 import 'package:flow/pages/employee/education_experience_tab.dart';
 import 'package:flow/pages/employee/personal_information_tab.dart';
@@ -15,7 +15,7 @@ class EmployeeEditView extends StatefulWidget {
   });
 
   static const routeName = '/tables/employee-edit';
-  final Member member;
+  final Employee member;
 
   @override
   State<EmployeeEditView> createState() => _EmployeeEditViewState();

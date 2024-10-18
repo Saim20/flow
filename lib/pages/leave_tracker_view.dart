@@ -65,7 +65,7 @@ class LeaveTrackerView extends StatelessWidget {
                   itemCount: leaveRequests.length,
                   itemBuilder: (context, index) {
                     final employee = dataController
-                        .getMember(leaveRequests[index].employeeId);
+                        .getEmployee(leaveRequests[index].employeeId);
                     final leaveRequest = leaveRequests[index];
                     return ListTile(
                       onTap: () {
