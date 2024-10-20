@@ -8,7 +8,6 @@ import 'package:flow/models/milestone.dart';
 import 'package:flow/services/projects_controller.dart';
 import 'package:flow/widgets/input_header.dart';
 import 'package:flow/widgets/section_header.dart';
-import 'package:flow/widgets/text_field_button.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
@@ -341,7 +340,7 @@ class _CreateProjectViewState extends State<CreateProjectView> {
         id: widget.project?.id,
         name: nameController.text.trim(),
         description: descriptionController.text.trim(),
-        lead: selectedLead,
+        lead: selectedLead!,
         departments: selectedDepartments,
         uid: authController.user!.uid,
       );

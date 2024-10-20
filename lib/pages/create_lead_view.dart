@@ -1,4 +1,5 @@
 import 'package:flow/services/processes_controller.dart';
+import 'package:flow/widgets/input_header.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/services/auth/auth_controller.dart';
@@ -66,6 +67,8 @@ class _CreateLeadViewState extends State<CreateLeadView> {
         child: ListView(
           padding: const EdgeInsets.symmetric(horizontal: defaultPadding),
           children: [
+            InputHeader(title: 'Lead Name'),
+            const SizedBox(height: 10),
             TextFormField(
               controller: nameController,
               decoration: const InputDecoration(hintText: 'Lead Name'),
@@ -77,6 +80,8 @@ class _CreateLeadViewState extends State<CreateLeadView> {
               },
             ),
             const SizedBox(height: 20),
+            InputHeader(title: 'Description'),
+            const SizedBox(height: 10),
             TextFormField(
               controller: descriptionController,
               decoration: const InputDecoration(hintText: 'Description'),
@@ -89,11 +94,15 @@ class _CreateLeadViewState extends State<CreateLeadView> {
               },
             ),
             const SizedBox(height: 20),
+            InputHeader(title: 'Industry'),
+            const SizedBox(height: 10),
             TextFormField(
               controller: industryController,
               decoration: const InputDecoration(hintText: 'Industry'),
             ),
             const SizedBox(height: 20),
+            InputHeader(title: 'Current Stage'),
+            const SizedBox(height: 10),
             DropdownButtonFormField<String>(
               value: selectedStage,
               decoration: const InputDecoration(hintText: 'Current Stage'),
@@ -124,6 +133,8 @@ class _CreateLeadViewState extends State<CreateLeadView> {
               text: "Select Employees",
             ),
             const SizedBox(height: 20),
+            InputHeader(title: 'Lead lead'),
+            const SizedBox(height: 10),
             DropdownButtonFormField<String>(
               value: selectedLead?.id,
               decoration: const InputDecoration(hintText: 'Lead Lead'),

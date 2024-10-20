@@ -6,6 +6,9 @@ class Notice {
   String? id;
   String title;
   String description;
+  String category;
+  String priority;
+  final List<String> departments;
   final List<String> attachmentLinks;
   final List<String> attachmentNames;
   DateTime publishedAt;
@@ -19,6 +22,9 @@ class Notice {
     required this.endDate,
     required this.attachmentLinks,
     required this.attachmentNames,
+    required this.departments,
+    required this.category,
+    required this.priority,
   });
 
   factory Notice.fromMap(Map<String, dynamic> map, String id) {
@@ -30,6 +36,9 @@ class Notice {
       endDate: (map['endDate'] as Timestamp).toDate(),
       attachmentLinks: List<String>.from(map['attachmentLinks'] ?? []),
       attachmentNames: List<String>.from(map['attachmentNames'] ?? []),
+      departments: List<String>.from(map['departments'] ?? []),
+      category: map['category'],
+      priority: map['priority'],
     );
   }
 
@@ -42,6 +51,9 @@ class Notice {
       'endDate': endDate,
       'attachmentLinks': attachmentLinks,
       'attachmentNames': attachmentNames,
+      'departments': departments,
+      'category': category,
+      'priority': priority,
     };
   }
 

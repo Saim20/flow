@@ -53,3 +53,21 @@ const List<String> milestoneStatuses = [
   'On Hold',
   'Cancelled',
 ];
+
+const List<String> noticeCategories = [
+  'General',
+  'Meeting',
+  'Holiday',
+  'Event',
+  'Birthday',
+  'Anniversary',
+  'Training',
+  'Others',
+];
+
+const List<String> noticePriorities = [
+  'Low',
+  'Medium',
+  'High',
+  'Urgent',
+];

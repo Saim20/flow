@@ -11,22 +11,22 @@ class Project {
   String description;
   String name;
   String uid;
-  Employee? lead; // can be empty
+  Employee lead; // can be empty
 
   Project({
     required this.name,
     required this.description,
     required this.uid,
     required this.departments,
+    required this.lead,
     this.id,
-    this.lead,
   });
 
   Map<String, dynamic> toMap() {
     return {
       'name': name,
       'description': description,
-      'lead': lead?.id,
+      'lead': lead.id,
       'departments': departments,
       'uid': uid,
       'id': id,
@@ -38,8 +38,7 @@ class Project {
       id: id,
       name: map['name'],
       description: map['description'],
-      lead:
-          map['lead'] == null ? null : dataController.getEmployee(map['lead']),
+      lead: dataController.getEmployee(map['lead'])!,
       uid: map['uid'] ?? '',
       departments: map['departments'] == null
           ? []

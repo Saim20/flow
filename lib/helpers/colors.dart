@@ -82,3 +82,15 @@ Color getTaskStatusColor(Task task) {
     return Colors.purple[200]!;
   }
 }
+
+Color getNoticePriorityColor(String priority) {
+  if (priority == 'Urgent') {
+    return Colors.purple;
+  } else if (priority == 'High') {
+    return Colors.red;
+  } else if (priority == 'Medium') {
+    return Colors.orange;
+  } else {
+    return Colors.green;
+  }
+}

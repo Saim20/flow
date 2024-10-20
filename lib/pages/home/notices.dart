@@ -1,3 +1,4 @@
+import 'package:flow/helpers/colors.dart';
 import 'package:flow/helpers/date_time_helpers.dart';
 import 'package:flow/helpers/styles.dart';
 import 'package:flow/models/notice.dart';
@@ -32,8 +33,8 @@ class _NoticesSectionState extends State<NoticesSection> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
                 } else {
-                  final news = snapshot.data;
-                  if (news == null || news.isEmpty) {
+                  final notices = snapshot.data;
+                  if (notices == null || notices.isEmpty) {
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -42,7 +43,7 @@ class _NoticesSectionState extends State<NoticesSection> {
                             child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Text('No news available'),
+                            const Text('No notice available'),
                             const SizedBox(width: 10),
                             IconButton(
                               onPressed: () {
@@ -62,8 +63,8 @@ class _NoticesSectionState extends State<NoticesSection> {
                       ],
                     );
                   }
-                  return NewsList(
-                    news: news,
+                  return NoticeList(
+                    notices: notices,
                     onRefresh: () {
                       setState(() {});
                     },
@@ -76,54 +77,76 @@ class _NoticesSectionState extends State<NoticesSection> {
   }
 }
 
-class NewsTile extends StatefulWidget {
-  const NewsTile({
+class NoticeTile extends StatefulWidget {
+  const NoticeTile({
     super.key,
-    required this.news,
+    required this.notices,
     required this.onStarred,
   });
 
-  final Notice news;
+  final Notice notices;
   final Function onStarred;
 
   @override
-  State<NewsTile> createState() => _NewsTileState();
+  State<NoticeTile> createState() => _NoticeTileState();
 }
 
-class _NewsTileState extends State<NewsTile> {
+class _NoticeTileState extends State<NoticeTile> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-        listenable: localDataController,
+        listenable: noticeStatusController,
         builder: (context, child) {
-          bool starred =
-              localDataController.starredNotices.containsKey(widget.news.id);
+          bool starred = noticeStatusController.starredNotices
+              .containsKey(widget.notices.id);
           bool isRead =
-              localDataController.readNotices.containsKey(widget.news.id);
+              noticeStatusController.readNotices.containsKey(widget.notices.id);
           return ListTile(
             onTap: () {
-              localDataController.readNotice(widget.news);
-              context.push(NoticeDetailsView.routeName, extra: widget.news);
+              noticeStatusController.readNotice(widget.notices);
+              context.push(NoticeDetailsView.routeName, extra: widget.notices);
             },
             title: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  child: Text(
-                    widget.news.title,
-                    maxLines: 1,
-                    style: TextStyle(
-                      color: blue5,
-                      fontWeight: isRead ? null : FontWeight.bold,
-                    ),
+                  child: Row(
+                    children: [
+                      if (!isRead)
+                        Container(
+                          height: 10,
+                          width: 10,
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      if (!isRead)
+                        const SizedBox(
+                          width: 10,
+                        ),
+                      const SizedBox(
+                        width: 10,
+                      ),
+                      Text(
+                        widget.notices.title,
+                        maxLines: 1,
+                        style: TextStyle(
+                          color: blue5,
+                          fontWeight: isRead ? null : FontWeight.bold,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(
                   width: 10,
                 ),
                 Text(
-                  dateTimeToDDMMMMYYYY(widget.news.publishedAt),
-                  style: const TextStyle(color: Colors.grey),
+                  dateTimeToDDMMMMYYYY(widget.notices.publishedAt),
+                  style: TextStyle(
+                    color: getNoticePriorityColor(widget.notices.priority),
+                  ),
                 ),
               ],
             ),
@@ -136,11 +159,12 @@ class _NewsTileState extends State<NewsTile> {
                   : const Icon(Icons.star_border),
               onPressed: () async {
                 if (starred) {
-                  await localDataController.removeStarredNotice(widget.news);
+                  await noticeStatusController
+                      .removeStarredNotice(widget.notices);
                 } else {
-                  await localDataController.addStarredNotice(widget.news);
+                  await noticeStatusController.addStarredNotice(widget.notices);
                 }
-                await dataController.updateNotice(widget.news);
+                await dataController.updateNotice(widget.notices);
                 setState(() {
                   widget.onStarred();
                 });
@@ -151,36 +175,38 @@ class _NewsTileState extends State<NewsTile> {
   }
 }
 
-class NewsList extends StatefulWidget {
-  const NewsList({
+class NoticeList extends StatefulWidget {
+  const NoticeList({
     super.key,
-    required this.news,
+    required this.notices,
     required this.onRefresh,
   });
 
-  final List<Notice> news;
+  final List<Notice> notices;
   final Function onRefresh;
 
   @override
-  State<NewsList> createState() => _NewsListState();
+  State<NoticeList> createState() => _NoticeListState();
 }
 
-class _NewsListState extends State<NewsList> {
+class _NoticeListState extends State<NoticeList> {
   int selection = 0;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-        listenable: localDataController,
+        listenable: noticeStatusController,
         builder: (context, child) {
-          List<Notice> news = widget.news;
+          List<Notice> news = widget.notices;
           if (selection == 1) {
             news = news.where((element) {
-              return !localDataController.readNotices.containsKey(element.id);
+              return !noticeStatusController.readNotices
+                  .containsKey(element.id);
             }).toList();
           } else if (selection == 2) {
             news = news.where((element) {
-              return localDataController.starredNotices.containsKey(element.id);
+              return noticeStatusController.starredNotices
+                  .containsKey(element.id);
             }).toList();
           }
           return Column(
@@ -249,8 +275,8 @@ class _NewsListState extends State<NewsList> {
                 shrinkWrap: true,
                 itemCount: news.length,
                 itemBuilder: (context, index) {
-                  return NewsTile(
-                    news: news[index],
+                  return NoticeTile(
+                    notices: news[index],
                     onStarred: () {
                       setState(() {});
                     },

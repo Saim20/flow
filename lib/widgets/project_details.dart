@@ -1,10 +1,10 @@
 import 'package:flow/constants/theme.dart';
+import 'package:flow/pages/project_details_view.dart';
 import 'package:flow/services/projects_controller.dart';
 import 'package:flow/services/tasks_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flow/helpers/styles.dart';
-import 'package:flow/models/process.dart';
 import 'package:flow/models/project.dart';
 import 'package:flow/models/task.dart';
 import 'package:flow/pages/all_tasks_view.dart';
@@ -16,11 +16,9 @@ class ProjectDetails extends StatelessWidget {
   const ProjectDetails({
     super.key,
     required this.project,
-    this.process,
   });
 
   final Project project;
-  final Process? process;
 
   @override
   Widget build(BuildContext context) {
@@ -35,13 +33,18 @@ class ProjectDetails extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Text(
-                      'Project: ${project.name}',
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 25,
-                        fontWeight: FontWeight.bold,
-                        color: blue5,
+                    InkWell(
+                      onTap: () {
+                        context.push(ProjectDetailsView.routeName,extra: project);
+                      },
+                      child: Text(
+                        'Project: ${project.name}',
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 25,
+                          fontWeight: FontWeight.bold,
+                          color: blue5,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -125,17 +128,16 @@ class ProjectDetails extends StatelessWidget {
                 const SizedBox(
                   width: defaultPadding,
                 ),
-                if (project.lead != null)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),
-                    child: Chip(
-                      label: Text(project.lead!.name),
-                      color: WidgetStatePropertyAll(
-                          Theme.of(context).colorScheme.primary),
-                      labelStyle: TextStyle(
-                          color: Theme.of(context).colorScheme.onPrimary),
-                    ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8, top: 8, bottom: 8),
+                  child: Chip(
+                    label: Text(project.lead.name),
+                    color: WidgetStatePropertyAll(
+                        Theme.of(context).colorScheme.primary),
+                    labelStyle: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary),
                   ),
+                ),
                 const SizedBox(
                   width: 20,
                 ),

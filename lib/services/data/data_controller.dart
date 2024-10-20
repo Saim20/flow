@@ -41,7 +41,7 @@ class DataController with ChangeNotifier {
   companyPostLogin() async {
     companyDoc =
         _store.collection('companies').doc(_authController!.user!.company!);
-    (await SharedPreferences.getInstance()).clear();
+    // (await SharedPreferences.getInstance()).clear();
     await initializeCompanyData().then((value) {
       if (value == 'success') {
         log('Company data initialized');
@@ -349,7 +349,17 @@ class DataController with ChangeNotifier {
   Future<List<Notice>> getNotices() async {
     try {
       List<Notice> news = [];
-      final newsCollection = await companyDoc!.collection('notices').get();
+      final newsCollectionReference = await companyDoc!.collection('notices');
+      late final QuerySnapshot<Map<String, dynamic>> newsCollection;
+      if (_authController!.user!.role == 'admin') {
+        newsCollection = await newsCollectionReference.get();
+      } else {
+        newsCollection = await newsCollectionReference
+            .where('departments',
+                arrayContains: authController.user!.department) 
+            .get();
+      }
+
       if (newsCollection.docs.isNotEmpty) {
         for (var doc in newsCollection.docs) {
           news.add(Notice.fromMap(doc.data(), doc.id));
@@ -364,10 +374,13 @@ class DataController with ChangeNotifier {
 
   Future<String> updateNotice(Notice notice) async {
     try {
+      final data = notice.toMap();
+      data.remove('id');
+      data['updated'] = DateTime.now();
       await companyDoc!
           .collection('notices')
           .doc(notice.id)
-          .update(notice.toMap());
+          .update(data);
       return 'success';
     } catch (e) {
       log(e.toString());

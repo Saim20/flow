@@ -7,6 +7,7 @@ import 'package:flow/pages/attendance_view.dart';
 import 'package:flow/pages/lead_details_view.dart';
 import 'package:flow/pages/employee/employee_edit_view.dart';
 import 'package:flow/pages/employee_profile_view.dart';
+import 'package:flow/pages/project_details_view.dart';
 import 'package:flow/pages/tables_view.dart';
 import 'package:flow/pages/leave_application_details_view.dart';
 import 'package:flow/pages/leave_application_view.dart';
@@ -225,6 +226,12 @@ class AppRouter {
               path: AdminEntryView.routeName,
               pageBuilder: (context, state) => const NoTransitionPage(
                 child: AdminEntryView(),
+              ),
+            ),
+            GoRoute(
+              path: ProjectDetailsView.routeName,
+              pageBuilder: (context, state) => NoTransitionPage(
+                child: ProjectDetailsView(project: state.extra as Project,),
               ),
             ),
             GoRoute(
